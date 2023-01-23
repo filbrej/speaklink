@@ -17,17 +17,19 @@ struct VoiceOptionsGridScreen: View {
         GridItem(.fixed(110))
     ]
     
-    
     var body: some View {
         NavigationView {
             ScrollView {
                 LazyVGrid(columns: columns) {
                     ForEach(viewModel.voiceOptions, id: \.self) { option in
-                        VoiceOptionView(option: option)
+                        Button {
+                            viewModel.send(.speak(option.textToSpeak))
+                        } label: {
+                            VoiceOptionView(option: option)
+                        }
                     }
                 }
-            }
-            .navigationTitle("VoiceLink")
+            }.navigationTitle("VoiceLink")
         }
     }
 }
@@ -40,7 +42,7 @@ struct ContentView_Previews: PreviewProvider {
 
 private struct VoiceOptionView: View {
     
-    var option: VoiceOptionsGridViewModel.VoiceOption
+    var option: VoiceOption
     
     var body: some View {
         VStack(alignment: .leading) {
@@ -48,8 +50,10 @@ private struct VoiceOptionView: View {
             
             HStack {
                 Text(option.displayText)
+                    .multilineTextAlignment(.leading)
+                
                 Spacer()
-            }.padding(4)
+            }.padding([.bottom, .leading], 8)
         }
         .foregroundColor(Color.white)
         .frame(width: 110, height: 110)
