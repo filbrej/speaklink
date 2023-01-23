@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct ContentView: View {
+struct VoiceOptionsGridScreen: View {
     var body: some View {
         VStack {
             Image(systemName: "globe")
@@ -15,12 +15,18 @@ struct ContentView: View {
                 .foregroundColor(.accentColor)
             Text("Hello, world!")
         }
-        .padding()
     }
 }
 
 struct ContentView_Previews: PreviewProvider {
     static var previews: some View {
-        ContentView()
+        VoiceOptionsGridScreen()
+    }
+}
+
+private struct VoiceOptionView: View {
+    
+    var body: some View {
+        Text("Hello")
     }
 }
