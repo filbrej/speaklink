@@ -9,6 +9,7 @@ import Foundation
 
 final class VoiceOptionsGridViewModel: ObservableObject {
     
+    private(set) var voiceOptions = VoiceOption.allCases
     
     enum VoiceOption: CaseIterable {
         
