@@ -12,19 +12,22 @@ struct VoiceOptionsGridScreen: View {
     @EnvironmentObject var viewModel: VoiceOptionsGridViewModel
     
     private let columns = [
-        GridItem(.fixed(100)),
-        GridItem(.fixed(100)),
-        GridItem(.fixed(100))
+        GridItem(.fixed(110)),
+        GridItem(.fixed(110)),
+        GridItem(.fixed(110))
     ]
     
     
     var body: some View {
-        ScrollView {
-            LazyVGrid(columns: columns) {
-                ForEach(viewModel.voiceOptions, id: \.self) { option in
-                    VoiceOptionView(option: option)
+        NavigationView {
+            ScrollView {
+                LazyVGrid(columns: columns) {
+                    ForEach(viewModel.voiceOptions, id: \.self) { option in
+                        VoiceOptionView(option: option)
+                    }
                 }
             }
+            .navigationTitle("VoiceLink")
         }
     }
 }
@@ -44,12 +47,12 @@ private struct VoiceOptionView: View {
             Spacer()
             
             HStack {
-                Text("Air Conditioning")
+                Text(option.displayText)
                 Spacer()
             }.padding(4)
         }
         .foregroundColor(Color.white)
-        .frame(width: 100, height: 100)
+        .frame(width: 110, height: 110)
         .background(Color.blue.gradient)
         .cornerRadius(8)
     }
