@@ -21,7 +21,7 @@ struct VoiceOptionsGridScreen: View {
         NavigationView {
             ScrollView {
                 LazyVGrid(columns: columns) {
-                    ForEach(viewModel.voiceOptions, id: \.self) { option in
+                    ForEach(viewModel.filteredVoiceOptions, id: \.self) { option in
                         Button {
                             viewModel.send(.speak(option.textToSpeak))
                         } label: {
@@ -29,7 +29,9 @@ struct VoiceOptionsGridScreen: View {
                         }
                     }
                 }
-            }.navigationTitle("VoiceLink")
+            }
+            .navigationTitle("VoiceLink")
+            .searchable(text: $viewModel.searchText, placement: .navigationBarDrawer(displayMode: .always))
         }
     }
 }

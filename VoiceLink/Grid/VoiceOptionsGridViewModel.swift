@@ -10,7 +10,14 @@ import AVKit
 
 final class VoiceOptionsGridViewModel: ObservableObject {
     
+    @Published var searchText = ""
     private(set) var voiceOptions = VoiceOption.allCases
+    
+    var filteredVoiceOptions: [VoiceOption] {
+        let filteredOptions = voiceOptions.filter { $0.textToSpeak.lowercased().hasPrefix(searchText.lowercased()) }
+        return searchText.isEmpty ? voiceOptions : filteredOptions
+    }
+    
     private let synthesizer = AVSpeechSynthesizer()
 
     enum Action {
