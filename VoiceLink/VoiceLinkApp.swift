@@ -11,7 +11,7 @@ import SwiftUI
 struct VoiceLinkApp: App {
     var body: some Scene {
         WindowGroup {
-            VoiceOptionsGridScreen().environmentObject(VoiceOptionsGridViewModel())
+            MainView()
         }
     }
 }

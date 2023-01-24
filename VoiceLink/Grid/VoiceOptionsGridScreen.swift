@@ -36,7 +36,7 @@ struct VoiceOptionsGridScreen: View {
     }
 }
 
-struct ContentView_Previews: PreviewProvider {
+struct VoiceOptionsGridScreen_Previews: PreviewProvider {
     static var previews: some View {
         VoiceOptionsGridScreen().environmentObject(VoiceOptionsGridViewModel())
     }

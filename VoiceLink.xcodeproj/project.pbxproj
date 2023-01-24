@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		B3235256297F9F2000F754A6 /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3235255297F9F2000F754A6 /* MainView.swift */; };
 		B3811681297E017E007B0BB4 /* VoiceLinkApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3811680297E017E007B0BB4 /* VoiceLinkApp.swift */; };
 		B3811683297E017E007B0BB4 /* VoiceOptionsGridScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3811682297E017E007B0BB4 /* VoiceOptionsGridScreen.swift */; };
 		B3811685297E017F007B0BB4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B3811684297E017F007B0BB4 /* Assets.xcassets */; };
@@ -35,6 +36,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		B3235255297F9F2000F754A6 /* MainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
 		B381167D297E017E007B0BB4 /* VoiceLink.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = VoiceLink.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B3811680297E017E007B0BB4 /* VoiceLinkApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceLinkApp.swift; sourceTree = "<group>"; };
 		B3811682297E017E007B0BB4 /* VoiceOptionsGridScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceOptionsGridScreen.swift; sourceTree = "<group>"; };
@@ -98,6 +100,7 @@
 			isa = PBXGroup;
 			children = (
 				B3811680297E017E007B0BB4 /* VoiceLinkApp.swift */,
+				B3235255297F9F2000F754A6 /* MainView.swift */,
 				B38116AB297E0191007B0BB4 /* Grid */,
 				B38116AE297E01AC007B0BB4 /* Settings */,
 				B38116AC297E0196007B0BB4 /* Custom Input */,
@@ -295,6 +298,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				B3811683297E017E007B0BB4 /* VoiceOptionsGridScreen.swift in Sources */,
+				B3235256297F9F2000F754A6 /* MainView.swift in Sources */,
 				B38116B0297E0271007B0BB4 /* VoiceOptionsGridViewModel.swift in Sources */,
 				B3811681297E017E007B0BB4 /* VoiceLinkApp.swift in Sources */,
 			);
