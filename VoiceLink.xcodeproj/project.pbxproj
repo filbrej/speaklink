@@ -103,7 +103,6 @@
 				B3235255297F9F2000F754A6 /* MainView.swift */,
 				B38116AB297E0191007B0BB4 /* Grid */,
 				B38116AE297E01AC007B0BB4 /* Settings */,
-				B38116AC297E0196007B0BB4 /* Custom Input */,
 				B38116AD297E019E007B0BB4 /* Favorites */,
 				B3811684297E017F007B0BB4 /* Assets.xcassets */,
 				B3811686297E017F007B0BB4 /* VoiceLink.entitlements */,
@@ -144,13 +143,6 @@
 				B38116AF297E0271007B0BB4 /* VoiceOptionsGridViewModel.swift */,
 			);
 			path = Grid;
-			sourceTree = "<group>";
-		};
-		B38116AC297E0196007B0BB4 /* Custom Input */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			path = "Custom Input";
 			sourceTree = "<group>";
 		};
 		B38116AD297E019E007B0BB4 /* Favorites */ = {

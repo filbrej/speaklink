@@ -15,12 +15,7 @@ struct MainView: View {
                 .tabItem {
                     Label("Speech Options", systemImage: "square.grid.3x3")
                 }
-            
-            Text("Custom text")
-                .tabItem {
-                    Label("Custom Input", systemImage: "rectangle.and.pencil.and.ellipsis")
-                }
-            
+
             Text("Favorites")
                 .tabItem {
                     Label("Favorites", systemImage: "star.bubble.fill")
