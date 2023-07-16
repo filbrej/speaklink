@@ -12,15 +12,15 @@ struct VoiceOptionsGridScreen: View {
     @EnvironmentObject var viewModel: VoiceOptionsGridViewModel
     
     private let columns = [
-        GridItem(.fixed(110)),
-        GridItem(.fixed(110)),
-        GridItem(.fixed(110))
+        GridItem(.flexible(minimum: 100, maximum: 150)),
+        GridItem(.flexible(minimum: 100, maximum: 150)),
+        GridItem(.flexible(minimum: 100, maximum: 150))
     ]
     
     var body: some View {
         NavigationView {
             ScrollView {
-                LazyVGrid(columns: columns) {
+                LazyVGrid(columns: columns, spacing: 12) {
                     ForEach(viewModel.filteredVoiceOptions, id: \.self) { option in
                         Button {
                             viewModel.send(.speak(option.textToSpeak))
@@ -28,17 +28,11 @@ struct VoiceOptionsGridScreen: View {
                             VoiceOptionView(option: option)
                         }
                     }
-                }
+                }.padding()
             }
             .navigationTitle("VoiceLink")
             .searchable(text: $viewModel.searchText, placement: .navigationBarDrawer(displayMode: .always))
         }
-    }
-}
-
-struct VoiceOptionsGridScreen_Previews: PreviewProvider {
-    static var previews: some View {
-        VoiceOptionsGridScreen().environmentObject(VoiceOptionsGridViewModel())
     }
 }
 
@@ -59,7 +53,13 @@ private struct VoiceOptionView: View {
         }
         .foregroundColor(Color.white)
         .frame(width: 110, height: 110)
-        .background(Color.blue.gradient)
+        .background(option.category.cardColor.gradient)
         .cornerRadius(8)
+    }
+}
+
+struct VoiceOptionsGridScreen_Previews: PreviewProvider {
+    static var previews: some View {
+        VoiceOptionsGridScreen().environmentObject(VoiceOptionsGridViewModel())
     }
 }
