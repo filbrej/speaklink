@@ -7,8 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		B3235256297F9F2000F754A6 /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3235255297F9F2000F754A6 /* MainView.swift */; };
+		B3235256297F9F2000F754A6 /* TabContainerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3235255297F9F2000F754A6 /* TabContainerView.swift */; };
 		B34D2B192A6464E8007FE727 /* VoiceOptionCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = B34D2B182A6464E8007FE727 /* VoiceOptionCategory.swift */; };
+		B34D2B1C2A646A65007FE727 /* VoiceOptions.swift in Sources */ = {isa = PBXBuildFile; fileRef = B34D2B1B2A646A65007FE727 /* VoiceOptions.swift */; };
 		B3811681297E017E007B0BB4 /* VoiceLinkApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3811680297E017E007B0BB4 /* VoiceLinkApp.swift */; };
 		B3811683297E017E007B0BB4 /* VoiceOptionsGridScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3811682297E017E007B0BB4 /* VoiceOptionsGridScreen.swift */; };
 		B3811685297E017F007B0BB4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B3811684297E017F007B0BB4 /* Assets.xcassets */; };
@@ -37,8 +38,9 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		B3235255297F9F2000F754A6 /* MainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
+		B3235255297F9F2000F754A6 /* TabContainerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabContainerView.swift; sourceTree = "<group>"; };
 		B34D2B182A6464E8007FE727 /* VoiceOptionCategory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceOptionCategory.swift; sourceTree = "<group>"; };
+		B34D2B1B2A646A65007FE727 /* VoiceOptions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceOptions.swift; sourceTree = "<group>"; };
 		B381167D297E017E007B0BB4 /* VoiceLink.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = VoiceLink.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B3811680297E017E007B0BB4 /* VoiceLinkApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceLinkApp.swift; sourceTree = "<group>"; };
 		B3811682297E017E007B0BB4 /* VoiceOptionsGridScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceOptionsGridScreen.swift; sourceTree = "<group>"; };
@@ -78,6 +80,15 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		B34D2B1A2A646A3A007FE727 /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				B34D2B182A6464E8007FE727 /* VoiceOptionCategory.swift */,
+				B34D2B1B2A646A65007FE727 /* VoiceOptions.swift */,
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
 		B3811674297E017E007B0BB4 = {
 			isa = PBXGroup;
 			children = (
@@ -102,7 +113,8 @@
 			isa = PBXGroup;
 			children = (
 				B3811680297E017E007B0BB4 /* VoiceLinkApp.swift */,
-				B3235255297F9F2000F754A6 /* MainView.swift */,
+				B3235255297F9F2000F754A6 /* TabContainerView.swift */,
+				B34D2B1A2A646A3A007FE727 /* Utilities */,
 				B38116AB297E0191007B0BB4 /* Grid */,
 				B38116AE297E01AC007B0BB4 /* Settings */,
 				B38116AD297E019E007B0BB4 /* Favorites */,
@@ -143,7 +155,6 @@
 			children = (
 				B3811682297E017E007B0BB4 /* VoiceOptionsGridScreen.swift */,
 				B38116AF297E0271007B0BB4 /* VoiceOptionsGridViewModel.swift */,
-				B34D2B182A6464E8007FE727 /* VoiceOptionCategory.swift */,
 			);
 			path = Grid;
 			sourceTree = "<group>";
@@ -294,9 +305,10 @@
 			files = (
 				B3811683297E017E007B0BB4 /* VoiceOptionsGridScreen.swift in Sources */,
 				B34D2B192A6464E8007FE727 /* VoiceOptionCategory.swift in Sources */,
-				B3235256297F9F2000F754A6 /* MainView.swift in Sources */,
+				B3235256297F9F2000F754A6 /* TabContainerView.swift in Sources */,
 				B38116B0297E0271007B0BB4 /* VoiceOptionsGridViewModel.swift in Sources */,
 				B3811681297E017E007B0BB4 /* VoiceLinkApp.swift in Sources */,
+				B34D2B1C2A646A65007FE727 /* VoiceOptions.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -473,10 +485,11 @@
 				PRODUCT_BUNDLE_IDENTIFIER = "fi-studios.VoiceLink";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
@@ -511,10 +524,11 @@
 				PRODUCT_BUNDLE_IDENTIFIER = "fi-studios.VoiceLink";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
 		};

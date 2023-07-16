@@ -8,9 +8,19 @@
 import SwiftUI
 
 enum VoiceOptionCategory: CaseIterable {
-    case greeting, feeling, request, question, response
+    case greeting, request, question, feeling, response
     
-    var items: [VoiceOption] {
+    var title: String {
+        switch self {
+        case .greeting: "Greetings"
+        case .feeling: "Feelings"
+        case .request: "Requests"
+        case .question: "Questions"
+        case .response: "Responses"
+        }
+    }
+    
+    var options: [VoiceOption] {
         switch self {
         case .greeting:
             return [

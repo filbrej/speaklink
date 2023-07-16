@@ -20,15 +20,25 @@ struct VoiceOptionsGridScreen: View {
     var body: some View {
         NavigationView {
             ScrollView {
-                LazyVGrid(columns: columns, spacing: 12) {
-                    ForEach(viewModel.filteredVoiceOptions, id: \.self) { option in
-                        Button {
-                            viewModel.send(.speak(option.textToSpeak))
-                        } label: {
-                            VoiceOptionView(option: option)
+                ForEach(viewModel.voiceCategories, id: \.self) { category in
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text(category.title)
+                            .font(.headline)
+                            .foregroundStyle(.secondary)
+                        
+                        LazyVGrid(columns: columns, spacing: 12) {
+                            ForEach(viewModel.filteredVoiceOptions, id: \.self) { option in
+                                if category.options.contains(option) {
+                                    Button {
+                                        viewModel.send(.speak(option.textToSpeak))
+                                    } label: {
+                                        VoiceOptionView(option: option)
+                                    }
+                                }
+                            }
                         }
-                    }
-                }.padding()
+                    }.padding()
+                }
             }
             .navigationTitle("VoiceLink")
             .searchable(text: $viewModel.searchText, placement: .navigationBarDrawer(displayMode: .always))
