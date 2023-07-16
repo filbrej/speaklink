@@ -9,7 +9,7 @@ import SwiftUI
 
 struct VoiceOptionsGridScreen: View {
     
-    @EnvironmentObject var viewModel: VoiceOptionsGridViewModel
+    @ObservedObject var viewModel = VoiceOptionsGridViewModel()
     
     private let columns = [
         GridItem(.flexible(minimum: 100, maximum: 150)),

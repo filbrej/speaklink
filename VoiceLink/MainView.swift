@@ -11,7 +11,6 @@ struct MainView: View {
     var body: some View {
         TabView {
             VoiceOptionsGridScreen()
-                .environmentObject(VoiceOptionsGridViewModel())
                 .tabItem {
                     Label("Speech Options", systemImage: "square.grid.3x3")
                 }
