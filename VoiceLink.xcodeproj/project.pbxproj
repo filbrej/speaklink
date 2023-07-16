@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		B3235256297F9F2000F754A6 /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3235255297F9F2000F754A6 /* MainView.swift */; };
+		B34D2B192A6464E8007FE727 /* VoiceOptionCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = B34D2B182A6464E8007FE727 /* VoiceOptionCategory.swift */; };
 		B3811681297E017E007B0BB4 /* VoiceLinkApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3811680297E017E007B0BB4 /* VoiceLinkApp.swift */; };
 		B3811683297E017E007B0BB4 /* VoiceOptionsGridScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3811682297E017E007B0BB4 /* VoiceOptionsGridScreen.swift */; };
 		B3811685297E017F007B0BB4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B3811684297E017F007B0BB4 /* Assets.xcassets */; };
@@ -37,6 +38,7 @@
 
 /* Begin PBXFileReference section */
 		B3235255297F9F2000F754A6 /* MainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
+		B34D2B182A6464E8007FE727 /* VoiceOptionCategory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceOptionCategory.swift; sourceTree = "<group>"; };
 		B381167D297E017E007B0BB4 /* VoiceLink.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = VoiceLink.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B3811680297E017E007B0BB4 /* VoiceLinkApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceLinkApp.swift; sourceTree = "<group>"; };
 		B3811682297E017E007B0BB4 /* VoiceOptionsGridScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceOptionsGridScreen.swift; sourceTree = "<group>"; };
@@ -141,6 +143,7 @@
 			children = (
 				B3811682297E017E007B0BB4 /* VoiceOptionsGridScreen.swift */,
 				B38116AF297E0271007B0BB4 /* VoiceOptionsGridViewModel.swift */,
+				B34D2B182A6464E8007FE727 /* VoiceOptionCategory.swift */,
 			);
 			path = Grid;
 			sourceTree = "<group>";
@@ -290,6 +293,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				B3811683297E017E007B0BB4 /* VoiceOptionsGridScreen.swift in Sources */,
+				B34D2B192A6464E8007FE727 /* VoiceOptionCategory.swift in Sources */,
 				B3235256297F9F2000F754A6 /* MainView.swift in Sources */,
 				B38116B0297E0271007B0BB4 /* VoiceOptionsGridViewModel.swift in Sources */,
 				B3811681297E017E007B0BB4 /* VoiceLinkApp.swift in Sources */,

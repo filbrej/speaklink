@@ -5,20 +5,19 @@
 //  Created by Filip Brej on 1/22/23.
 //
 
-import Foundation
 import AVKit
+import SwiftUI
 
 final class VoiceOptionsGridViewModel: ObservableObject {
     
     @Published var searchText = ""
-    private(set) var voiceOptions = VoiceOption.allCases
+    var voiceOptions: [VoiceOption] { VoiceOption.allCases }
+    var voiceCategories: [VoiceOptionCategory] { VoiceOptionCategory.allCases }
     
     var filteredVoiceOptions: [VoiceOption] {
         let filteredOptions = voiceOptions.filter { $0.textToSpeak.lowercased().hasPrefix(searchText.lowercased()) }
         return searchText.isEmpty ? voiceOptions : filteredOptions
     }
-    
-    private let synthesizer = AVSpeechSynthesizer()
 
     enum Action {
         case speak(String)
@@ -34,6 +33,8 @@ final class VoiceOptionsGridViewModel: ObservableObject {
     private func speakTextOption(using text: String) {
         let utterance = AVSpeechUtterance(string: text)
         utterance.voice = .init(language: "en-US")
+        
+        let synthesizer = AVSpeechSynthesizer()
         synthesizer.speak(utterance)
     }
 }
@@ -62,7 +63,7 @@ enum VoiceOption: CaseIterable {
     case hurt
     case pain
     case sick
-
+    
     // Request
     case bathroom
     case medicine
@@ -97,7 +98,7 @@ enum VoiceOption: CaseIterable {
     case heat
     case sayAgain
     case stop
-
+    
     // Question
     case who
     case what
@@ -126,6 +127,89 @@ enum VoiceOption: CaseIterable {
     case justRight
     case awake
     case finished
+    
+    var category: VoiceOptionCategory {
+        switch self {
+        case .hello,
+                .goodbye,
+                .goodMorning,
+                .goodNight,
+                .goodAfternoon,
+                .goodDay: return .greeting
+        case .happy,
+                .mad,
+                .sad,
+                .upset,
+                .funny,
+                .tired,
+                .excited,
+                .confused,
+                .full,
+                .loveYou,
+                .hurt,
+                .pain,
+                .sick: return .feeling
+        case .bathroom,
+                .medicine,
+                .nurse,
+                .doctor,
+                .slower,
+                .faster,
+                .thirsty,
+                .hungry,
+                .inclineBed,
+                .declineBed,
+                .layDown,
+                .standUp,
+                .sitUp,
+                .sitDown,
+                .more,
+                .less,
+                .tissue,
+                .go,
+                .hear,
+                .helpMe,
+                .lightOn,
+                .lightOff,
+                .dimLight,
+                .brighter,
+                .darker,
+                .openWindow,
+                .closeWindow,
+                .openShades,
+                .closeShades,
+                .airConditioning,
+                .heat,
+                .sayAgain,
+                .stop: return .request
+            case .who,
+                .what,
+                .when,
+                .where,
+                .why,
+                .how,
+                .really: return .question
+            
+            case .yes,
+                .no,
+                .thankYou,
+                .okay,
+                .dontKnow,
+                .good,
+                .bad,
+                .better,
+                .worse,
+                .tooFast,
+                .tooSlow,
+                .cooler,
+                .warmer,
+                .tooCold,
+                .tooWarm,
+                .justRight,
+                .awake,
+                .finished: return .response
+        }
+    }
     
     var displayText: String {
         switch self {

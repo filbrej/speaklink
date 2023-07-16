@@ -36,12 +36,6 @@ struct VoiceOptionsGridScreen: View {
     }
 }
 
-struct VoiceOptionsGridScreen_Previews: PreviewProvider {
-    static var previews: some View {
-        VoiceOptionsGridScreen().environmentObject(VoiceOptionsGridViewModel())
-    }
-}
-
 private struct VoiceOptionView: View {
     
     var option: VoiceOption
@@ -59,7 +53,13 @@ private struct VoiceOptionView: View {
         }
         .foregroundColor(Color.white)
         .frame(width: 110, height: 110)
-        .background(Color.blue.gradient)
+        .background(option.category.cardColor.gradient)
         .cornerRadius(8)
+    }
+}
+
+struct VoiceOptionsGridScreen_Previews: PreviewProvider {
+    static var previews: some View {
+        VoiceOptionsGridScreen().environmentObject(VoiceOptionsGridViewModel())
     }
 }
