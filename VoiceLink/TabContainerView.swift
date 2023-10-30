@@ -12,7 +12,7 @@ struct TabContainerView: View {
         TabView {
             VoiceOptionsScreen()
                 .tabItem {
-                    Label("Speech Options", systemImage: "square.grid.3x3")
+                    Label("Phrases", systemImage: "square.grid.3x3")
                 }
             
             SettingsScreen()

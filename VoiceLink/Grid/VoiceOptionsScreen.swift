@@ -20,24 +20,30 @@ struct VoiceOptionsScreen: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                ForEach(viewModel.voiceCategories, id: \.self) { category in
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text(category.title)
-                            .font(.headline)
-                            .foregroundStyle(.secondary)
-                        
-                        LazyVGrid(columns: columns, spacing: 12) {
-                            ForEach(viewModel.filteredVoiceOptions, id: \.self) { option in
-                                if category.options.contains(option) {
-                                    Button {
-                                        viewModel.send(.speak(option.textToSpeak))
-                                    } label: {
-                                        VoiceOptionView(option: option)
+                if viewModel.filteredVoiceOptions.isEmpty {
+                    ContentUnavailableView(
+                        "No phrases found",
+                        systemImage: "bubble.left.and.exclamationmark.bubble.right",
+                        description: Text("We could not find a phrase from your search. Please try again.")
+                    )
+                } else {
+                    ForEach(viewModel.voiceCategories, id: \.self) { category in
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text(category.title)
+                                .font(.headline)
+                                .foregroundStyle(.secondary)
+                            
+                            LazyVGrid(columns: columns, spacing: 12) {
+                                ForEach(viewModel.filteredVoiceOptions, id: \.self) { option in
+                                    if category.options.contains(option) {
+                                        VoiceOptionView(option: option) {
+                                            viewModel.send(.speak(option.textToSpeak))
+                                        }
                                     }
                                 }
                             }
-                        }
-                    }.padding()
+                        }.padding()
+                    }
                 }
             }
             .navigationTitle("VoiceLink")
@@ -48,23 +54,29 @@ struct VoiceOptionsScreen: View {
 
 private struct VoiceOptionView: View {
     
-    var option: VoiceOption
+    let option: VoiceOption
+    let action: () -> ()
     
     var body: some View {
-        VStack(alignment: .leading) {
-            Spacer()
-            
-            HStack {
-                Text(option.displayText)
-                    .multilineTextAlignment(.leading)
-                
+        
+        Button {
+            action()
+        } label: {
+            VStack(alignment: .leading) {
                 Spacer()
-            }.padding([.bottom, .leading], 8)
+                
+                HStack {
+                    Text(option.displayText)
+                        .multilineTextAlignment(.leading)
+                    
+                    Spacer()
+                }.padding([.bottom, .leading], 8)
+            }
+            .foregroundColor(Color.white)
+            .frame(width: 110, height: 110)
+            .background(option.category.cardColor.gradient)
+            .cornerRadius(8)
         }
-        .foregroundColor(Color.white)
-        .frame(width: 110, height: 110)
-        .background(option.category.cardColor.gradient)
-        .cornerRadius(8)
     }
 }
 
