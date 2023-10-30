@@ -11,13 +11,14 @@
 		B34D2B192A6464E8007FE727 /* VoiceOptionCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = B34D2B182A6464E8007FE727 /* VoiceOptionCategory.swift */; };
 		B34D2B1C2A646A65007FE727 /* VoiceOptions.swift in Sources */ = {isa = PBXBuildFile; fileRef = B34D2B1B2A646A65007FE727 /* VoiceOptions.swift */; };
 		B3811681297E017E007B0BB4 /* VoiceLinkApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3811680297E017E007B0BB4 /* VoiceLinkApp.swift */; };
-		B3811683297E017E007B0BB4 /* VoiceOptionsGridScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3811682297E017E007B0BB4 /* VoiceOptionsGridScreen.swift */; };
+		B3811683297E017E007B0BB4 /* VoiceOptionsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3811682297E017E007B0BB4 /* VoiceOptionsScreen.swift */; };
 		B3811685297E017F007B0BB4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B3811684297E017F007B0BB4 /* Assets.xcassets */; };
 		B3811689297E017F007B0BB4 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B3811688297E017F007B0BB4 /* Preview Assets.xcassets */; };
 		B3811693297E017F007B0BB4 /* VoiceLinkTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3811692297E017F007B0BB4 /* VoiceLinkTests.swift */; };
 		B381169D297E017F007B0BB4 /* VoiceLinkUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B381169C297E017F007B0BB4 /* VoiceLinkUITests.swift */; };
 		B381169F297E017F007B0BB4 /* VoiceLinkUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B381169E297E017F007B0BB4 /* VoiceLinkUITestsLaunchTests.swift */; };
-		B38116B0297E0271007B0BB4 /* VoiceOptionsGridViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B38116AF297E0271007B0BB4 /* VoiceOptionsGridViewModel.swift */; };
+		B38116B0297E0271007B0BB4 /* VoiceOptionsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B38116AF297E0271007B0BB4 /* VoiceOptionsViewModel.swift */; };
+		B398CC682AF049C300C13023 /* SettingsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = B398CC672AF049C300C13023 /* SettingsScreen.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -43,7 +44,7 @@
 		B34D2B1B2A646A65007FE727 /* VoiceOptions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceOptions.swift; sourceTree = "<group>"; };
 		B381167D297E017E007B0BB4 /* VoiceLink.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = VoiceLink.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B3811680297E017E007B0BB4 /* VoiceLinkApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceLinkApp.swift; sourceTree = "<group>"; };
-		B3811682297E017E007B0BB4 /* VoiceOptionsGridScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceOptionsGridScreen.swift; sourceTree = "<group>"; };
+		B3811682297E017E007B0BB4 /* VoiceOptionsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceOptionsScreen.swift; sourceTree = "<group>"; };
 		B3811684297E017F007B0BB4 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		B3811686297E017F007B0BB4 /* VoiceLink.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = VoiceLink.entitlements; sourceTree = "<group>"; };
 		B3811688297E017F007B0BB4 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
@@ -52,7 +53,8 @@
 		B3811698297E017F007B0BB4 /* VoiceLinkUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = VoiceLinkUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		B381169C297E017F007B0BB4 /* VoiceLinkUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceLinkUITests.swift; sourceTree = "<group>"; };
 		B381169E297E017F007B0BB4 /* VoiceLinkUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceLinkUITestsLaunchTests.swift; sourceTree = "<group>"; };
-		B38116AF297E0271007B0BB4 /* VoiceOptionsGridViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceOptionsGridViewModel.swift; sourceTree = "<group>"; };
+		B38116AF297E0271007B0BB4 /* VoiceOptionsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceOptionsViewModel.swift; sourceTree = "<group>"; };
+		B398CC672AF049C300C13023 /* SettingsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsScreen.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -117,7 +119,6 @@
 				B34D2B1A2A646A3A007FE727 /* Utilities */,
 				B38116AB297E0191007B0BB4 /* Grid */,
 				B38116AE297E01AC007B0BB4 /* Settings */,
-				B38116AD297E019E007B0BB4 /* Favorites */,
 				B3811684297E017F007B0BB4 /* Assets.xcassets */,
 				B3811686297E017F007B0BB4 /* VoiceLink.entitlements */,
 				B3811687297E017F007B0BB4 /* Preview Content */,
@@ -153,22 +154,16 @@
 		B38116AB297E0191007B0BB4 /* Grid */ = {
 			isa = PBXGroup;
 			children = (
-				B3811682297E017E007B0BB4 /* VoiceOptionsGridScreen.swift */,
-				B38116AF297E0271007B0BB4 /* VoiceOptionsGridViewModel.swift */,
+				B3811682297E017E007B0BB4 /* VoiceOptionsScreen.swift */,
+				B38116AF297E0271007B0BB4 /* VoiceOptionsViewModel.swift */,
 			);
 			path = Grid;
-			sourceTree = "<group>";
-		};
-		B38116AD297E019E007B0BB4 /* Favorites */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			path = Favorites;
 			sourceTree = "<group>";
 		};
 		B38116AE297E01AC007B0BB4 /* Settings */ = {
 			isa = PBXGroup;
 			children = (
+				B398CC672AF049C300C13023 /* SettingsScreen.swift */,
 			);
 			path = Settings;
 			sourceTree = "<group>";
@@ -303,10 +298,11 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				B3811683297E017E007B0BB4 /* VoiceOptionsGridScreen.swift in Sources */,
+				B3811683297E017E007B0BB4 /* VoiceOptionsScreen.swift in Sources */,
+				B398CC682AF049C300C13023 /* SettingsScreen.swift in Sources */,
 				B34D2B192A6464E8007FE727 /* VoiceOptionCategory.swift in Sources */,
 				B3235256297F9F2000F754A6 /* TabContainerView.swift in Sources */,
-				B38116B0297E0271007B0BB4 /* VoiceOptionsGridViewModel.swift in Sources */,
+				B38116B0297E0271007B0BB4 /* VoiceOptionsViewModel.swift in Sources */,
 				B3811681297E017E007B0BB4 /* VoiceLinkApp.swift in Sources */,
 				B34D2B1C2A646A65007FE727 /* VoiceOptions.swift in Sources */,
 			);

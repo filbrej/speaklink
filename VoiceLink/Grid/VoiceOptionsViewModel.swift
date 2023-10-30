@@ -1,5 +1,5 @@
 //
-//  VoiceOptionsGridViewModel.swift
+//  VoiceOptionsViewModel.swift
 //  VoiceLink
 //
 //  Created by Filip Brej on 1/22/23.
@@ -8,7 +8,7 @@
 import AVKit
 import SwiftUI
 
-final class VoiceOptionsGridViewModel: ObservableObject {
+final class VoiceOptionsViewModel: ObservableObject {
     
     @Published var searchText = ""
     var voiceOptions: [VoiceOption] { VoiceOption.allCases }

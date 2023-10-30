@@ -1,5 +1,5 @@
 //
-//  ContentView.swift
+//  VoiceOptionsScreen.swift
 //  VoiceLink
 //
 //  Created by Filip Brej on 1/22/23.
@@ -7,9 +7,9 @@
 
 import SwiftUI
 
-struct VoiceOptionsGridScreen: View {
+struct VoiceOptionsScreen: View {
     
-    @ObservedObject var viewModel = VoiceOptionsGridViewModel()
+    @ObservedObject var viewModel = VoiceOptionsViewModel()
     
     private let columns = [
         GridItem(.flexible(minimum: 100, maximum: 150)),
@@ -18,7 +18,7 @@ struct VoiceOptionsGridScreen: View {
     ]
     
     var body: some View {
-        NavigationView {
+        NavigationStack {
             ScrollView {
                 ForEach(viewModel.voiceCategories, id: \.self) { category in
                     VStack(alignment: .leading, spacing: 8) {
@@ -68,8 +68,8 @@ private struct VoiceOptionView: View {
     }
 }
 
-struct VoiceOptionsGridScreen_Previews: PreviewProvider {
+struct VoiceOptionsScreen_Previews: PreviewProvider {
     static var previews: some View {
-        VoiceOptionsGridScreen().environmentObject(VoiceOptionsGridViewModel())
+        VoiceOptionsScreen().environmentObject(VoiceOptionsViewModel())
     }
 }
