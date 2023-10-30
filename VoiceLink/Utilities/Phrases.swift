@@ -1,5 +1,5 @@
 //
-//  VoiceOptions.swift
+//  Phrases.swift
 //  VoiceLink
 //
 //  Created by Filip Brej on 7/16/23.
@@ -7,7 +7,7 @@
 
 import Foundation
 
-enum VoiceOption: CaseIterable {
+enum Phrase: CaseIterable {
     
     // Greetings
     case hello
@@ -96,7 +96,7 @@ enum VoiceOption: CaseIterable {
     case awake
     case finished
     
-    var category: VoiceOptionCategory {
+    var category: PhraseCategory {
         switch self {
         case .hello,
                 .goodbye,

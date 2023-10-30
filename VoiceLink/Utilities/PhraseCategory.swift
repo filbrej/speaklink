@@ -1,5 +1,5 @@
 //
-//  VoiceOptionCategory.swift
+//  PhraseCategory.swift
 //  VoiceLink
 //
 //  Created by Filip Brej on 7/16/23.
@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-enum VoiceOptionCategory: CaseIterable {
+enum PhraseCategory: CaseIterable {
     case greeting, request, question, feeling, response
     
     var title: String {
@@ -20,7 +20,7 @@ enum VoiceOptionCategory: CaseIterable {
         }
     }
     
-    var options: [VoiceOption] {
+    var phrases: [Phrase] {
         switch self {
         case .greeting:
             return [

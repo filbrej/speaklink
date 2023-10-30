@@ -1,0 +1,40 @@
+//
+//  PhrasesViewModel.swift
+//  VoiceLink
+//
+//  Created by Filip Brej on 1/22/23.
+//
+
+import AVKit
+import SwiftUI
+
+final class PhrasesViewModel: ObservableObject {
+    
+    @Published var searchText = ""
+    var phrases: [Phrase] { Phrase.allCases }
+    var categories: [PhraseCategory] { PhraseCategory.allCases }
+    
+    var filteredPhrases: [Phrase] {
+        let filteredPhrases = phrases.filter { $0.textToSpeak.lowercased().hasPrefix(searchText.lowercased()) }
+        return searchText.isEmpty ? phrases : filteredPhrases
+    }
+    
+    enum Action {
+        case speak(String)
+    }
+    
+    func send(_ action: Action) {
+        switch action {
+        case .speak(let phrase):
+            speak(phrase: phrase)
+        }
+    }
+    
+    private func speak(phrase: String) {
+        let utterance = AVSpeechUtterance(string: phrase)
+        utterance.voice = .init(language: "en-US")
+        
+        let synthesizer = AVSpeechSynthesizer()
+        synthesizer.speak(utterance)
+    }
+}

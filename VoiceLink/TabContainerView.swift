@@ -10,7 +10,7 @@ import SwiftUI
 struct TabContainerView: View {
     var body: some View {
         TabView {
-            VoiceOptionsScreen()
+            PhrasesScreen()
                 .tabItem {
                     Label("Phrases", systemImage: "square.grid.3x3")
                 }
