@@ -12,7 +12,16 @@ final class PhrasesViewModel: ObservableObject {
     
     @Published var searchText = ""
     var phrases: [Phrase] { Phrase.allCases }
-    var categories: [PhraseCategory] { PhraseCategory.allCases }
+    
+    var categories: [PhraseCategory] {
+        var result = [PhraseCategory]()
+        PhraseCategory.allCases.forEach { category in
+            if filteredPhrases.contains(where: { $0.category == category }) {
+                result.append(category)
+            }
+        }
+        return result
+    }
     
     var filteredPhrases: [Phrase] {
         let filteredPhrases = phrases.filter { $0.textToSpeak.lowercased().hasPrefix(searchText.lowercased()) }
