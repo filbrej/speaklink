@@ -11,42 +11,46 @@ import AVKit
 struct EntryScreen: View {
     
     @State private var enteredText: String = ""
-    @FocusState private var fieldIsFocused: Bool
+    @FocusState private var isFocused: Bool
     
     var body: some View {
         NavigationStack {
-            VStack(alignment: .center, spacing: 12) {
-                Spacer()
-                
-                Text("Enter a word or phrase that you'd like to say to others.")
-                    .font(.system(size: 24, weight: .bold))
-                TextField(
-                    "\"You look great today\"",
-                    text: $enteredText,
-                    axis: .vertical
-                )
-                .textFieldStyle(.roundedBorder)
-                .focused($fieldIsFocused)
-                .padding(.horizontal, 32)
-                .lineLimit(5, reservesSpace: true)
-                
-                Button("Speak") {
-                    speak(text: enteredText)
-                }
-                .font(.headline)
-                .padding(.vertical, 4)
-                .padding(.horizontal, 8)
-                .disabled(enteredText.isEmpty)
-                .background(Color.blue)
-                .foregroundStyle(.white)
-                .clipShape(.capsule)
-                Spacer()
+            ScrollView {
+                VStack(alignment: .center, spacing: 12) {
+                    Text("Enter a word or phrase that you'd like to say to others.")
+                        .font(.system(size: 24, weight: .bold))
+                    TextField(
+                        "\"You look great today\"",
+                        text: $enteredText,
+                        axis: .vertical
+                    )
+                    .focused($isFocused)
+                    .padding(5)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 8)
+                            .stroke(isFocused ? Color.blue : Color.gray)
+                    )
+                    .padding(.horizontal, 32)
+                    .lineLimit(5, reservesSpace: true)
+                }.padding(.top, 36)
             }
             .navigationTitle("Custom Entry")
             .onTapGesture {
-                fieldIsFocused = false
+                isFocused = false
             }
             .scrollDismissesKeyboard(.immediately)
+            
+            Button("Speak") {
+                speak(text: enteredText)
+            }
+            .font(.largeTitle)
+            .padding(.vertical, 4)
+            .padding(.horizontal, 96)
+            .disabled(enteredText.isEmpty)
+            .background(Color.blue)
+            .foregroundStyle(.white)
+            .clipShape(.buttonBorder)
+            .padding(.bottom, 16)
         }
     }
     
