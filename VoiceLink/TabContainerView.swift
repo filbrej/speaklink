@@ -15,6 +15,11 @@ struct TabContainerView: View {
                     Label("Phrases", systemImage: "square.grid.3x3")
                 }
             
+            EntryScreen()
+                .tabItem {
+                    Label("Custom", systemImage: "keyboard")
+                }
+            
             SettingsScreen()
                 .tabItem {
                     Label("Settings", systemImage: "gear")
