@@ -13,6 +13,12 @@ struct EntryScreen: View {
     @State private var enteredText: String = ""
     @FocusState private var isFocused: Bool
     
+    private let placeholders: [String] = [
+        "You look great today!",
+        "How was your day?",
+        "Do you need anything?",
+    ]
+    
     var body: some View {
         NavigationStack {
             ScrollView {
@@ -20,7 +26,7 @@ struct EntryScreen: View {
                     Text("Enter a word or phrase that you'd like to say to others.")
                         .font(.system(size: 24, weight: .bold))
                     TextField(
-                        "\"You look great today\"",
+                        placeholders.randomElement() ?? "How's your day going?",
                         text: $enteredText,
                         axis: .vertical
                     )
