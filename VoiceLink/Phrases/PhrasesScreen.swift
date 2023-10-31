@@ -9,7 +9,7 @@ import SwiftUI
 
 struct PhrasesScreen: View {
     
-    @ObservedObject var viewModel = PhrasesViewModel()
+    @Bindable private var viewModel = PhrasesViewModel()
     
     private let columns = [
         GridItem(.flexible(minimum: 100, maximum: 150)),
@@ -91,8 +91,6 @@ private struct PhraseView: View {
     }
 }
 
-struct PhrasesScreen_Previews: PreviewProvider {
-    static var previews: some View {
-        PhrasesScreen().environmentObject(PhrasesViewModel())
-    }
+#Preview {
+    PhrasesScreen()
 }

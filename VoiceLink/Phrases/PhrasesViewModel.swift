@@ -8,9 +8,10 @@
 import AVKit
 import SwiftUI
 
+@Observable
 final class PhrasesViewModel: ObservableObject {
     
-    @Published var searchText = ""
+    var searchText = ""
     var phrases: [Phrase] { Phrase.allCases }
     
     var categories: [PhraseCategory] {
