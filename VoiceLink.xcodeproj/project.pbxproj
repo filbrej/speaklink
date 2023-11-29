@@ -20,6 +20,9 @@
 		B381169F297E017F007B0BB4 /* VoiceLinkUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B381169E297E017F007B0BB4 /* VoiceLinkUITestsLaunchTests.swift */; };
 		B38116B0297E0271007B0BB4 /* PhrasesViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B38116AF297E0271007B0BB4 /* PhrasesViewModel.swift */; };
 		B398CC682AF049C300C13023 /* SettingsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = B398CC672AF049C300C13023 /* SettingsScreen.swift */; };
+		B3C158762B16D6E3000E2E3A /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B3C158752B16D6E3000E2E3A /* StoreKit.framework */; };
+		B3C1587A2B16D8C7000E2E3A /* TipsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3C158792B16D8C7000E2E3A /* TipsScreen.swift */; };
+		B3C1587C2B16DA79000E2E3A /* TipStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3C1587B2B16DA79000E2E3A /* TipStore.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -57,6 +60,10 @@
 		B381169E297E017F007B0BB4 /* VoiceLinkUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceLinkUITestsLaunchTests.swift; sourceTree = "<group>"; };
 		B38116AF297E0271007B0BB4 /* PhrasesViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhrasesViewModel.swift; sourceTree = "<group>"; };
 		B398CC672AF049C300C13023 /* SettingsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsScreen.swift; sourceTree = "<group>"; };
+		B3C158752B16D6E3000E2E3A /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
+		B3C158772B16D7A7000E2E3A /* MyTipsStoreKitConfiguration.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = MyTipsStoreKitConfiguration.storekit; sourceTree = "<group>"; };
+		B3C158792B16D8C7000E2E3A /* TipsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipsScreen.swift; sourceTree = "<group>"; };
+		B3C1587B2B16DA79000E2E3A /* TipStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipStore.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -64,6 +71,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B3C158762B16D6E3000E2E3A /* StoreKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -97,6 +105,7 @@
 			isa = PBXGroup;
 			children = (
 				B366E9BF2AF078C10018AD96 /* EntryScreen.swift */,
+				B3C158792B16D8C7000E2E3A /* TipsScreen.swift */,
 			);
 			path = Entry;
 			sourceTree = "<group>";
@@ -108,6 +117,7 @@
 				B3811691297E017F007B0BB4 /* VoiceLinkTests */,
 				B381169B297E017F007B0BB4 /* VoiceLinkUITests */,
 				B381167E297E017E007B0BB4 /* Products */,
+				B3C158742B16D6E3000E2E3A /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
@@ -125,6 +135,7 @@
 			isa = PBXGroup;
 			children = (
 				B3811680297E017E007B0BB4 /* VoiceLinkApp.swift */,
+				B3C158772B16D7A7000E2E3A /* MyTipsStoreKitConfiguration.storekit */,
 				B3235255297F9F2000F754A6 /* TabContainerView.swift */,
 				B366E9BE2AF078AA0018AD96 /* Entry */,
 				B34D2B1A2A646A3A007FE727 /* Utilities */,
@@ -175,8 +186,17 @@
 			isa = PBXGroup;
 			children = (
 				B398CC672AF049C300C13023 /* SettingsScreen.swift */,
+				B3C1587B2B16DA79000E2E3A /* TipStore.swift */,
 			);
 			path = Settings;
+			sourceTree = "<group>";
+		};
+		B3C158742B16D6E3000E2E3A /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				B3C158752B16D6E3000E2E3A /* StoreKit.framework */,
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -313,8 +333,10 @@
 				B398CC682AF049C300C13023 /* SettingsScreen.swift in Sources */,
 				B34D2B192A6464E8007FE727 /* PhraseCategory.swift in Sources */,
 				B3235256297F9F2000F754A6 /* TabContainerView.swift in Sources */,
+				B3C1587C2B16DA79000E2E3A /* TipStore.swift in Sources */,
 				B38116B0297E0271007B0BB4 /* PhrasesViewModel.swift in Sources */,
 				B3811681297E017E007B0BB4 /* VoiceLinkApp.swift in Sources */,
+				B3C1587A2B16D8C7000E2E3A /* TipsScreen.swift in Sources */,
 				B366E9C02AF078C10018AD96 /* EntryScreen.swift in Sources */,
 				B34D2B1C2A646A65007FE727 /* Phrases.swift in Sources */,
 			);
