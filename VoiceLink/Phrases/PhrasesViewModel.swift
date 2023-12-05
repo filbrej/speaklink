@@ -13,7 +13,8 @@ final class PhrasesViewModel: ObservableObject {
     
     var searchText = ""
     var phrases: [Phrase] { Phrase.allCases }
-    
+    private let synthesizer = AVSpeechSynthesizer()
+
     var categories: [PhraseCategory] {
         var result = [PhraseCategory]()
         PhraseCategory.allCases.forEach { category in
@@ -43,8 +44,6 @@ final class PhrasesViewModel: ObservableObject {
     private func speak(phrase: String) {
         let utterance = AVSpeechUtterance(string: phrase)
         utterance.voice = .init(language: "en-US")
-        
-        let synthesizer = AVSpeechSynthesizer()
         synthesizer.speak(utterance)
     }
 }

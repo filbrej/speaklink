@@ -16,6 +16,7 @@
 		B3811685297E017F007B0BB4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B3811684297E017F007B0BB4 /* Assets.xcassets */; };
 		B3811689297E017F007B0BB4 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B3811688297E017F007B0BB4 /* Preview Assets.xcassets */; };
 		B38116B0297E0271007B0BB4 /* PhrasesViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B38116AF297E0271007B0BB4 /* PhrasesViewModel.swift */; };
+		B3934C7D2B1FD6CE00FBE47B /* VolumeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3934C7C2B1FD6CE00FBE47B /* VolumeManager.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -30,6 +31,7 @@
 		B3811686297E017F007B0BB4 /* VoiceLink.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = VoiceLink.entitlements; sourceTree = "<group>"; };
 		B3811688297E017F007B0BB4 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		B38116AF297E0271007B0BB4 /* PhrasesViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhrasesViewModel.swift; sourceTree = "<group>"; };
+		B3934C7C2B1FD6CE00FBE47B /* VolumeManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VolumeManager.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -48,6 +50,7 @@
 			children = (
 				B34D2B182A6464E8007FE727 /* PhraseCategory.swift */,
 				B34D2B1B2A646A65007FE727 /* Phrases.swift */,
+				B3934C7C2B1FD6CE00FBE47B /* VolumeManager.swift */,
 			);
 			path = Utilities;
 			sourceTree = "<group>";
@@ -187,6 +190,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				B3811683297E017E007B0BB4 /* PhrasesScreen.swift in Sources */,
+				B3934C7D2B1FD6CE00FBE47B /* VolumeManager.swift in Sources */,
 				B34D2B192A6464E8007FE727 /* PhraseCategory.swift in Sources */,
 				B3235256297F9F2000F754A6 /* TabsContainerView.swift in Sources */,
 				B38116B0297E0271007B0BB4 /* PhrasesViewModel.swift in Sources */,

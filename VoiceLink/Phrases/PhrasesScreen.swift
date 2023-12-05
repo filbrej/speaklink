@@ -10,6 +10,7 @@ import SwiftUI
 struct PhrasesScreen: View {
     
     @Bindable private var viewModel = PhrasesViewModel()
+    @Bindable private var volumeManager = VolumeManager()
     
     private let columns = [
         GridItem(.flexible(minimum: 100, maximum: 150)),
@@ -26,6 +27,17 @@ struct PhrasesScreen: View {
                     gridView
                 }
             }
+            .onAppear {
+                volumeManager.checkDeviceVolume()
+            }
+            .alert("Check your device's volume level.",
+                   isPresented: $volumeManager.shouldPresentNoVolumeAlert,
+                   actions: {
+                Button("OK") { }
+            },
+                   message: {
+                Text("We noticed your device's volume is a little low, which might make it hard for others to hear what you want to say. Use the volume buttons it adjust it.")
+            })
             .navigationTitle("VoiceLink")
             .searchable(
                 text: $viewModel.searchText,
