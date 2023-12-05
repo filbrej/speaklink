@@ -36,7 +36,7 @@ struct PhrasesScreen: View {
                 Button("OK") { }
             },
                    message: {
-                Text("We noticed your device's volume is a little low, which might make it hard for others to hear what you want to say. Use the volume buttons it adjust it.")
+                Text("Your device's volume is a little low, which might make it hard for others to hear what you want to say. Use the volume buttons it adjust it.")
             })
             .navigationTitle("VoiceLink")
             .searchable(
