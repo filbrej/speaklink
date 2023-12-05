@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct TabContainerView: View {
+struct TabsContainerView: View {
     var body: some View {
         TabView {
             PhrasesScreen()
@@ -19,17 +19,10 @@ struct TabContainerView: View {
                 .tabItem {
                     Label("Custom", systemImage: "keyboard")
                 }
-            
-            SettingsScreen()
-                .tabItem {
-                    Label("Settings", systemImage: "gear")
-                }
         }
     }
 }
 
-struct TabContainerView_Previews: PreviewProvider {
-    static var previews: some View {
-        TabContainerView()
-    }
+#Preview {
+    TabsContainerView()
 }

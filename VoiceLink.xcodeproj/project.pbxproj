@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		B3235256297F9F2000F754A6 /* TabContainerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3235255297F9F2000F754A6 /* TabContainerView.swift */; };
+		B3235256297F9F2000F754A6 /* TabsContainerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3235255297F9F2000F754A6 /* TabsContainerView.swift */; };
 		B34D2B192A6464E8007FE727 /* PhraseCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = B34D2B182A6464E8007FE727 /* PhraseCategory.swift */; };
 		B34D2B1C2A646A65007FE727 /* Phrases.swift in Sources */ = {isa = PBXBuildFile; fileRef = B34D2B1B2A646A65007FE727 /* Phrases.swift */; };
 		B366E9C02AF078C10018AD96 /* EntryScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = B366E9BF2AF078C10018AD96 /* EntryScreen.swift */; };
@@ -15,35 +15,11 @@
 		B3811683297E017E007B0BB4 /* PhrasesScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3811682297E017E007B0BB4 /* PhrasesScreen.swift */; };
 		B3811685297E017F007B0BB4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B3811684297E017F007B0BB4 /* Assets.xcassets */; };
 		B3811689297E017F007B0BB4 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B3811688297E017F007B0BB4 /* Preview Assets.xcassets */; };
-		B3811693297E017F007B0BB4 /* VoiceLinkTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3811692297E017F007B0BB4 /* VoiceLinkTests.swift */; };
-		B381169D297E017F007B0BB4 /* VoiceLinkUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B381169C297E017F007B0BB4 /* VoiceLinkUITests.swift */; };
-		B381169F297E017F007B0BB4 /* VoiceLinkUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B381169E297E017F007B0BB4 /* VoiceLinkUITestsLaunchTests.swift */; };
 		B38116B0297E0271007B0BB4 /* PhrasesViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B38116AF297E0271007B0BB4 /* PhrasesViewModel.swift */; };
-		B398CC682AF049C300C13023 /* SettingsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = B398CC672AF049C300C13023 /* SettingsScreen.swift */; };
-		B3C158762B16D6E3000E2E3A /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B3C158752B16D6E3000E2E3A /* StoreKit.framework */; };
-		B3C1587A2B16D8C7000E2E3A /* TipsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3C158792B16D8C7000E2E3A /* TipsScreen.swift */; };
-		B3C1587C2B16DA79000E2E3A /* TipStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3C1587B2B16DA79000E2E3A /* TipStore.swift */; };
 /* End PBXBuildFile section */
 
-/* Begin PBXContainerItemProxy section */
-		B381168F297E017F007B0BB4 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = B3811675297E017E007B0BB4 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = B381167C297E017E007B0BB4;
-			remoteInfo = VoiceLink;
-		};
-		B3811699297E017F007B0BB4 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = B3811675297E017E007B0BB4 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = B381167C297E017E007B0BB4;
-			remoteInfo = VoiceLink;
-		};
-/* End PBXContainerItemProxy section */
-
 /* Begin PBXFileReference section */
-		B3235255297F9F2000F754A6 /* TabContainerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabContainerView.swift; sourceTree = "<group>"; };
+		B3235255297F9F2000F754A6 /* TabsContainerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabsContainerView.swift; sourceTree = "<group>"; };
 		B34D2B182A6464E8007FE727 /* PhraseCategory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhraseCategory.swift; sourceTree = "<group>"; };
 		B34D2B1B2A646A65007FE727 /* Phrases.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Phrases.swift; sourceTree = "<group>"; };
 		B366E9BF2AF078C10018AD96 /* EntryScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntryScreen.swift; sourceTree = "<group>"; };
@@ -53,36 +29,11 @@
 		B3811684297E017F007B0BB4 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		B3811686297E017F007B0BB4 /* VoiceLink.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = VoiceLink.entitlements; sourceTree = "<group>"; };
 		B3811688297E017F007B0BB4 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
-		B381168E297E017F007B0BB4 /* VoiceLinkTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = VoiceLinkTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		B3811692297E017F007B0BB4 /* VoiceLinkTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceLinkTests.swift; sourceTree = "<group>"; };
-		B3811698297E017F007B0BB4 /* VoiceLinkUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = VoiceLinkUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		B381169C297E017F007B0BB4 /* VoiceLinkUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceLinkUITests.swift; sourceTree = "<group>"; };
-		B381169E297E017F007B0BB4 /* VoiceLinkUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceLinkUITestsLaunchTests.swift; sourceTree = "<group>"; };
 		B38116AF297E0271007B0BB4 /* PhrasesViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhrasesViewModel.swift; sourceTree = "<group>"; };
-		B398CC672AF049C300C13023 /* SettingsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsScreen.swift; sourceTree = "<group>"; };
-		B3C158752B16D6E3000E2E3A /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
-		B3C158772B16D7A7000E2E3A /* MyTipsStoreKitConfiguration.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = MyTipsStoreKitConfiguration.storekit; sourceTree = "<group>"; };
-		B3C158792B16D8C7000E2E3A /* TipsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipsScreen.swift; sourceTree = "<group>"; };
-		B3C1587B2B16DA79000E2E3A /* TipStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipStore.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		B381167A297E017E007B0BB4 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				B3C158762B16D6E3000E2E3A /* StoreKit.framework in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		B381168B297E017F007B0BB4 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		B3811695297E017F007B0BB4 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -105,7 +56,6 @@
 			isa = PBXGroup;
 			children = (
 				B366E9BF2AF078C10018AD96 /* EntryScreen.swift */,
-				B3C158792B16D8C7000E2E3A /* TipsScreen.swift */,
 			);
 			path = Entry;
 			sourceTree = "<group>";
@@ -114,8 +64,6 @@
 			isa = PBXGroup;
 			children = (
 				B381167F297E017E007B0BB4 /* VoiceLink */,
-				B3811691297E017F007B0BB4 /* VoiceLinkTests */,
-				B381169B297E017F007B0BB4 /* VoiceLinkUITests */,
 				B381167E297E017E007B0BB4 /* Products */,
 				B3C158742B16D6E3000E2E3A /* Frameworks */,
 			);
@@ -125,8 +73,6 @@
 			isa = PBXGroup;
 			children = (
 				B381167D297E017E007B0BB4 /* VoiceLink.app */,
-				B381168E297E017F007B0BB4 /* VoiceLinkTests.xctest */,
-				B3811698297E017F007B0BB4 /* VoiceLinkUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -135,12 +81,10 @@
 			isa = PBXGroup;
 			children = (
 				B3811680297E017E007B0BB4 /* VoiceLinkApp.swift */,
-				B3C158772B16D7A7000E2E3A /* MyTipsStoreKitConfiguration.storekit */,
-				B3235255297F9F2000F754A6 /* TabContainerView.swift */,
+				B3235255297F9F2000F754A6 /* TabsContainerView.swift */,
 				B366E9BE2AF078AA0018AD96 /* Entry */,
 				B34D2B1A2A646A3A007FE727 /* Utilities */,
 				B38116AB297E0191007B0BB4 /* Phrases */,
-				B38116AE297E01AC007B0BB4 /* Settings */,
 				B3811684297E017F007B0BB4 /* Assets.xcassets */,
 				B3811686297E017F007B0BB4 /* VoiceLink.entitlements */,
 				B3811687297E017F007B0BB4 /* Preview Content */,
@@ -156,23 +100,6 @@
 			path = "Preview Content";
 			sourceTree = "<group>";
 		};
-		B3811691297E017F007B0BB4 /* VoiceLinkTests */ = {
-			isa = PBXGroup;
-			children = (
-				B3811692297E017F007B0BB4 /* VoiceLinkTests.swift */,
-			);
-			path = VoiceLinkTests;
-			sourceTree = "<group>";
-		};
-		B381169B297E017F007B0BB4 /* VoiceLinkUITests */ = {
-			isa = PBXGroup;
-			children = (
-				B381169C297E017F007B0BB4 /* VoiceLinkUITests.swift */,
-				B381169E297E017F007B0BB4 /* VoiceLinkUITestsLaunchTests.swift */,
-			);
-			path = VoiceLinkUITests;
-			sourceTree = "<group>";
-		};
 		B38116AB297E0191007B0BB4 /* Phrases */ = {
 			isa = PBXGroup;
 			children = (
@@ -182,19 +109,9 @@
 			path = Phrases;
 			sourceTree = "<group>";
 		};
-		B38116AE297E01AC007B0BB4 /* Settings */ = {
-			isa = PBXGroup;
-			children = (
-				B398CC672AF049C300C13023 /* SettingsScreen.swift */,
-				B3C1587B2B16DA79000E2E3A /* TipStore.swift */,
-			);
-			path = Settings;
-			sourceTree = "<group>";
-		};
 		B3C158742B16D6E3000E2E3A /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				B3C158752B16D6E3000E2E3A /* StoreKit.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -219,42 +136,6 @@
 			productReference = B381167D297E017E007B0BB4 /* VoiceLink.app */;
 			productType = "com.apple.product-type.application";
 		};
-		B381168D297E017F007B0BB4 /* VoiceLinkTests */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = B38116A5297E017F007B0BB4 /* Build configuration list for PBXNativeTarget "VoiceLinkTests" */;
-			buildPhases = (
-				B381168A297E017F007B0BB4 /* Sources */,
-				B381168B297E017F007B0BB4 /* Frameworks */,
-				B381168C297E017F007B0BB4 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				B3811690297E017F007B0BB4 /* PBXTargetDependency */,
-			);
-			name = VoiceLinkTests;
-			productName = VoiceLinkTests;
-			productReference = B381168E297E017F007B0BB4 /* VoiceLinkTests.xctest */;
-			productType = "com.apple.product-type.bundle.unit-test";
-		};
-		B3811697297E017F007B0BB4 /* VoiceLinkUITests */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = B38116A8297E017F007B0BB4 /* Build configuration list for PBXNativeTarget "VoiceLinkUITests" */;
-			buildPhases = (
-				B3811694297E017F007B0BB4 /* Sources */,
-				B3811695297E017F007B0BB4 /* Frameworks */,
-				B3811696297E017F007B0BB4 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				B381169A297E017F007B0BB4 /* PBXTargetDependency */,
-			);
-			name = VoiceLinkUITests;
-			productName = VoiceLinkUITests;
-			productReference = B3811698297E017F007B0BB4 /* VoiceLinkUITests.xctest */;
-			productType = "com.apple.product-type.bundle.ui-testing";
-		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -267,14 +148,6 @@
 				TargetAttributes = {
 					B381167C297E017E007B0BB4 = {
 						CreatedOnToolsVersion = 14.2;
-					};
-					B381168D297E017F007B0BB4 = {
-						CreatedOnToolsVersion = 14.2;
-						TestTargetID = B381167C297E017E007B0BB4;
-					};
-					B3811697297E017F007B0BB4 = {
-						CreatedOnToolsVersion = 14.2;
-						TestTargetID = B381167C297E017E007B0BB4;
 					};
 				};
 			};
@@ -292,8 +165,6 @@
 			projectRoot = "";
 			targets = (
 				B381167C297E017E007B0BB4 /* VoiceLink */,
-				B381168D297E017F007B0BB4 /* VoiceLinkTests */,
-				B3811697297E017F007B0BB4 /* VoiceLinkUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -308,20 +179,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		B381168C297E017F007B0BB4 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		B3811696297E017F007B0BB4 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -330,49 +187,16 @@
 			buildActionMask = 2147483647;
 			files = (
 				B3811683297E017E007B0BB4 /* PhrasesScreen.swift in Sources */,
-				B398CC682AF049C300C13023 /* SettingsScreen.swift in Sources */,
 				B34D2B192A6464E8007FE727 /* PhraseCategory.swift in Sources */,
-				B3235256297F9F2000F754A6 /* TabContainerView.swift in Sources */,
-				B3C1587C2B16DA79000E2E3A /* TipStore.swift in Sources */,
+				B3235256297F9F2000F754A6 /* TabsContainerView.swift in Sources */,
 				B38116B0297E0271007B0BB4 /* PhrasesViewModel.swift in Sources */,
 				B3811681297E017E007B0BB4 /* VoiceLinkApp.swift in Sources */,
-				B3C1587A2B16D8C7000E2E3A /* TipsScreen.swift in Sources */,
 				B366E9C02AF078C10018AD96 /* EntryScreen.swift in Sources */,
 				B34D2B1C2A646A65007FE727 /* Phrases.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		B381168A297E017F007B0BB4 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				B3811693297E017F007B0BB4 /* VoiceLinkTests.swift in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		B3811694297E017F007B0BB4 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				B381169D297E017F007B0BB4 /* VoiceLinkUITests.swift in Sources */,
-				B381169F297E017F007B0BB4 /* VoiceLinkUITestsLaunchTests.swift in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXSourcesBuildPhase section */
-
-/* Begin PBXTargetDependency section */
-		B3811690297E017F007B0BB4 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = B381167C297E017E007B0BB4 /* VoiceLink */;
-			targetProxy = B381168F297E017F007B0BB4 /* PBXContainerItemProxy */;
-		};
-		B381169A297E017F007B0BB4 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = B381167C297E017E007B0BB4 /* VoiceLink */;
-			targetProxy = B3811699297E017F007B0BB4 /* PBXContainerItemProxy */;
-		};
-/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		B38116A0297E017F007B0BB4 /* Debug */ = {
@@ -562,96 +386,6 @@
 			};
 			name = Release;
 		};
-		B38116A6297E017F007B0BB4 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 84Y9NU7GV5;
-				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
-				MACOSX_DEPLOYMENT_TARGET = 13.1;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "fi-studios.VoiceLinkTests";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = auto;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/VoiceLink.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/VoiceLink";
-			};
-			name = Debug;
-		};
-		B38116A7297E017F007B0BB4 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 84Y9NU7GV5;
-				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
-				MACOSX_DEPLOYMENT_TARGET = 13.1;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "fi-studios.VoiceLinkTests";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = auto;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/VoiceLink.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/VoiceLink";
-			};
-			name = Release;
-		};
-		B38116A9297E017F007B0BB4 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 84Y9NU7GV5;
-				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
-				MACOSX_DEPLOYMENT_TARGET = 13.1;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "fi-studios.VoiceLinkUITests";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = auto;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = VoiceLink;
-			};
-			name = Debug;
-		};
-		B38116AA297E017F007B0BB4 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 84Y9NU7GV5;
-				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
-				MACOSX_DEPLOYMENT_TARGET = 13.1;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "fi-studios.VoiceLinkUITests";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = auto;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = VoiceLink;
-			};
-			name = Release;
-		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -669,24 +403,6 @@
 			buildConfigurations = (
 				B38116A3297E017F007B0BB4 /* Debug */,
 				B38116A4297E017F007B0BB4 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		B38116A5297E017F007B0BB4 /* Build configuration list for PBXNativeTarget "VoiceLinkTests" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				B38116A6297E017F007B0BB4 /* Debug */,
-				B38116A7297E017F007B0BB4 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		B38116A8297E017F007B0BB4 /* Build configuration list for PBXNativeTarget "VoiceLinkUITests" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				B38116A9297E017F007B0BB4 /* Debug */,
-				B38116AA297E017F007B0BB4 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
