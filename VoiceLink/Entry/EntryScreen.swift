@@ -80,6 +80,8 @@ struct EntryScreen: View {
         let utterance = AVSpeechUtterance(string: text)
         utterance.voice = .init(language: "en-US")
         
+        // Prevent phrases overlapping
+        guard synthesizer.isSpeaking == false else { return }
         synthesizer.speak(utterance)
     }
 }
