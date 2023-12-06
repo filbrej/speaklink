@@ -13,9 +13,9 @@ struct SettingsScreen: View {
     private let appearanceManager = AppearanceManager()
 
     var body: some View {
-        NavigationView {
+        NavigationStack {
             Form {
-                Section("General Settings") {
+                Section("Appearance") {
                     Group {
                         ForEach(appearanceManager.appearances) { appearance in
                             Button {
@@ -40,16 +40,23 @@ struct SettingsScreen: View {
                     })
                 }
 
-                Section {
+                Section("Feedback") {
+                    Button("Send feedback") {
+                        
+                    }
                     Button("Leave a Review") {
                         
                     }
+                }
+                
+                Section {
                     Button("Leave a tip!") {
                         
                     }
                 }
             }
             .navigationBarTitle("Settings")
+            .navigationBarTitleDisplayMode(.inline)
         }
     }
 }

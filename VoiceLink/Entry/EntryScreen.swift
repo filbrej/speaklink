@@ -55,6 +55,7 @@ struct EntryScreen: View {
                 Text("Your device's volume is a little low, which might make it hard for others to hear what you want to say. Use the volume buttons it adjust it.")
             })
             .navigationTitle("Custom Entry")
+            .navigationBarTitleDisplayMode(.inline)
             .onTapGesture {
                 isFocused = false
             }
