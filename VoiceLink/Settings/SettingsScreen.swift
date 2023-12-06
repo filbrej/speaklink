@@ -43,8 +43,8 @@ struct SettingsScreen: View {
                 }
 
                 Section {
-                    Button("Send feedback") {
-                        
+                    Link(destination: URL(string: "https://twitter.com/itsjustfil_")!) {
+                            Text("Send feedback")
                     }
                     Button("Leave a Review") {
                         ReviewManager.requestReviewManually()
