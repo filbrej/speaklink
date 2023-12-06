@@ -31,7 +31,7 @@ struct PhrasesScreen: View {
                 volumeManager.checkDeviceVolume()
             }
             .alert("Check your device's volume level.",
-                   isPresented: $volumeManager.shouldPresentNoVolumeAlert,
+                   isPresented: $volumeManager.shouldPresentLowVolumeAlert,
                    actions: {
                 Button("OK") { }
             },

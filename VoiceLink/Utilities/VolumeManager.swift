@@ -11,7 +11,7 @@ import AVKit
 @Observable
 final class VolumeManager {
     
-    var shouldPresentNoVolumeAlert = false
+    var shouldPresentLowVolumeAlert = false
 
     init() {
         checkDeviceVolume()
@@ -23,7 +23,7 @@ final class VolumeManager {
         do {
             try session.setActive(true)
             let outputVolume = session.outputVolume
-            shouldPresentNoVolumeAlert = (outputVolume < 0.25)
+            shouldPresentLowVolumeAlert = (outputVolume < 0.25)
         } catch {
             debugPrint(error.localizedDescription)
         }

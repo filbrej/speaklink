@@ -8,6 +8,5 @@
 import Foundation
 
 struct AppStorageValue {
-    static let appAppearance = "appAppearance"
     static let speechSpeed = "speechSpeed"
 }

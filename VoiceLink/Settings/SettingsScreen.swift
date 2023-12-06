@@ -9,10 +9,8 @@ import SwiftUI
 import AVKit
 
 struct SettingsScreen: View {
-    private let appearanceManager = AppearanceManager()
     private let speechManager = SpeechManager()
     
-    @AppStorage(AppStorageValue.appAppearance) var selectedAppearance: AppAppearance = .system
     @AppStorage(AppStorageValue.speechSpeed) var speechSpeed = 0.5
     
     var body: some View {
@@ -20,33 +18,9 @@ struct SettingsScreen: View {
             Form {
                 Section("Speech") {
                     VStack {
-                        Text("Speech speed: \(speechSpeed * 200, specifier: "%.0f")%")
+                        Text("Speech speed: \(speechManager.speechSpeed * 200, specifier: "%.0f")%")
                         Slider(value: $speechSpeed)
                     }
-                }
-                
-                Section("Appearance") {
-                    Group {
-                        ForEach(appearanceManager.appearances) { appearance in
-                            Button {
-                                selectedAppearance = appearance
-                            } label: {
-                                HStack {
-                                    Text(appearance.title)
-                                    Spacer()
-                                    
-                                    Image(systemName: "checkmark")
-                                        .resizable()
-                                        .scaledToFit()
-                                        .frame(width: 16)
-                                        .opacity(appearance == selectedAppearance ? 1.0 : 0)
-                                }.tint(.primary)
-                            }
-                        }
-                    }
-                    .onChange(of: selectedAppearance, { _, _ in
-                        appearanceManager.overrideDisplayMode()
-                    })
                 }
 
                 Section("Feedback") {
