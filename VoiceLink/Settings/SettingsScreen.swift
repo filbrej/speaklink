@@ -9,15 +9,35 @@ import SwiftUI
 import AVKit
 
 struct SettingsScreen: View {
-    @State private var darkModeEnabled = false
+    @AppStorage("selectedAppearance") var selectedAppearance: AppAppearance = .system
+    private let appearanceManager = AppearanceManager()
 
     var body: some View {
         NavigationView {
             Form {
                 Section("General Settings") {
-                    Toggle(isOn: $darkModeEnabled) {
-                        Text("Dark Mode")
+                    Group {
+                        ForEach(appearanceManager.appearances) { appearance in
+                            Button {
+                                selectedAppearance = appearance
+                            } label: {
+                                HStack {
+                                    Text(appearance.title)
+                                    Spacer()
+                                    
+                                    if appearance == selectedAppearance {
+                                        Image(systemName: "checkmark")
+                                            .resizable()
+                                            .scaledToFit()
+                                            .frame(width: 16)
+                                    }
+                                }.tint(.primary)
+                            }
+                        }
                     }
+                    .onChange(of: selectedAppearance, { _, _ in
+                        appearanceManager.overrideDisplayMode()
+                    })
                 }
 
                 Section {
@@ -27,8 +47,6 @@ struct SettingsScreen: View {
                     Button("Leave a tip!") {
                         
                     }
-                } footer: {
-                    Text("I know, I know, but this app will **never** use ads. ")
                 }
             }
             .navigationBarTitle("Settings")
