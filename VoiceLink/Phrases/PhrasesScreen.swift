@@ -38,8 +38,6 @@ struct PhrasesScreen: View {
                    message: {
                 Text("Your device's volume is a little low, which might make it hard for others to hear what you want to say. Use the volume buttons it adjust it.")
             })
-            .navigationTitle("Phrases")
-            .navigationBarTitleDisplayMode(.inline)
             .searchable(
                 text: $viewModel.searchText,
                 placement: .navigationBarDrawer(displayMode: .always)

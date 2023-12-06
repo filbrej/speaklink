@@ -55,12 +55,9 @@ struct SettingsScreen: View {
                     Button("Leave a tip!") {
                         
                     }
-                } footer:  {
-                    Text("I know, I know, we're all tired of being asked to tip everywhere. But I plan on keeping this app free to use and fee of ads, so if you find it useful, a tip goes a long way!")
                 }
             }
             .navigationBarTitle("Settings")
-            .navigationBarTitleDisplayMode(.inline)
         }
     }
 }
