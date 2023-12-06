@@ -73,7 +73,7 @@ struct EntryScreen: View {
                     .foregroundStyle(.white.opacity(enteredText.isEmpty ? 0.5 : 1.0))
                     .padding()
                     .background(.mint.opacity(enteredText.isEmpty ? 0.7 : 1.0).gradient)
-                    .clipShape(RoundedRectangle(cornerRadius: 8))
+                    .clipShape(.rect(cornerRadius: 8, style: .continuous))
                     .padding(.bottom, 4)
             }
         }
