@@ -5,8 +5,8 @@
 //  Created by Filip Brej on 12/6/23.
 //
 
-import Foundation
+import SwiftUI
 
 final class SpeechManager {
-//    @AppStorage("speechSpeed") var speechSpeed = 1
+    @AppStorage("speechSpeed") var speechSpeed = 0.5
 }

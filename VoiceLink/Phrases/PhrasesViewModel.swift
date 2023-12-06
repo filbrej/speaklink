@@ -14,6 +14,8 @@ final class PhrasesViewModel: ObservableObject {
     var searchText = ""
     var phrases: [Phrase] { Phrase.allCases }
     private let synthesizer = AVSpeechSynthesizer()
+    
+    private let speechManager = SpeechManager()
 
     var categories: [PhraseCategory] {
         var result = [PhraseCategory]()
@@ -44,6 +46,7 @@ final class PhrasesViewModel: ObservableObject {
     private func speak(phrase: String) {
         let utterance = AVSpeechUtterance(string: phrase)
         utterance.voice = .init(language: "en-US")
+        utterance.rate = Float(speechManager.speechSpeed)
         synthesizer.speak(utterance)
     }
 }

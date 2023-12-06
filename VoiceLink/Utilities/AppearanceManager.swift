@@ -23,7 +23,7 @@ enum AppAppearance: Int, CaseIterable, Identifiable {
 
 final class AppearanceManager {
 
-    @AppStorage("selectedAppearance") var selectedAppearance: AppAppearance = .light
+    @AppStorage(AppStorageValue.appAppearance) var selectedAppearance: AppAppearance = .light
     private(set) var userInterfaceStyle: ColorScheme? = .dark
     private(set) var appearances = AppAppearance.allCases
 

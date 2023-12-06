@@ -14,12 +14,14 @@ struct EntryScreen: View {
     @FocusState private var isFocused: Bool
     @Bindable private var volumeManager = VolumeManager()
     private let synthesizer = AVSpeechSynthesizer()
-
     
+    private let speechManager = SpeechManager()
+
     private let placeholders: [String] = [
         "You look great today!",
         "How was your day?",
         "Do you need anything?",
+        "I want to watch a movie"
     ]
     
     var body: some View {
@@ -80,6 +82,7 @@ struct EntryScreen: View {
     private func speak(text: String) {
         let utterance = AVSpeechUtterance(string: text)
         utterance.voice = .init(language: "en-US")
+        utterance.rate = Float(speechManager.speechSpeed)
         
         // Prevent phrases overlapping
         guard synthesizer.isSpeaking == false else { return }

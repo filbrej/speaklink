@@ -9,17 +9,18 @@ import SwiftUI
 import AVKit
 
 struct SettingsScreen: View {
-    @AppStorage("selectedAppearance") var selectedAppearance: AppAppearance = .system
     private let appearanceManager = AppearanceManager()
+    private let speechManager = SpeechManager()
     
-    @State var speechSpeed = 1.0
-
+    @AppStorage(AppStorageValue.appAppearance) var selectedAppearance: AppAppearance = .system
+    @AppStorage(AppStorageValue.speechSpeed) var speechSpeed = 0.5
+    
     var body: some View {
         NavigationStack {
             Form {
                 Section("Speech") {
                     VStack {
-                        Text("Speech speed: \(speechSpeed * 100, specifier: "%.0f")%")
+                        Text("Speech speed: \(speechSpeed * 200, specifier: "%.0f")%")
                         Slider(value: $speechSpeed)
                     }
                 }
@@ -34,12 +35,11 @@ struct SettingsScreen: View {
                                     Text(appearance.title)
                                     Spacer()
                                     
-                                    if appearance == selectedAppearance {
-                                        Image(systemName: "checkmark")
-                                            .resizable()
-                                            .scaledToFit()
-                                            .frame(width: 16)
-                                    }
+                                    Image(systemName: "checkmark")
+                                        .resizable()
+                                        .scaledToFit()
+                                        .frame(width: 16)
+                                        .opacity(appearance == selectedAppearance ? 1.0 : 0)
                                 }.tint(.primary)
                             }
                         }
@@ -63,7 +63,7 @@ struct SettingsScreen: View {
                         
                     }
                 } footer:  {
-                    Text("I know, I know, we're all tired of being asked to tip everywhere. This app will never use ads, and I want to continue to make it better.")
+                    Text("I know, I know, we're all tired of being asked to tip everywhere. But I plan on keeping this app free to use and fee of ads, so if you find it useful, a tip goes a long way!")
                 }
             }
             .navigationBarTitle("Settings")
