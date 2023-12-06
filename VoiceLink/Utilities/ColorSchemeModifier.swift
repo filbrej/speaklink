@@ -23,7 +23,7 @@ enum AppAppearance: Int, CaseIterable, Identifiable {
 
 struct ColorSchemeModifier: ViewModifier {
 
-    @AppStorage(AppStorageValue.appAppearance) var selectedAppearance: AppAppearance = .system
+    @AppStorage(AppStorageKeys.appAppearance) var selectedAppearance: AppAppearance = .system
     var colorScheme: ColorScheme
 
     func body(content: Content) -> some View {

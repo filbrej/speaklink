@@ -7,7 +7,9 @@
 
 import Foundation
 
-struct AppStorageValue {
+struct AppStorageKeys {
     static let speechSpeed = "speechSpeed"
     static let appAppearance = "appAppearance"
+    static var appStartups = "appStartups"
+    static let lastVersionPromptedForReview = "lastVersionPromptedForReview"
 }

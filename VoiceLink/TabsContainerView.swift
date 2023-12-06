@@ -21,7 +21,7 @@ struct TabsContainerView: View {
                 .tabItem {
                     Label("Custom", systemImage: "keyboard")
                 }
-            
+
             SettingsScreen()
                 .tabItem {
                     Label("Settings", systemImage: "gear")
@@ -29,6 +29,9 @@ struct TabsContainerView: View {
         }
         .navigationBarTitleDisplayMode(.inline)
         .modifier(ColorSchemeModifier(colorScheme: colorScheme))
+        .onAppear {
+            ReviewManager.requestReview()
+        }
     }
 }
 

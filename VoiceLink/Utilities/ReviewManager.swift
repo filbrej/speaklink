@@ -1,0 +1,42 @@
+//
+//  ReviewManager.swift
+//  VoiceLink
+//
+//  Created by Filip Brej on 12/6/23.
+//
+
+import StoreKit
+import Foundation
+
+final class ReviewManager {
+    
+    static func requestReview() {
+        // Count the amount of times that the user has opened the app
+        var timesUserOpenedApp = UserDefaults.standard.integer(forKey: AppStorageKeys.appStartups)
+        timesUserOpenedApp += 1
+        UserDefaults.standard.set(timesUserOpenedApp, forKey: AppStorageKeys.appStartups)
+        
+        let infoDictionaryKey = kCFBundleVersionKey as String
+        guard let currentVersion = Bundle.main.object(forInfoDictionaryKey: infoDictionaryKey) as? String
+            else { fatalError("Expected to find a bundle version in the info dictionary") }
+
+        let lastVersionPromptedForReview = UserDefaults.standard.string(forKey: AppStorageKeys.lastVersionPromptedForReview)
+        
+        DispatchQueue.main.async {
+            let scenes = UIApplication.shared.connectedScenes
+            let activeScene = scenes.first(where: { $0.activationState == .foregroundActive })
+            guard let scene = activeScene as? UIWindowScene,
+                  timesUserOpenedApp > 10,
+                  currentVersion != lastVersionPromptedForReview
+            else { return }
+            SKStoreReviewController.requestReview(in: scene)
+        }
+    }
+    
+    static func requestReviewManually() {
+        let url = "https://apps.apple.com/app/id6473855686?action=write-review"
+        guard let writeReviewURL = URL(string: url)
+            else { fatalError("Expected a valid URL") }
+        UIApplication.shared.open(writeReviewURL, options: [:], completionHandler: nil)
+    }
+}

@@ -11,8 +11,8 @@ import AVKit
 struct SettingsScreen: View {
     private let speechManager = SpeechManager()
     
-    @AppStorage(AppStorageValue.speechSpeed) var speechSpeed = 0.5
-    @AppStorage(AppStorageValue.appAppearance) var selectedAppearance: AppAppearance = .system
+    @AppStorage(AppStorageKeys.speechSpeed) var speechSpeed = 0.5
+    @AppStorage(AppStorageKeys.appAppearance) var selectedAppearance: AppAppearance = .system
     
     var body: some View {
         NavigationStack {
@@ -47,7 +47,7 @@ struct SettingsScreen: View {
                         
                     }
                     Button("Leave a Review") {
-                        
+                        ReviewManager.requestReviewManually()
                     }
                 } header: {
                     Text("Feedback")

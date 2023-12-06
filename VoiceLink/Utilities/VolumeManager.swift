@@ -17,7 +17,6 @@ final class VolumeManager {
         checkDeviceVolume()
     }
     
-    
     func checkDeviceVolume() {
         let session = AVAudioSession.sharedInstance()
         do {
