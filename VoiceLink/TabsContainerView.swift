@@ -16,19 +16,16 @@ struct TabsContainerView: View {
                 .tabItem {
                     Label("Phrases", systemImage: "square.grid.3x3")
                 }
-                .navigationTitle("Phrases")
             
             EntryScreen()
                 .tabItem {
                     Label("Custom", systemImage: "keyboard")
                 }
-                .navigationTitle("Custom")
             
             SettingsScreen()
                 .tabItem {
                     Label("Settings", systemImage: "gear")
                 }
-                .navigationTitle("Settings")
         }
         .navigationBarTitleDisplayMode(.inline)
         .modifier(ColorSchemeModifier(colorScheme: colorScheme))

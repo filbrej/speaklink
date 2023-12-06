@@ -45,6 +45,8 @@ struct EntryScreen: View {
                     .lineLimit(5, reservesSpace: true)
                 }.padding(.top, 36)
             }
+            .navigationTitle("Custom Entry")
+            .navigationBarTitleDisplayMode(.inline)
             .onAppear {
                 volumeManager.checkDeviceVolume()
             }

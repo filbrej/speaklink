@@ -42,22 +42,30 @@ struct SettingsScreen: View {
                     }
                 }
 
-                Section("Feedback") {
+                Section {
                     Button("Send feedback") {
                         
                     }
                     Button("Leave a Review") {
                         
                     }
+                } header: {
+                    Text("Feedback")
+                } footer: {
+                    Text("I'm always looking for ways to make my apps better. You can leave a review on the App Store or reach out to me directly on [Twitter](https://twitter.com/itsjustfil_) as well!")
                 }
+
                 
                 Section {
                     Button("Leave a tip!") {
                         
                     }
+                } footer: {
+                    Text("If you've found this app useful, please consider leaving a tip! It goes a long way 😊")
                 }
             }
-            .navigationBarTitle("Settings")
+            .navigationTitle("Settings")
+            .navigationBarTitleDisplayMode(.inline)
         }
     }
 }

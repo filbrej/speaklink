@@ -27,6 +27,8 @@ struct PhrasesScreen: View {
                     gridView
                 }
             }
+            .navigationTitle("Phrases")
+            .navigationBarTitleDisplayMode(.inline)
             .onAppear {
                 volumeManager.checkDeviceVolume()
             }
