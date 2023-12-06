@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		B3235256297F9F2000F754A6 /* TabsContainerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3235255297F9F2000F754A6 /* TabsContainerView.swift */; };
+		B327EBDD2B21074300494B1D /* ColorSchemeModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = B327EBDC2B21074300494B1D /* ColorSchemeModifier.swift */; };
 		B34D2B192A6464E8007FE727 /* PhraseCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = B34D2B182A6464E8007FE727 /* PhraseCategory.swift */; };
 		B34D2B1C2A646A65007FE727 /* Phrases.swift in Sources */ = {isa = PBXBuildFile; fileRef = B34D2B1B2A646A65007FE727 /* Phrases.swift */; };
 		B366E9C02AF078C10018AD96 /* EntryScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = B366E9BF2AF078C10018AD96 /* EntryScreen.swift */; };
@@ -24,6 +25,7 @@
 
 /* Begin PBXFileReference section */
 		B3235255297F9F2000F754A6 /* TabsContainerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabsContainerView.swift; sourceTree = "<group>"; };
+		B327EBDC2B21074300494B1D /* ColorSchemeModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorSchemeModifier.swift; sourceTree = "<group>"; };
 		B34D2B182A6464E8007FE727 /* PhraseCategory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhraseCategory.swift; sourceTree = "<group>"; };
 		B34D2B1B2A646A65007FE727 /* Phrases.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Phrases.swift; sourceTree = "<group>"; };
 		B366E9BF2AF078C10018AD96 /* EntryScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntryScreen.swift; sourceTree = "<group>"; };
@@ -56,6 +58,7 @@
 			children = (
 				B39DA22D2B20ED1E00F19B72 /* SpeechManager.swift */,
 				B39DA22F2B20F6C200F19B72 /* AppStorageValues.swift */,
+				B327EBDC2B21074300494B1D /* ColorSchemeModifier.swift */,
 				B34D2B182A6464E8007FE727 /* PhraseCategory.swift */,
 				B34D2B1B2A646A65007FE727 /* Phrases.swift */,
 				B3934C7C2B1FD6CE00FBE47B /* VolumeManager.swift */,
@@ -207,6 +210,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				B3811683297E017E007B0BB4 /* PhrasesScreen.swift in Sources */,
+				B327EBDD2B21074300494B1D /* ColorSchemeModifier.swift in Sources */,
 				B3934C802B1FE2DE00FBE47B /* SettingsScreen.swift in Sources */,
 				B3934C7D2B1FD6CE00FBE47B /* VolumeManager.swift in Sources */,
 				B34D2B192A6464E8007FE727 /* PhraseCategory.swift in Sources */,

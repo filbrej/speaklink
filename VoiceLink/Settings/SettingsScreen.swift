@@ -12,6 +12,7 @@ struct SettingsScreen: View {
     private let speechManager = SpeechManager()
     
     @AppStorage(AppStorageValue.speechSpeed) var speechSpeed = 0.5
+    @AppStorage(AppStorageValue.appAppearance) var selectedAppearance: AppAppearance = .system
     
     var body: some View {
         NavigationStack {
@@ -20,6 +21,24 @@ struct SettingsScreen: View {
                     VStack {
                         Text("Speech speed: \(speechManager.speechSpeed * 200, specifier: "%.0f")%")
                         Slider(value: $speechSpeed)
+                    }
+                }
+                
+                Section("Appearance") {
+                    ForEach(AppAppearance.allCases) { appearance in
+                        Button {
+                            selectedAppearance = appearance
+                        } label: {
+                            HStack {
+                                Text(appearance.title)
+                                Spacer()
+                                Image(systemName: "checkmark")
+                                    .resizable()
+                                    .scaledToFit()
+                                    .frame(height: 16)
+                                    .opacity(appearance == selectedAppearance ? 1 : 0)
+                            }.tint(.primary)
+                        }
                     }
                 }
 

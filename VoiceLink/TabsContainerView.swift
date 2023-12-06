@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct TabsContainerView: View {
+    @Environment(\.colorScheme) var colorScheme
+    
     var body: some View {
         TabView {
             PhrasesScreen()
@@ -24,7 +26,7 @@ struct TabsContainerView: View {
                 .tabItem {
                     Label("Settings", systemImage: "gear")
                 }
-        }
+        }.modifier(ColorSchemeModifier(colorScheme: colorScheme))
     }
 }
 
