@@ -47,6 +47,8 @@ final class PhrasesViewModel: ObservableObject {
         let utterance = AVSpeechUtterance(string: phrase)
         utterance.voice = .init(language: "en-US")
         utterance.rate = Float(speechManager.speechSpeed)
+
+        guard synthesizer.isSpeaking == false else { return }
         synthesizer.speak(utterance)
     }
 }
