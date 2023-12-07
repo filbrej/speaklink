@@ -9,10 +9,13 @@ import SwiftUI
 
 @main
 struct VoiceLinkApp: App {
+    
+    @StateObject private var store = TipsStore()
 
     var body: some Scene {
         WindowGroup {
             TabsContainerView()
+                .environmentObject(store)
         }
     }
 }

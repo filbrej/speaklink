@@ -9,7 +9,8 @@ import SwiftUI
 
 struct TabsContainerView: View {
     @Environment(\.colorScheme) var colorScheme
-    
+    @EnvironmentObject private var store: TipsStore
+
     var body: some View {
         TabView {
             PhrasesScreen()
@@ -17,7 +18,7 @@ struct TabsContainerView: View {
                     Label("Phrases", systemImage: "square.grid.3x3")
                 }
             
-            EntryScreen()
+            CustomPhraseEntryScreen()
                 .tabItem {
                     Label("Custom", systemImage: "keyboard")
                 }

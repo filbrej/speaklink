@@ -13,9 +13,7 @@ final class VolumeManager {
     
     var shouldPresentLowVolumeAlert = false
 
-    init() {
-        checkDeviceVolume()
-    }
+    init() { }
     
     func checkDeviceVolume() {
         let session = AVAudioSession.sharedInstance()

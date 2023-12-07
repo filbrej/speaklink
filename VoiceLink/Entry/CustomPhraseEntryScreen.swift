@@ -1,5 +1,5 @@
 //
-//  EntryScreen.swift
+//  CustomPhraseEntryScreen.swift
 //  VoiceLink
 //
 //  Created by Filip Brej on 10/30/23.
@@ -8,7 +8,7 @@
 import SwiftUI
 import AVKit
 
-struct EntryScreen: View {
+struct CustomPhraseEntryScreen: View {
     
     @State private var enteredText: String = ""
     @FocusState private var isFocused: Bool
@@ -91,5 +91,5 @@ struct EntryScreen: View {
 }
 
 #Preview {
-    EntryScreen()
+    CustomPhraseEntryScreen()
 }

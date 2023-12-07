@@ -7,12 +7,14 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		B31821CC2B221B0C00541132 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B31821CB2B221B0C00541132 /* StoreKit.framework */; };
 		B3235256297F9F2000F754A6 /* TabsContainerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3235255297F9F2000F754A6 /* TabsContainerView.swift */; };
 		B327EBDD2B21074300494B1D /* ColorSchemeModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = B327EBDC2B21074300494B1D /* ColorSchemeModifier.swift */; };
 		B327EBDF2B2117F900494B1D /* ReviewManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B327EBDE2B2117F900494B1D /* ReviewManager.swift */; };
+		B327EBE12B212CAA00494B1D /* TipsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B327EBE02B212CAA00494B1D /* TipsStore.swift */; };
 		B34D2B192A6464E8007FE727 /* PhraseCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = B34D2B182A6464E8007FE727 /* PhraseCategory.swift */; };
 		B34D2B1C2A646A65007FE727 /* Phrases.swift in Sources */ = {isa = PBXBuildFile; fileRef = B34D2B1B2A646A65007FE727 /* Phrases.swift */; };
-		B366E9C02AF078C10018AD96 /* EntryScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = B366E9BF2AF078C10018AD96 /* EntryScreen.swift */; };
+		B366E9C02AF078C10018AD96 /* CustomPhraseEntryScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = B366E9BF2AF078C10018AD96 /* CustomPhraseEntryScreen.swift */; };
 		B3811681297E017E007B0BB4 /* VoiceLinkApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3811680297E017E007B0BB4 /* VoiceLinkApp.swift */; };
 		B3811683297E017E007B0BB4 /* PhrasesScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3811682297E017E007B0BB4 /* PhrasesScreen.swift */; };
 		B3811685297E017F007B0BB4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B3811684297E017F007B0BB4 /* Assets.xcassets */; };
@@ -25,12 +27,15 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		B31821CB2B221B0C00541132 /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
+		B31821CD2B221B2E00541132 /* TipJarConfiguration.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = TipJarConfiguration.storekit; sourceTree = "<group>"; };
 		B3235255297F9F2000F754A6 /* TabsContainerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabsContainerView.swift; sourceTree = "<group>"; };
 		B327EBDC2B21074300494B1D /* ColorSchemeModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorSchemeModifier.swift; sourceTree = "<group>"; };
 		B327EBDE2B2117F900494B1D /* ReviewManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewManager.swift; sourceTree = "<group>"; };
+		B327EBE02B212CAA00494B1D /* TipsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipsStore.swift; sourceTree = "<group>"; };
 		B34D2B182A6464E8007FE727 /* PhraseCategory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhraseCategory.swift; sourceTree = "<group>"; };
 		B34D2B1B2A646A65007FE727 /* Phrases.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Phrases.swift; sourceTree = "<group>"; };
-		B366E9BF2AF078C10018AD96 /* EntryScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntryScreen.swift; sourceTree = "<group>"; };
+		B366E9BF2AF078C10018AD96 /* CustomPhraseEntryScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomPhraseEntryScreen.swift; sourceTree = "<group>"; };
 		B381167D297E017E007B0BB4 /* VoiceLink.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = VoiceLink.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B3811680297E017E007B0BB4 /* VoiceLinkApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceLinkApp.swift; sourceTree = "<group>"; };
 		B3811682297E017E007B0BB4 /* PhrasesScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhrasesScreen.swift; sourceTree = "<group>"; };
@@ -49,6 +54,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B31821CC2B221B0C00541132 /* StoreKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -64,6 +70,7 @@
 				B327EBDC2B21074300494B1D /* ColorSchemeModifier.swift */,
 				B34D2B182A6464E8007FE727 /* PhraseCategory.swift */,
 				B34D2B1B2A646A65007FE727 /* Phrases.swift */,
+				B327EBE02B212CAA00494B1D /* TipsStore.swift */,
 				B3934C7C2B1FD6CE00FBE47B /* VolumeManager.swift */,
 			);
 			path = Utilities;
@@ -72,7 +79,7 @@
 		B366E9BE2AF078AA0018AD96 /* Entry */ = {
 			isa = PBXGroup;
 			children = (
-				B366E9BF2AF078C10018AD96 /* EntryScreen.swift */,
+				B366E9BF2AF078C10018AD96 /* CustomPhraseEntryScreen.swift */,
 			);
 			path = Entry;
 			sourceTree = "<group>";
@@ -80,6 +87,7 @@
 		B3811674297E017E007B0BB4 = {
 			isa = PBXGroup;
 			children = (
+				B31821CD2B221B2E00541132 /* TipJarConfiguration.storekit */,
 				B381167F297E017E007B0BB4 /* VoiceLink */,
 				B381167E297E017E007B0BB4 /* Products */,
 				B3C158742B16D6E3000E2E3A /* Frameworks */,
@@ -138,6 +146,7 @@
 		B3C158742B16D6E3000E2E3A /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				B31821CB2B221B0C00541132 /* StoreKit.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -220,7 +229,8 @@
 				B3235256297F9F2000F754A6 /* TabsContainerView.swift in Sources */,
 				B38116B0297E0271007B0BB4 /* PhrasesViewModel.swift in Sources */,
 				B3811681297E017E007B0BB4 /* VoiceLinkApp.swift in Sources */,
-				B366E9C02AF078C10018AD96 /* EntryScreen.swift in Sources */,
+				B366E9C02AF078C10018AD96 /* CustomPhraseEntryScreen.swift in Sources */,
+				B327EBE12B212CAA00494B1D /* TipsStore.swift in Sources */,
 				B327EBDF2B2117F900494B1D /* ReviewManager.swift in Sources */,
 				B39DA22E2B20ED1E00F19B72 /* SpeechManager.swift in Sources */,
 				B34D2B1C2A646A65007FE727 /* Phrases.swift in Sources */,
