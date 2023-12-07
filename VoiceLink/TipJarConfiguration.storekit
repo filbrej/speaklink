@@ -1,0 +1,127 @@
+{
+  "identifier" : "1F4E00AE",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "5",
+      "familyShareable" : false,
+      "internalID" : "601AF07C",
+      "localizations" : [
+        {
+          "description" : "",
+          "displayName" : "Buy me a coffee ☕️",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.speaklink.smalltip",
+      "referenceName" : "Small Tip",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "10",
+      "familyShareable" : false,
+      "internalID" : "C759C9B7",
+      "localizations" : [
+        {
+          "description" : "",
+          "displayName" : "Buy me a lunch 🥪",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.speaklink.mediumtip",
+      "referenceName" : "Medium Tip",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "20",
+      "familyShareable" : false,
+      "internalID" : "F48CEF9E",
+      "localizations" : [
+        {
+          "description" : "",
+          "displayName" : "Buy me a combo meal 🥤🍔",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.speaklink.largetip",
+      "referenceName" : "Large Tip",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "50",
+      "familyShareable" : false,
+      "internalID" : "08DDCACF",
+      "localizations" : [
+        {
+          "description" : "",
+          "displayName" : "Buy me dinner 😱",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.speaklink.ultratip",
+      "referenceName" : "Ultra Tip",
+      "type" : "Consumable"
+    }
+  ],
+  "settings" : {
+    "_failTransactionsEnabled" : false,
+    "_locale" : "en_US",
+    "_storefront" : "USA",
+    "_storeKitErrors" : [
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Load Products"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Purchase"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Verification"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "App Store Sync"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Subscription Status"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "App Transaction"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Manage Subscriptions Sheet"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Refund Request Sheet"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Offer Code Redeem Sheet"
+      }
+    ]
+  },
+  "subscriptionGroups" : [
+
+  ],
+  "version" : {
+    "major" : 3,
+    "minor" : 0
+  }
+}

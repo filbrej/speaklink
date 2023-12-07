@@ -12,10 +12,10 @@ typealias PurchaseResult = Product.PurchaseResult
 typealias TransactionLister = Task<Void, Error>
 
 let myTipProducts = [
-    "com.tundsdev.BuildingATipJar.tinyTip",
-    "com.tundsdev.BuildingATipJar.smallTip",
-    "com.tundsdev.BuildingATipJar.mediumTip",
-    "com.tundsdev.BuildingATipJar.largeTip"
+    "com.speaklink.smalltip",
+    "com.speaklink.mediumtip",
+    "com.speaklink.largetip",
+    "com.speaklink.ultratip"
 ]
 
 enum TipsError: LocalizedError {
