@@ -15,9 +15,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "B381167C297E017E007B0BB4"
-               BuildableName = "VoiceLink.app"
-               BlueprintName = "VoiceLink"
-               ReferencedContainer = "container:VoiceLink.xcodeproj">
+               BuildableName = "SpeakLink.app"
+               BlueprintName = "SpeakLink"
+               ReferencedContainer = "container:SpeakLink.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -37,7 +37,7 @@
                BlueprintIdentifier = "B381168D297E017F007B0BB4"
                BuildableName = "VoiceLinkTests.xctest"
                BlueprintName = "VoiceLinkTests"
-               ReferencedContainer = "container:VoiceLink.xcodeproj">
+               ReferencedContainer = "container:SpeakLink.xcodeproj">
             </BuildableReference>
          </TestableReference>
          <TestableReference
@@ -48,7 +48,7 @@
                BlueprintIdentifier = "B3811697297E017F007B0BB4"
                BuildableName = "VoiceLinkUITests.xctest"
                BlueprintName = "VoiceLinkUITests"
-               ReferencedContainer = "container:VoiceLink.xcodeproj">
+               ReferencedContainer = "container:SpeakLink.xcodeproj">
             </BuildableReference>
          </TestableReference>
       </Testables>
@@ -68,9 +68,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "B381167C297E017E007B0BB4"
-            BuildableName = "VoiceLink.app"
-            BlueprintName = "VoiceLink"
-            ReferencedContainer = "container:VoiceLink.xcodeproj">
+            BuildableName = "SpeakLink.app"
+            BlueprintName = "SpeakLink"
+            ReferencedContainer = "container:SpeakLink.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
       <StoreKitConfigurationFileReference
@@ -88,9 +88,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "B381167C297E017E007B0BB4"
-            BuildableName = "VoiceLink.app"
-            BlueprintName = "VoiceLink"
-            ReferencedContainer = "container:VoiceLink.xcodeproj">
+            BuildableName = "SpeakLink.app"
+            BlueprintName = "SpeakLink"
+            ReferencedContainer = "container:SpeakLink.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>
