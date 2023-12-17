@@ -1,6 +1,6 @@
 //
 //  Phrases.swift
-//  VoiceLink
+//  SpeakLink
 //
 //  Created by Filip Brej on 7/16/23.
 //

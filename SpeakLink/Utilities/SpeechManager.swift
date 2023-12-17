@@ -1,6 +1,6 @@
 //
 //  SpeechManager.swift
-//  VoiceLink
+//  SpeakLink
 //
 //  Created by Filip Brej on 12/6/23.
 //

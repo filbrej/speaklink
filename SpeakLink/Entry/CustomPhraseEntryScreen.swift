@@ -1,6 +1,6 @@
 //
 //  CustomPhraseEntryScreen.swift
-//  VoiceLink
+//  SpeakLink
 //
 //  Created by Filip Brej on 10/30/23.
 //

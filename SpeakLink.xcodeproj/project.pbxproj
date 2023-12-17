@@ -15,7 +15,7 @@
 		B34D2B192A6464E8007FE727 /* PhraseCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = B34D2B182A6464E8007FE727 /* PhraseCategory.swift */; };
 		B34D2B1C2A646A65007FE727 /* Phrases.swift in Sources */ = {isa = PBXBuildFile; fileRef = B34D2B1B2A646A65007FE727 /* Phrases.swift */; };
 		B366E9C02AF078C10018AD96 /* CustomPhraseEntryScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = B366E9BF2AF078C10018AD96 /* CustomPhraseEntryScreen.swift */; };
-		B3811681297E017E007B0BB4 /* VoiceLinkApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3811680297E017E007B0BB4 /* VoiceLinkApp.swift */; };
+		B3811681297E017E007B0BB4 /* SpeakLinkApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3811680297E017E007B0BB4 /* SpeakLinkApp.swift */; };
 		B3811683297E017E007B0BB4 /* PhrasesScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3811682297E017E007B0BB4 /* PhrasesScreen.swift */; };
 		B3811685297E017F007B0BB4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B3811684297E017F007B0BB4 /* Assets.xcassets */; };
 		B3811689297E017F007B0BB4 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B3811688297E017F007B0BB4 /* Preview Assets.xcassets */; };
@@ -37,7 +37,7 @@
 		B366E9BF2AF078C10018AD96 /* CustomPhraseEntryScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomPhraseEntryScreen.swift; sourceTree = "<group>"; };
 		B36995712B222A59001B163E /* TipJarConfiguration.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = TipJarConfiguration.storekit; sourceTree = "<group>"; };
 		B381167D297E017E007B0BB4 /* SpeakLink.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SpeakLink.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		B3811680297E017E007B0BB4 /* VoiceLinkApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceLinkApp.swift; sourceTree = "<group>"; };
+		B3811680297E017E007B0BB4 /* SpeakLinkApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeakLinkApp.swift; sourceTree = "<group>"; };
 		B3811682297E017E007B0BB4 /* PhrasesScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhrasesScreen.swift; sourceTree = "<group>"; };
 		B3811684297E017F007B0BB4 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		B3811686297E017F007B0BB4 /* VoiceLink.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = VoiceLink.entitlements; sourceTree = "<group>"; };
@@ -87,7 +87,7 @@
 		B3811674297E017E007B0BB4 = {
 			isa = PBXGroup;
 			children = (
-				B381167F297E017E007B0BB4 /* VoiceLink */,
+				B381167F297E017E007B0BB4 /* SpeakLink */,
 				B381167E297E017E007B0BB4 /* Products */,
 				B3C158742B16D6E3000E2E3A /* Frameworks */,
 			);
@@ -101,10 +101,10 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
-		B381167F297E017E007B0BB4 /* VoiceLink */ = {
+		B381167F297E017E007B0BB4 /* SpeakLink */ = {
 			isa = PBXGroup;
 			children = (
-				B3811680297E017E007B0BB4 /* VoiceLinkApp.swift */,
+				B3811680297E017E007B0BB4 /* SpeakLinkApp.swift */,
 				B36995712B222A59001B163E /* TipJarConfiguration.storekit */,
 				B3235255297F9F2000F754A6 /* TabsContainerView.swift */,
 				B3934C7E2B1FE2D400FBE47B /* Settings */,
@@ -115,7 +115,7 @@
 				B3811686297E017F007B0BB4 /* VoiceLink.entitlements */,
 				B3811687297E017F007B0BB4 /* Preview Content */,
 			);
-			path = VoiceLink;
+			path = SpeakLink;
 			sourceTree = "<group>";
 		};
 		B3811687297E017F007B0BB4 /* Preview Content */ = {
@@ -228,7 +228,7 @@
 				B34D2B192A6464E8007FE727 /* PhraseCategory.swift in Sources */,
 				B3235256297F9F2000F754A6 /* TabsContainerView.swift in Sources */,
 				B38116B0297E0271007B0BB4 /* PhrasesViewModel.swift in Sources */,
-				B3811681297E017E007B0BB4 /* VoiceLinkApp.swift in Sources */,
+				B3811681297E017E007B0BB4 /* SpeakLinkApp.swift in Sources */,
 				B366E9C02AF078C10018AD96 /* CustomPhraseEntryScreen.swift in Sources */,
 				B327EBE12B212CAA00494B1D /* TipsStore.swift in Sources */,
 				B327EBDF2B2117F900494B1D /* ReviewManager.swift in Sources */,
@@ -359,11 +359,11 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = VoiceLink/VoiceLink.entitlements;
+				CODE_SIGN_ENTITLEMENTS = SpeakLink/SpeakLink.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEAD_CODE_STRIPPING = YES;
-				DEVELOPMENT_ASSET_PATHS = "\"VoiceLink/Preview Content\"";
+				DEVELOPMENT_ASSET_PATHS = "\"SpeakLink/Preview Content\"";
 				DEVELOPMENT_TEAM = 84Y9NU7GV5;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
@@ -399,11 +399,11 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = VoiceLink/VoiceLink.entitlements;
+				CODE_SIGN_ENTITLEMENTS = SpeakLink/SpeakLink.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEAD_CODE_STRIPPING = YES;
-				DEVELOPMENT_ASSET_PATHS = "\"VoiceLink/Preview Content\"";
+				DEVELOPMENT_ASSET_PATHS = "\"SpeakLink/Preview Content\"";
 				DEVELOPMENT_TEAM = 84Y9NU7GV5;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;

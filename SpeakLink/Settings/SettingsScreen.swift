@@ -1,6 +1,6 @@
 //
 //  SettingsScreen.swift
-//  VoiceLink
+//  SpeakLink
 //
 //  Created by Filip Brej on 12/5/23.
 //
