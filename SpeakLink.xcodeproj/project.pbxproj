@@ -40,7 +40,7 @@
 		B3811680297E017E007B0BB4 /* SpeakLinkApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeakLinkApp.swift; sourceTree = "<group>"; };
 		B3811682297E017E007B0BB4 /* PhrasesScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhrasesScreen.swift; sourceTree = "<group>"; };
 		B3811684297E017F007B0BB4 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		B3811686297E017F007B0BB4 /* VoiceLink.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = VoiceLink.entitlements; sourceTree = "<group>"; };
+		B3811686297E017F007B0BB4 /* SpeakLink.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SpeakLink.entitlements; sourceTree = "<group>"; };
 		B3811688297E017F007B0BB4 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		B38116AF297E0271007B0BB4 /* PhrasesViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhrasesViewModel.swift; sourceTree = "<group>"; };
 		B3934C7C2B1FD6CE00FBE47B /* VolumeManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VolumeManager.swift; sourceTree = "<group>"; };
@@ -112,7 +112,7 @@
 				B38116AB297E0191007B0BB4 /* Phrases */,
 				B34D2B1A2A646A3A007FE727 /* Utilities */,
 				B3811684297E017F007B0BB4 /* Assets.xcassets */,
-				B3811686297E017F007B0BB4 /* VoiceLink.entitlements */,
+				B3811686297E017F007B0BB4 /* SpeakLink.entitlements */,
 				B3811687297E017F007B0BB4 /* Preview Content */,
 			);
 			path = SpeakLink;
