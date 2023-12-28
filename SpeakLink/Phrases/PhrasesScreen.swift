@@ -22,7 +22,7 @@ struct PhrasesScreen: View {
         NavigationStack {
             ScrollView {
                 if viewModel.filteredPhrases.isEmpty {
-                    emptyView
+                    ContentUnavailableView.search(text: viewModel.searchText)
                 } else {
                     gridView
                 }
@@ -45,14 +45,6 @@ struct PhrasesScreen: View {
                 placement: .navigationBarDrawer(displayMode: .always)
             )
         }
-    }
-    
-    var emptyView: some View {
-        ContentUnavailableView(
-            "No phrases found",
-            systemImage: "bubble.left.and.exclamationmark.bubble.right",
-            description: Text("We could not find a phrase from your search. Please try again.")
-        )
     }
     
     var gridView: some View {
