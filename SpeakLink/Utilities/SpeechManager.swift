@@ -8,5 +8,5 @@
 import SwiftUI
 
 final class SpeechManager {
-    @AppStorage("speechSpeed") var speechSpeed = 0.5
+    @AppStorage(AppStorageKeys.speechSpeed) var speechSpeed = 0.5
 }
