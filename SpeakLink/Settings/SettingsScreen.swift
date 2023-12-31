@@ -43,25 +43,25 @@ struct SettingsScreen: View {
                 }
 
                 Section {
-                    Link(destination: URL(string: "https://twitter.com/itsjustfil_")!) {
-                            Text("Send feedback")
-                    }
                     Button("Leave a Review") {
                         ReviewManager.requestReviewManually()
+                    }
+                    
+                    Link(destination: URL(string: "https://twitter.com/itsjustfil_")!) {
+                            Text("Send feedback on Twitter")
                     }
                 } header: {
                     Text("Feedback")
                 } footer: {
-                    Text("I'm always looking for ways to make my apps better. You can leave a review on the App Store or reach out to me directly on [Twitter](https://twitter.com/itsjustfil_) as well!")
+                    Text("I'm always looking for ways to make my apps better, please consider leaving a review! I'm also active on Twitter, feel free to reach out to me there as well.")
                 }
 
-                
                 Section {
                     Button("Leave a tip!") {
-                        
+                        // TODO: Add tip store logic here
                     }
                 } footer: {
-                    Text("If you've found this app useful, please consider leaving a tip! It goes a long way 😊")
+                    Text("If you're finding this app useful, leaving a tip goes a long way! SpeakLink will always be free, and will **never** use ads. Ever.")
                 }
             }
             .navigationTitle("Settings")
