@@ -14,6 +14,8 @@ struct SettingsScreen: View {
     @AppStorage(AppStorageKeys.speechSpeed) var speechSpeed = 0.5
     @AppStorage(AppStorageKeys.appAppearance) var selectedAppearance: AppAppearance = .system
     
+    @State private var isPresented = false
+    
     var body: some View {
         NavigationStack {
             Form {
@@ -58,7 +60,7 @@ struct SettingsScreen: View {
 
                 Section {
                     Button("Leave a tip!") {
-                        // TODO: Add tip store logic here
+                        isPresented = true
                     }
                 } footer: {
                     Text("If you're finding this app useful, leaving a tip goes a long way! SpeakLink will always be free, and will **never** use ads. Ever.")
@@ -66,6 +68,9 @@ struct SettingsScreen: View {
             }
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
+        }
+        .sheet(isPresented: $isPresented) {
+            TipsPurchaseView()
         }
     }
 }

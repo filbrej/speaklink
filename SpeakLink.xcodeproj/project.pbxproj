@@ -24,6 +24,7 @@
 		B3934C802B1FE2DE00FBE47B /* SettingsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3934C7F2B1FE2DE00FBE47B /* SettingsScreen.swift */; };
 		B39DA22E2B20ED1E00F19B72 /* SpeechManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B39DA22D2B20ED1E00F19B72 /* SpeechManager.swift */; };
 		B39DA2302B20F6C200F19B72 /* AppStorageKeys.swift in Sources */ = {isa = PBXBuildFile; fileRef = B39DA22F2B20F6C200F19B72 /* AppStorageKeys.swift */; };
+		B3F607B52B490FB6005F6714 /* TipsPurchaseSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3F607B42B490FB6005F6714 /* TipsPurchaseSheet.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -47,6 +48,7 @@
 		B3934C7F2B1FE2DE00FBE47B /* SettingsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsScreen.swift; sourceTree = "<group>"; };
 		B39DA22D2B20ED1E00F19B72 /* SpeechManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechManager.swift; sourceTree = "<group>"; };
 		B39DA22F2B20F6C200F19B72 /* AppStorageKeys.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStorageKeys.swift; sourceTree = "<group>"; };
+		B3F607B42B490FB6005F6714 /* TipsPurchaseSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipsPurchaseSheet.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -87,6 +89,7 @@
 		B3811674297E017E007B0BB4 = {
 			isa = PBXGroup;
 			children = (
+				B3F607B42B490FB6005F6714 /* TipsPurchaseSheet.swift */,
 				B381167F297E017E007B0BB4 /* SpeakLink */,
 				B381167E297E017E007B0BB4 /* Products */,
 				B3C158742B16D6E3000E2E3A /* Frameworks */,
@@ -225,6 +228,7 @@
 				B327EBDD2B21074300494B1D /* ColorSchemeModifier.swift in Sources */,
 				B3934C802B1FE2DE00FBE47B /* SettingsScreen.swift in Sources */,
 				B3934C7D2B1FD6CE00FBE47B /* VolumeManager.swift in Sources */,
+				B3F607B52B490FB6005F6714 /* TipsPurchaseSheet.swift in Sources */,
 				B34D2B192A6464E8007FE727 /* PhraseCategory.swift in Sources */,
 				B3235256297F9F2000F754A6 /* TabsContainerView.swift in Sources */,
 				B38116B0297E0271007B0BB4 /* PhrasesViewModel.swift in Sources */,
