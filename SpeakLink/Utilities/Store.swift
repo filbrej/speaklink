@@ -11,6 +11,13 @@ import StoreKit
 @MainActor
 final class Store: ObservableObject {
     
+    private var productIds = [
+        "com.speaklink.smalltip",
+        "com.speaklink.mediumtip",
+        "com.speaklink.largetip",
+        "com.speaklink.ultratip"
+    ]
+    
     @Published private(set) var products: [Product] = []
     @Published private(set) var activeTransactions = Set<StoreKit.Transaction>()
         
@@ -45,14 +52,8 @@ final class Store: ObservableObject {
     
     func fetchProducts() async {
         do {
-            products = try await Product.products(
-                for: [
-                    "com.speaklink.smalltip",
-                    "com.speaklink.mediumtip",
-                    "com.speaklink.largetip",
-                    "com.speaklink.ultratip"
-                ]
-            )
+            let products = try await Product.products(for: productIds)
+            self.products = products.sorted { $0.price < $1.price }
         } catch {
             products = []
         }
