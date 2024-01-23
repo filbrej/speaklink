@@ -59,7 +59,7 @@ struct SettingsScreen: View {
                 }
 
                 Section {
-                    Button("Leave a tip!") {
+                    Button("Leave a tip 🫙") {
                         isPresented = true
                     }
                 } footer: {
@@ -70,7 +70,8 @@ struct SettingsScreen: View {
             .navigationBarTitleDisplayMode(.inline)
         }
         .sheet(isPresented: $isPresented) {
-            TipsPurchaseView()
+            StoreScreen()
+                .presentationDetents([.fraction(0.5)])
         }
     }
 }

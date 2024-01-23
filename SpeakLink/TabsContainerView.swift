@@ -9,7 +9,6 @@ import SwiftUI
 
 struct TabsContainerView: View {
     @Environment(\.colorScheme) var colorScheme
-    @EnvironmentObject private var store: TipsStore
 
     var body: some View {
         TabView {

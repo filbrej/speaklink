@@ -9,13 +9,19 @@ import SwiftUI
 
 @main
 struct SpeakLinkApp: App {
-    
-    @StateObject private var store = TipsStore()
 
+    @Environment(\.scenePhase) private var scenePhase
+    @StateObject private var store = Store()
+    
     var body: some Scene {
         WindowGroup {
             TabsContainerView()
                 .environmentObject(store)
+                .task(id: scenePhase) {
+                    if scenePhase == .active {
+                        await store.fetchActiveTransactions()
+                    }
+                }
         }
     }
 }
