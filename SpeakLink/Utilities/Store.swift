@@ -12,10 +12,10 @@ import StoreKit
 final class Store: ObservableObject {
     
     private var productIds = [
-        "com.speaklink.smalltip",
-        "com.speaklink.mediumtip",
-        "com.speaklink.largetip",
-        "com.speaklink.ultratip"
+        "com.speaklink.smalltip2",
+        "com.speaklink.mediumtip2",
+        "com.speaklink.largetip2",
+        "com.speaklink.ultratip2"
     ]
     
     @Published private(set) var products: [Product] = []
