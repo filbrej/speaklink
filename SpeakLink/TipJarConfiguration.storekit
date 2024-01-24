@@ -15,7 +15,7 @@
           "locale" : "en_US"
         }
       ],
-      "productID" : "com.speaklink.smalltip",
+      "productID" : "com.speaklink.smalltip2",
       "referenceName" : "Small Tip",
       "type" : "Consumable"
     },
@@ -30,7 +30,7 @@
           "locale" : "en_US"
         }
       ],
-      "productID" : "com.speaklink.mediumtip",
+      "productID" : "com.speaklink.mediumtip2",
       "referenceName" : "Medium Tip",
       "type" : "Consumable"
     },
@@ -45,7 +45,7 @@
           "locale" : "en_US"
         }
       ],
-      "productID" : "com.speaklink.largetip",
+      "productID" : "com.speaklink.largetip2",
       "referenceName" : "Large Tip",
       "type" : "Consumable"
     },
@@ -60,7 +60,7 @@
           "locale" : "en_US"
         }
       ],
-      "productID" : "com.speaklink.ultratip",
+      "productID" : "com.speaklink.ultratip2",
       "referenceName" : "Ultra Tip",
       "type" : "Consumable"
     }
