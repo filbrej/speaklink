@@ -16,13 +16,6 @@ struct CustomPhraseEntryScreen: View {
     private let synthesizer = AVSpeechSynthesizer()
     
     private let speechManager = SpeechManager()
-
-    private let placeholders: [String] = [
-        "You look great today!",
-        "How was your day?",
-        "Do you need anything?",
-        "I want to watch a movie"
-    ]
     
     var body: some View {
         NavigationStack {
@@ -31,7 +24,7 @@ struct CustomPhraseEntryScreen: View {
                     Text("Enter a word or phrase that you'd like to say to others.")
                         .font(.system(size: 24, weight: .bold))
                     TextField(
-                        placeholders.randomElement() ?? "How's your day going?",
+                        "How's your day going?",
                         text: $enteredText,
                         axis: .vertical
                     )
