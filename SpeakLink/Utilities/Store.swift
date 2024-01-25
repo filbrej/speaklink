@@ -68,9 +68,7 @@ final class Store: ObservableObject {
                 activeTransactions.insert(transaction)
                 await transaction.finish()
             }
-        case .userCancelled:
-            break
-        case .pending:
+        case .userCancelled, .pending:
             break
         @unknown default:
             break
