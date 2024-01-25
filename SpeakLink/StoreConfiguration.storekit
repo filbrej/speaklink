@@ -1,47 +1,17 @@
 {
-  "identifier" : "1F4E00AE",
+  "identifier" : "2720F072",
   "nonRenewingSubscriptions" : [
 
   ],
   "products" : [
     {
-      "displayPrice" : "5",
+      "displayPrice" : "19.99",
       "familyShareable" : false,
-      "internalID" : "601AF07C",
+      "internalID" : "6476637690",
       "localizations" : [
         {
-          "description" : "",
-          "displayName" : "Buy me a coffee ☕️",
-          "locale" : "en_US"
-        }
-      ],
-      "productID" : "com.speaklink.smalltip2",
-      "referenceName" : "Small Tip",
-      "type" : "Consumable"
-    },
-    {
-      "displayPrice" : "10",
-      "familyShareable" : false,
-      "internalID" : "C759C9B7",
-      "localizations" : [
-        {
-          "description" : "",
-          "displayName" : "Buy me a lunch 🥪",
-          "locale" : "en_US"
-        }
-      ],
-      "productID" : "com.speaklink.mediumtip2",
-      "referenceName" : "Medium Tip",
-      "type" : "Consumable"
-    },
-    {
-      "displayPrice" : "20",
-      "familyShareable" : false,
-      "internalID" : "F48CEF9E",
-      "localizations" : [
-        {
-          "description" : "",
-          "displayName" : "Buy me a combo meal 🥤🍔",
+          "description" : "Buy me a combo meal 🍔🥤",
+          "displayName" : "Large Tip",
           "locale" : "en_US"
         }
       ],
@@ -50,13 +20,43 @@
       "type" : "Consumable"
     },
     {
-      "displayPrice" : "50",
+      "displayPrice" : "9.99",
       "familyShareable" : false,
-      "internalID" : "08DDCACF",
+      "internalID" : "6476637951",
       "localizations" : [
         {
-          "description" : "",
-          "displayName" : "Buy me dinner 😱",
+          "description" : "Buy me lunch 🥪",
+          "displayName" : "Medium Tip",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.speaklink.mediumtip2",
+      "referenceName" : "Medium Tip",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "4.99",
+      "familyShareable" : false,
+      "internalID" : "6476637699",
+      "localizations" : [
+        {
+          "description" : "Buy me a coffee ☕️",
+          "displayName" : "Small tip",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.speaklink.smalltip2",
+      "referenceName" : "Small Tip",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "49.99",
+      "familyShareable" : false,
+      "internalID" : "6476637862",
+      "localizations" : [
+        {
+          "description" : "Buy me dinner 😱",
+          "displayName" : "Ultra Tip",
           "locale" : "en_US"
         }
       ],
@@ -66,7 +66,10 @@
     }
   ],
   "settings" : {
+    "_applicationInternalID" : "6476587035",
+    "_developerTeamID" : "84Y9NU7GV5",
     "_failTransactionsEnabled" : false,
+    "_lastSynchronizedDate" : 727834642.00338197,
     "_locale" : "en_US",
     "_storefront" : "USA",
     "_storeKitErrors" : [

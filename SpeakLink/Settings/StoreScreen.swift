@@ -41,13 +41,14 @@ struct StoreScreen: View {
     var productsList: some View {
         ForEach(store.products, id: \.id) { product in
             HStack(alignment: .center) {
-                Text(product.displayName)
+                Text(product.description)
                     .font(.headline)
                 
                 Spacer()
                 
-                Button(product.displayPrice.dropLast(3)) {
+                Button(product.displayPrice) {
                     Task {
+                        dismiss()
                         try await store.purchase(product)
                     }
                 }
