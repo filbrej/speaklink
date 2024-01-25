@@ -23,6 +23,8 @@ struct CustomPhraseEntryScreen: View {
                 VStack(alignment: .center, spacing: 16) {
                     Text("Enter a word or phrase that you'd like to say to others.")
                         .font(.system(size: 24, weight: .bold))
+                        .padding(.horizontal)
+
                     TextField(
                         "How's your day going?",
                         text: $enteredText,
