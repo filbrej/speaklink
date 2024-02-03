@@ -45,7 +45,7 @@ struct SettingsScreen: View {
                 }
 
                 Section {
-                    Button("Leave a Review") {
+                    Button("Leave a Review 📝") {
                         ReviewManager.requestReviewManually()
                     }
                     
