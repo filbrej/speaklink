@@ -50,7 +50,7 @@ struct SettingsScreen: View {
                     }
                     
                     Link(destination: URL(string: "https://twitter.com/itsjustfil_")!) {
-                            Text("Send feedback on Twitter")
+                            Text("Reach me on Twitter")
                     }
                 } header: {
                     Text("Feedback")
@@ -63,7 +63,7 @@ struct SettingsScreen: View {
                         isPresented = true
                     }
                 } footer: {
-                    Text("If you're finding this app useful, leaving a tip goes a long way! SpeakLink will always be free, and will **never** use ads. Ever.")
+                    Text("If you're finding this app useful, leaving a tip goes a long way! SpeakLink will **never** use ads. Ever.")
                 }
             }
             .navigationTitle("Settings")
