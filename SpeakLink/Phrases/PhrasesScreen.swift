@@ -105,7 +105,9 @@ private struct PhraseView: View {
                 
                 HStack {
                     Text(phrase.displayText)
+                        .fontWeight(.semibold)
                         .multilineTextAlignment(.leading)
+                        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                     
                     Spacer()
                 }.padding([.bottom, .leading], 8)
@@ -140,13 +142,13 @@ private struct CategoryPillButton: View {
                         .transition(.opacity)
                 }
                 Text(category.title)
+                    .font(.title2)
             }
             .foregroundStyle(Color.white)
             .padding(.horizontal, 8)
             .padding(.vertical, 4)
             .background(category.cardColor.gradient.opacity(0.8))
             .clipShape(.capsule)
-            
         }
     }
 }
