@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import TipKit
 
 struct PhrasesScreen: View {
     
@@ -40,6 +41,7 @@ struct PhrasesScreen: View {
                 gridHeader
             }
             ScrollView {
+                TipView(PhraseButtonTip()).padding()
                 gridView
             }
         }
@@ -68,7 +70,7 @@ struct PhrasesScreen: View {
                 LazyVGrid(columns: columns, spacing: 12) {
                     ForEach(viewModel.filteredPhrases, id: \.self) { phrase in
                         if category.phrases.contains(phrase) {
-                            PhraseView(phrase: phrase) {
+                            PhraseButton(phrase: phrase) {
                                 viewModel.send(.speak(phrase.textToSpeak))
                             }
                         }
@@ -90,7 +92,7 @@ struct PhrasesScreen: View {
     }
 }
 
-private struct PhraseView: View {
+private struct PhraseButton: View {
     
     let phrase: Phrase
     let action: () -> ()

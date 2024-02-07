@@ -16,6 +16,7 @@
 		B35D21182B5F5F33009C0810 /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = B35D21172B5F5F33009C0810 /* Store.swift */; };
 		B35D211A2B5F60FA009C0810 /* StoreScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = B35D21192B5F60FA009C0810 /* StoreScreen.swift */; };
 		B366E9C02AF078C10018AD96 /* CustomPhraseEntryScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = B366E9BF2AF078C10018AD96 /* CustomPhraseEntryScreen.swift */; };
+		B3703CC42B73508600465828 /* Tips.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3703CC32B73508600465828 /* Tips.swift */; };
 		B380B26D2B61DE5900454A2A /* StoreConfiguration.storekit in Resources */ = {isa = PBXBuildFile; fileRef = B380B26C2B61DE1000454A2A /* StoreConfiguration.storekit */; };
 		B3811681297E017E007B0BB4 /* SpeakLinkApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3811680297E017E007B0BB4 /* SpeakLinkApp.swift */; };
 		B3811683297E017E007B0BB4 /* PhrasesScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3811682297E017E007B0BB4 /* PhrasesScreen.swift */; };
@@ -38,6 +39,7 @@
 		B35D21172B5F5F33009C0810 /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
 		B35D21192B5F60FA009C0810 /* StoreScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreScreen.swift; sourceTree = "<group>"; };
 		B366E9BF2AF078C10018AD96 /* CustomPhraseEntryScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomPhraseEntryScreen.swift; sourceTree = "<group>"; };
+		B3703CC32B73508600465828 /* Tips.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tips.swift; sourceTree = "<group>"; };
 		B380B26C2B61DE1000454A2A /* StoreConfiguration.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = StoreConfiguration.storekit; sourceTree = "<group>"; };
 		B381167D297E017E007B0BB4 /* SpeakLink.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SpeakLink.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B3811680297E017E007B0BB4 /* SpeakLinkApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeakLinkApp.swift; sourceTree = "<group>"; };
@@ -68,6 +70,7 @@
 			isa = PBXGroup;
 			children = (
 				B39DA22D2B20ED1E00F19B72 /* SpeechManager.swift */,
+				B3703CC22B73507C00465828 /* Tips */,
 				B327EBDE2B2117F900494B1D /* ReviewManager.swift */,
 				B39DA22F2B20F6C200F19B72 /* AppStorageKeys.swift */,
 				B327EBDC2B21074300494B1D /* ColorSchemeModifier.swift */,
@@ -85,6 +88,14 @@
 				B366E9BF2AF078C10018AD96 /* CustomPhraseEntryScreen.swift */,
 			);
 			path = Entry;
+			sourceTree = "<group>";
+		};
+		B3703CC22B73507C00465828 /* Tips */ = {
+			isa = PBXGroup;
+			children = (
+				B3703CC32B73508600465828 /* Tips.swift */,
+			);
+			path = Tips;
 			sourceTree = "<group>";
 		};
 		B3811674297E017E007B0BB4 = {
@@ -240,6 +251,7 @@
 				B327EBDF2B2117F900494B1D /* ReviewManager.swift in Sources */,
 				B39DA22E2B20ED1E00F19B72 /* SpeechManager.swift in Sources */,
 				B34D2B1C2A646A65007FE727 /* Phrases.swift in Sources */,
+				B3703CC42B73508600465828 /* Tips.swift in Sources */,
 				B39DA2302B20F6C200F19B72 /* AppStorageKeys.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

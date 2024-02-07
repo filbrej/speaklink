@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import TipKit
 
 @main
 struct SpeakLinkApp: App {
@@ -21,6 +22,11 @@ struct SpeakLinkApp: App {
                     if scenePhase == .active {
                         await store.fetchActiveTransactions()
                     }
+                    
+                    try? Tips.configure([
+                        .displayFrequency(.immediate),
+                        .datastoreLocation(.applicationDefault)
+                    ])
                 }
         }
     }
