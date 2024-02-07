@@ -20,26 +20,13 @@ struct PhrasesScreen: View {
     
     var body: some View {
         NavigationStack {
-            ScrollView {
+            Group {
                 if viewModel.filteredPhrases.isEmpty {
                     ContentUnavailableView.search(text: viewModel.searchText)
                 } else {
-                    gridView
+                    gridContainer
                 }
             }
-            .navigationTitle("Phrases")
-            .navigationBarTitleDisplayMode(.inline)
-            .onAppear {
-                volumeManager.checkDeviceVolume()
-            }
-            .alert("Check your device's volume level.",
-                   isPresented: $volumeManager.shouldPresentLowVolumeAlert,
-                   actions: {
-                Button("OK") { }
-            },
-                   message: {
-                Text("Your device's volume is a little low, which might make it hard for others to hear what you want to say. Use the volume buttons it adjust it.")
-            })
             .searchable(
                 text: $viewModel.searchText,
                 placement: .navigationBarDrawer(displayMode: .always)
@@ -47,7 +34,31 @@ struct PhrasesScreen: View {
         }
     }
     
-    var gridView: some View {
+    private var gridContainer: some View {
+        VStack(spacing: 0) {
+            if viewModel.searchText.isEmpty {
+                gridHeader
+            }
+            ScrollView {
+                gridView
+            }
+        }
+        .navigationTitle("Phrases")
+        .navigationBarTitleDisplayMode(.inline)
+        .onAppear {
+            volumeManager.checkDeviceVolume()
+        }
+        .alert("Check your device's volume level.",
+               isPresented: $volumeManager.shouldPresentLowVolumeAlert,
+               actions: {
+            Button("OK") { }
+        },
+               message: {
+            Text("Your device's volume is a little low, which might make it hard for others to hear what you want to say. Use the volume buttons it adjust it.")
+        })
+    }
+    
+    private var gridView: some View {
         ForEach(viewModel.categories, id: \.self) { category in
             VStack(alignment: .leading, spacing: 8) {
                 Text(category.title)
@@ -65,6 +76,17 @@ struct PhrasesScreen: View {
                 }
             }.padding()
         }
+    }
+    
+    private var gridHeader: some View {
+        ScrollView(.horizontal) {
+            HStack(spacing: 16) {
+                ForEach(viewModel.allCategories, id: \.self) { category in
+                    CategoryPillButton(category: category, selectedCategories: $viewModel.selectedCategories)
+                }
+            }
+            .padding([.horizontal, .bottom])
+        }.scrollIndicators(.hidden)
     }
 }
 
@@ -92,6 +114,39 @@ private struct PhraseView: View {
             .frame(width: 110, height: 110)
             .background(phrase.category.cardColor.gradient)
             .cornerRadius(8)
+        }
+    }
+}
+
+private struct CategoryPillButton: View {
+    let category: PhraseCategory
+    @Binding var selectedCategories: [PhraseCategory]
+    
+    var body: some View {
+        Button {
+            withAnimation(.spring(duration: 0.3)) {
+                if selectedCategories.contains(category) {
+                    if let index = selectedCategories.firstIndex(where: { $0 == category }) {
+                        selectedCategories.remove(at: index)
+                    }
+                } else {
+                    selectedCategories.append(category)
+                }
+            }
+        } label: {
+            HStack {
+                if selectedCategories.contains(category) {
+                    Image(systemName: "checkmark")
+                        .transition(.opacity)
+                }
+                Text(category.title)
+            }
+            .foregroundStyle(Color.white)
+            .padding(.horizontal, 8)
+            .padding(.vertical, 4)
+            .background(category.cardColor.gradient.opacity(0.8))
+            .clipShape(.capsule)
+            
         }
     }
 }

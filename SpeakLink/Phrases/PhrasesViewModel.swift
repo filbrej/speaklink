@@ -12,7 +12,7 @@ import SwiftUI
 final class PhrasesViewModel: ObservableObject {
     
     var searchText = ""
-    var phrases: [Phrase] { Phrase.allCases }
+    var phrases: [Phrase] = Phrase.allCases
     private let synthesizer = AVSpeechSynthesizer()
     
     private let speechManager = SpeechManager()
@@ -24,8 +24,21 @@ final class PhrasesViewModel: ObservableObject {
                 result.append(category)
             }
         }
-        return result
+        
+        if !searchText.isEmpty {
+            selectedCategories.removeAll()
+            return result
+        }
+        
+        if selectedCategories.isEmpty {
+            return result
+        } else {
+            return selectedCategories
+        }
     }
+    
+    var allCategories = PhraseCategory.allCases
+    var selectedCategories = [PhraseCategory]()
     
     var filteredPhrases: [Phrase] {
         let filteredPhrases = phrases.filter { $0.textToSpeak.lowercased().hasPrefix(searchText.lowercased()) }
