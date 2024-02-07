@@ -45,7 +45,7 @@ struct SettingsScreen: View {
                 }
 
                 Section {
-                    Button("Leave a Review 📝") {
+                    Button("Leave a review 📝") {
                         ReviewManager.requestReviewManually()
                     }
                     
@@ -55,7 +55,7 @@ struct SettingsScreen: View {
                 } header: {
                     Text("Feedback")
                 } footer: {
-                    Text("I'm always looking for ways to make my apps better, please consider leaving a review! I'm also active on Twitter, feel free to reach out to me there as well.")
+                    Text("Please consider leaving a review, good or bad! If you have suggestions, feel free to reach out to me on Twitter.")
                 }
 
                 Section {
@@ -63,7 +63,7 @@ struct SettingsScreen: View {
                         isPresented = true
                     }
                 } footer: {
-                    Text("If you're finding this app useful, leaving a tip goes a long way! SpeakLink will **never** use ads. Ever.")
+                    Text("If you're finding this app useful, please consider leaving a tip! It helps support the app and help SpeakLink remain free.")
                 }
             }
             .navigationTitle("Settings")
