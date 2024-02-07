@@ -15,7 +15,7 @@ struct PhraseButtonTip: Tip {
     }
     
     var message: Text? {
-        Text("Tap a phrase tile to speak a phrase.")
+        Text("Tap one of the tiles to speak a phrase. Make sure your device is not muted.")
     }
     
     var image: Image? {

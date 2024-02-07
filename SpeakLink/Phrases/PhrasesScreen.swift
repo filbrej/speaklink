@@ -125,6 +125,7 @@ private struct PhraseButton: View {
 private struct CategoryPillButton: View {
     let category: PhraseCategory
     @Binding var selectedCategories: [PhraseCategory]
+    @State private var isSelected = false // Used for haptics only
     
     var body: some View {
         Button {
@@ -136,6 +137,7 @@ private struct CategoryPillButton: View {
                 } else {
                     selectedCategories.append(category)
                 }
+                isSelected.toggle()
             }
         } label: {
             HStack {
@@ -151,7 +153,7 @@ private struct CategoryPillButton: View {
             .padding(.vertical, 4)
             .background(category.cardColor.gradient.opacity(0.8))
             .clipShape(.capsule)
-        }
+        }.sensoryFeedback(.selection, trigger: isSelected)
     }
 }
 
