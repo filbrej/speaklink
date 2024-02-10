@@ -13,12 +13,11 @@ struct PhrasesScreen: View {
     @Bindable private var viewModel = PhrasesViewModel()
     @Bindable private var volumeManager = VolumeManager()
     
-    private let columns = [
-        GridItem(.flexible(minimum: 100, maximum: 150)),
-        GridItem(.flexible(minimum: 100, maximum: 150)),
-        GridItem(.flexible(minimum: 100, maximum: 150))
-    ]
-    
+    private var columns: [GridItem] {
+        let minimumSize: CGFloat = UIDevice.isIPad ? 150 : 100
+        return [GridItem(.adaptive(minimum: minimumSize, maximum: 150), spacing: 12)]
+    }
+
     var body: some View {
         NavigationStack {
             Group {

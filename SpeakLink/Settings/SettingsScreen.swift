@@ -45,25 +45,17 @@ struct SettingsScreen: View {
                 }
 
                 Section {
-                    Button("Leave a review 📝") {
+                    Button("Write a review 📝") {
                         ReviewManager.requestReviewManually()
                     }
                     
-                    Link(destination: URL(string: "https://twitter.com/itsjustfil_")!) {
-                            Text("Reach me on Twitter")
+                    Button("Leave a tip 🫙") {
+                        isPresented = true
                     }
                 } header: {
                     Text("Feedback")
                 } footer: {
-                    Text("Please consider leaving a review, good or bad! If you have suggestions, feel free to reach out to me on Twitter.")
-                }
-
-                Section {
-                    Button("Leave a tip 🫙") {
-                        isPresented = true
-                    }
-                } footer: {
-                    Text("If you're finding this app useful, please consider leaving a tip! It helps support the app and help SpeakLink remain free.")
+                    Text("If you're finding this app useful, leave a review with your thoughts or suggestions!\n\nOr, if you're feeling generous, supporting my work with a tip goes a long way ❤️")
                 }
             }
             .navigationTitle("Settings")
@@ -71,7 +63,7 @@ struct SettingsScreen: View {
         }
         .sheet(isPresented: $isPresented) {
             StoreScreen()
-                .presentationDetents([.fraction(0.5)])
+                .presentationDetents([.medium])
         }
     }
 }

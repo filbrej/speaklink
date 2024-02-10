@@ -36,7 +36,7 @@ final class ReviewManager {
     }
     
     static func requestReviewManually() {
-        let url = "https://apps.apple.com/app/id6473855686?action=write-review"
+        let url = "https://apps.apple.com/app/id6476587035?action=write-review"
         guard let writeReviewURL = URL(string: url)
             else { fatalError("Expected a valid URL") }
         UIApplication.shared.open(writeReviewURL, options: [:], completionHandler: nil)
