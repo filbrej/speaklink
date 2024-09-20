@@ -12,20 +12,17 @@ struct TabsContainerView: View {
 
     var body: some View {
         TabView {
-            PhrasesScreen()
-                .tabItem {
-                    Label("Phrases", systemImage: "square.grid.3x3")
-                }
+            Tab("Phrases", systemImage: "square.grid.3x3") {
+                PhrasesScreen()
+            }
             
-            CustomPhraseEntryScreen()
-                .tabItem {
-                    Label("Custom", systemImage: "keyboard")
-                }
-
-            SettingsScreen()
-                .tabItem {
-                    Label("Settings", systemImage: "gear")
-                }
+            Tab("Custom", systemImage: "keyboard") {
+                CustomPhraseEntryScreen()
+            }
+            
+            Tab("Settings", systemImage: "gear") {
+                SettingsScreen()
+            }
         }
         .navigationBarTitleDisplayMode(.inline)
         .modifier(ColorSchemeModifier(colorScheme: colorScheme))
