@@ -37,16 +37,20 @@ struct TabsContainerView: View {
                             PhrasesScreen()
                         }
                         .tag(Tab.phrases)
-                        
+                        .gesture(DragGesture().onEnded({ _ in }))
+
                         NavigationStack {
                             CustomPhraseEntryScreen()
                         }
                         .tag(Tab.custom)
-                        
+                        .gesture(DragGesture().onEnded({ _ in }))
+
                         NavigationStack {
                             SettingsScreen()
                         }
                         .tag(Tab.settings)
+                        .gesture(DragGesture().onEnded({ _ in }))
+
                     }
                     .tabViewStyle(.page(indexDisplayMode: .never))
                     .ignoresSafeArea(.keyboard)
