@@ -55,8 +55,6 @@ struct PhrasesScreen: View {
                     ContentUnavailableView.search(text: searchText)
                 } else {
                     gridContainer
-                        .padding(.bottom, 100) // account for the floating tab bar
-
                 }
             }
             .searchable(
