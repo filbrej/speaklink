@@ -12,4 +12,5 @@ struct AppStorageKeys {
     static let appAppearance = "appAppearance"
     static var appStartups = "appStartups"
     static let lastVersionPromptedForReview = "lastVersionPromptedForReview"
+    static let hasSeenIntro = "hasSeenIntro"
 }

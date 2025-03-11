@@ -13,24 +13,42 @@ struct SpeakLinkApp: App {
 
     @Environment(\.scenePhase) private var scenePhase
     @StateObject private var store = Store()
+    @AppStorage(AppStorageKeys.hasSeenIntro) private var hasSeenIntro = false
     
     var body: some Scene {
         WindowGroup {
-            TabsContainerView()
-                .environmentObject(store)
-                .task(id: scenePhase) {
-                    if scenePhase == .active {
-                        Task.detached {
-                            try? await Task.sleep(for: .seconds(1))
-                            await store.fetchActiveTransactions()
-                        }
-                    }
-                    
-                    try? Tips.configure([
-                        .displayFrequency(.immediate),
-                        .datastoreLocation(.applicationDefault)
-                    ])
+            ZStack {
+                if hasSeenIntro {
+                    tabsView
+                } else {
+                    introView
                 }
+            }
+            .animation(.easeInOut(duration: 0.5), value: hasSeenIntro)
         }
+    }
+    
+    private var introView: some View {
+        IntroScreen()
+            .transition(.opacity)
+    }
+    
+    private var tabsView: some View {
+        TabsContainerView()
+            .environmentObject(store)
+            .task(id: scenePhase) {
+                if scenePhase == .active {
+                    Task.detached {
+                        try? await Task.sleep(for: .seconds(1))
+                        await store.fetchActiveTransactions()
+                    }
+                }
+                
+                try? Tips.configure([
+                    .displayFrequency(.immediate),
+                    .datastoreLocation(.applicationDefault)
+                ])
+            }
+            .transition(.opacity)
     }
 }
