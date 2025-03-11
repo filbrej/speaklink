@@ -45,7 +45,9 @@ struct SettingsScreen: View {
                         } label: {
                             HStack {
                                 Image(systemName: isSpeaking ? "stop.fill" : "play.fill")
+                                    .contentTransition(.symbolEffect(.replace))
                                 Text(isSpeaking ? "Stop Preview" : "Preview Speed")
+                                    .contentTransition(.numericText())
                             }
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 8)
@@ -104,7 +106,7 @@ struct SettingsScreen: View {
     }
     
     private func previewSpeech() {
-        if isSpeaking {
+        guard !isSpeaking else {
             synthesizer.stopSpeaking(at: .immediate)
             isSpeaking = false
             return
