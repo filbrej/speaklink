@@ -9,7 +9,6 @@
 /* Begin PBXBuildFile section */
 		B3235256297F9F2000F754A6 /* TabsContainerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3235255297F9F2000F754A6 /* TabsContainerView.swift */; };
 		B327EBDD2B21074300494B1D /* ColorSchemeModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = B327EBDC2B21074300494B1D /* ColorSchemeModifier.swift */; };
-		B327EBDF2B2117F900494B1D /* ReviewManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B327EBDE2B2117F900494B1D /* ReviewManager.swift */; };
 		B34D2B192A6464E8007FE727 /* PhraseCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = B34D2B182A6464E8007FE727 /* PhraseCategory.swift */; };
 		B34D2B1C2A646A65007FE727 /* Phrases.swift in Sources */ = {isa = PBXBuildFile; fileRef = B34D2B1B2A646A65007FE727 /* Phrases.swift */; };
 		B35D21162B5F5EFB009C0810 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B35D21152B5F5EFB009C0810 /* StoreKit.framework */; };
@@ -20,15 +19,12 @@
 		B3811681297E017E007B0BB4 /* SpeakLinkApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3811680297E017E007B0BB4 /* SpeakLinkApp.swift */; };
 		B3811685297E017F007B0BB4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B3811684297E017F007B0BB4 /* Assets.xcassets */; };
 		B3811689297E017F007B0BB4 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B3811688297E017F007B0BB4 /* Preview Assets.xcassets */; };
-		B3934C7D2B1FD6CE00FBE47B /* VolumeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3934C7C2B1FD6CE00FBE47B /* VolumeManager.swift */; };
-		B39DA22E2B20ED1E00F19B72 /* SpeechManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B39DA22D2B20ED1E00F19B72 /* SpeechManager.swift */; };
 		B39DA2302B20F6C200F19B72 /* AppStorageKeys.swift in Sources */ = {isa = PBXBuildFile; fileRef = B39DA22F2B20F6C200F19B72 /* AppStorageKeys.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		B3235255297F9F2000F754A6 /* TabsContainerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabsContainerView.swift; sourceTree = "<group>"; };
 		B327EBDC2B21074300494B1D /* ColorSchemeModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorSchemeModifier.swift; sourceTree = "<group>"; };
-		B327EBDE2B2117F900494B1D /* ReviewManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewManager.swift; sourceTree = "<group>"; };
 		B34D2B182A6464E8007FE727 /* PhraseCategory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhraseCategory.swift; sourceTree = "<group>"; };
 		B34D2B1B2A646A65007FE727 /* Phrases.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Phrases.swift; sourceTree = "<group>"; };
 		B35D21152B5F5EFB009C0810 /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
@@ -41,13 +37,12 @@
 		B3811684297E017F007B0BB4 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		B3811686297E017F007B0BB4 /* SpeakLink.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SpeakLink.entitlements; sourceTree = "<group>"; };
 		B3811688297E017F007B0BB4 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
-		B3934C7C2B1FD6CE00FBE47B /* VolumeManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VolumeManager.swift; sourceTree = "<group>"; };
-		B39DA22D2B20ED1E00F19B72 /* SpeechManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechManager.swift; sourceTree = "<group>"; };
 		B39DA22F2B20F6C200F19B72 /* AppStorageKeys.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStorageKeys.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		B387140B2D7FC9D20021E5D3 /* Screens */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Screens; sourceTree = "<group>"; };
+		B387140C2D7FD2590021E5D3 /* Managers */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Managers; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -67,6 +62,7 @@
 			children = (
 				B327EBDC2B21074300494B1D /* ColorSchemeModifier.swift */,
 				B367B57B2B781F3C002FCD3B /* DeviceDetectors.swift */,
+				B3703CC32B73508600465828 /* Tips.swift */,
 				B39DA22F2B20F6C200F19B72 /* AppStorageKeys.swift */,
 				B34D2B182A6464E8007FE727 /* PhraseCategory.swift */,
 				B34D2B1B2A646A65007FE727 /* Phrases.swift */,
@@ -97,12 +93,9 @@
 			children = (
 				B3811680297E017E007B0BB4 /* SpeakLinkApp.swift */,
 				B3235255297F9F2000F754A6 /* TabsContainerView.swift */,
-				B39DA22D2B20ED1E00F19B72 /* SpeechManager.swift */,
-				B327EBDE2B2117F900494B1D /* ReviewManager.swift */,
-				B3934C7C2B1FD6CE00FBE47B /* VolumeManager.swift */,
 				B380B26C2B61DE1000454A2A /* StoreConfiguration.storekit */,
-				B3703CC32B73508600465828 /* Tips.swift */,
 				B387140B2D7FC9D20021E5D3 /* Screens */,
+				B387140C2D7FD2590021E5D3 /* Managers */,
 				B34D2B1A2A646A3A007FE727 /* Utilities */,
 				B3811684297E017F007B0BB4 /* Assets.xcassets */,
 				B3811686297E017F007B0BB4 /* SpeakLink.entitlements */,
@@ -144,6 +137,7 @@
 			);
 			fileSystemSynchronizedGroups = (
 				B387140B2D7FC9D20021E5D3 /* Screens */,
+				B387140C2D7FD2590021E5D3 /* Managers */,
 			);
 			name = SpeakLink;
 			productName = VoiceLink;
@@ -202,13 +196,10 @@
 			buildActionMask = 2147483647;
 			files = (
 				B327EBDD2B21074300494B1D /* ColorSchemeModifier.swift in Sources */,
-				B3934C7D2B1FD6CE00FBE47B /* VolumeManager.swift in Sources */,
 				B34D2B192A6464E8007FE727 /* PhraseCategory.swift in Sources */,
 				B3235256297F9F2000F754A6 /* TabsContainerView.swift in Sources */,
 				B35D21182B5F5F33009C0810 /* Store.swift in Sources */,
 				B3811681297E017E007B0BB4 /* SpeakLinkApp.swift in Sources */,
-				B327EBDF2B2117F900494B1D /* ReviewManager.swift in Sources */,
-				B39DA22E2B20ED1E00F19B72 /* SpeechManager.swift in Sources */,
 				B367B57C2B781F3C002FCD3B /* DeviceDetectors.swift in Sources */,
 				B34D2B1C2A646A65007FE727 /* Phrases.swift in Sources */,
 				B3703CC42B73508600465828 /* Tips.swift in Sources */,
