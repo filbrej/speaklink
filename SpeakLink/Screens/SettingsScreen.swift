@@ -91,7 +91,7 @@ struct SettingsScreen: View {
 
                 Section {
                     Button {
-                        ReviewManager.requestReviewManually()
+                        ReviewManager.routeToReview()
                     } label: {
                         Label("Rate SpeakLink", systemImage: "star.fill")
                             .foregroundStyle(.primary)

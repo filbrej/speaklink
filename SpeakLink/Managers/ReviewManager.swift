@@ -31,13 +31,15 @@ final class ReviewManager {
                   timesUserOpenedApp > 10,
                   currentVersion != lastVersionPromptedForReview
             else { return }
+            
             AppStore.requestReview(in: scene)
+            
+            UserDefaults.standard.set(currentVersion, forKey: AppStorageKeys.lastVersionPromptedForReview)
         }
     }
     
-    static func requestReviewManually() {
-        let url = "https://apps.apple.com/app/id6476587035?action=write-review"
-        guard let writeReviewURL = URL(string: url)
+    static func routeToReview() {
+        guard let writeReviewURL = URL(string: "https://apps.apple.com/app/id6476587035?action=write-review")
             else { fatalError("Expected a valid URL") }
         UIApplication.shared.open(writeReviewURL, options: [:], completionHandler: nil)
     }
