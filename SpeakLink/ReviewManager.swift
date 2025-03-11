@@ -31,7 +31,7 @@ final class ReviewManager {
                   timesUserOpenedApp > 10,
                   currentVersion != lastVersionPromptedForReview
             else { return }
-            SKStoreReviewController.requestReview(in: scene)
+            AppStore.requestReview(in: scene)
         }
     }
     

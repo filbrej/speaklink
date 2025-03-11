@@ -11,12 +11,7 @@ import StoreKit
 @MainActor
 final class Store: ObservableObject {
     
-    private var productIds = [
-        "com.speaklink.smalltip2",
-        "com.speaklink.mediumtip2",
-        "com.speaklink.largetip2",
-        "com.speaklink.ultratip2"
-    ]
+    private var productIds = []
     
     @Published private(set) var products: [Product] = []
     @Published private(set) var activeTransactions = Set<StoreKit.Transaction>()
