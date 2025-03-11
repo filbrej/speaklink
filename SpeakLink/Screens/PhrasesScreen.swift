@@ -15,6 +15,7 @@ struct PhrasesScreen: View {
     private let speechManager = SpeechManager()
 
     @State private var searchText = ""
+    @State private var speakingPhrase: Phrase?
     private var phrases: [Phrase] = Phrase.allCases
     
     private var filteredPhrases: [Phrase] {
@@ -48,8 +49,8 @@ struct PhrasesScreen: View {
     @State private var selectedCategories = [PhraseCategory]()
     
     private var columns: [GridItem] {
-        let minimumSize: CGFloat = UIDevice.isIPad ? 150 : 100
-        return [GridItem(.adaptive(minimum: minimumSize, maximum: 150), spacing: 12)]
+        let minimumSize: CGFloat = UIDevice.isIPad ? 180 : 150
+        return [GridItem(.adaptive(minimum: minimumSize, maximum: 200), spacing: 16)]
     }
 
     var body: some View {
@@ -63,7 +64,8 @@ struct PhrasesScreen: View {
             }
             .searchable(
                 text: $searchText,
-                placement: .navigationBarDrawer(displayMode: .always)
+                placement: .navigationBarDrawer(displayMode: .always),
+                prompt: "Search phrases..."
             )
         }
     }
@@ -95,52 +97,71 @@ struct PhrasesScreen: View {
     
     private var gridView: some View {
         ForEach(categories, id: \.self) { category in
-            VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: 12) {
                 Text(category.title)
-                    .font(.headline)
-                    .foregroundStyle(.secondary)
+                    .font(.title3.bold())
+                    .foregroundStyle(.primary)
+                    .padding(.horizontal)
                 
-                LazyVGrid(columns: columns, spacing: 12) {
+                LazyVGrid(columns: columns, spacing: 16) {
                     ForEach(filteredPhrases, id: \.self) { phrase in
                         if category.phrases.contains(phrase) {
-                            PhraseButton(phrase: phrase) {
-                                speak(phrase: phrase.textToSpeak)
+                            PhraseButton(
+                                phrase: phrase,
+                                isCurrentlySpeaking: speakingPhrase == phrase
+                            ) {
+                                speak(phrase: phrase)
                             }
                         }
                     }
                 }
-            }.padding()
+                .padding(.horizontal)
+            }
+            .padding(.vertical)
         }
     }
     
     private var gridHeader: some View {
-        ScrollView(.horizontal) {
-            HStack(spacing: 16) {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 12) {
                 ForEach(allCategories, id: \.self) { category in
                     CategoryPillButton(category: category, selectedCategories: $selectedCategories)
                 }
             }
             .padding([.horizontal, .bottom])
-        }.scrollIndicators(.hidden)
+        }
     }
     
-    private func speak(phrase: String) {
-        let utterance = AVSpeechUtterance(string: phrase)
+    private func speak(phrase: Phrase) {
+        let utterance = AVSpeechUtterance(string: phrase.textToSpeak)
         utterance.voice = .init(language: "en-US")
         utterance.rate = Float(speechManager.speechSpeed)
 
         guard synthesizer.isSpeaking == false else { return }
+        withAnimation(.spring(duration: 0.3)) {
+            speakingPhrase = phrase
+        }
         synthesizer.speak(utterance)
+        
+        // Reset speaking state after a delay
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+            withAnimation(.spring(duration: 0.3)) {
+                if speakingPhrase == phrase {
+                    speakingPhrase = nil
+                }
+            }
+        }
     }
 }
 
 private struct PhraseButton: View {
-    
     let phrase: Phrase
+    let isCurrentlySpeaking: Bool
     let action: () -> ()
     
+    @Environment(\.colorScheme) private var colorScheme
+    
     var body: some View {
-        
         Button {
             action()
         } label: {
@@ -149,25 +170,40 @@ private struct PhraseButton: View {
                 
                 HStack {
                     Text(phrase.displayText)
+                        .font(.title3)
                         .fontWeight(.semibold)
                         .multilineTextAlignment(.leading)
+                        .minimumScaleFactor(0.8)
                         .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                     
                     Spacer()
-                }.padding([.bottom, .leading], 8)
+                    
+                    Image(systemName: "waveform")
+                        .font(.title3)
+                        .opacity(isCurrentlySpeaking ? 1 : 0.7)
+                        .scaleEffect(isCurrentlySpeaking ? 1.2 : 1)
+                }.padding([.bottom, .horizontal], 12)
             }
             .foregroundColor(Color.white)
-            .frame(width: 110, height: 110)
-            .background(phrase.category.cardColor.gradient)
-            .cornerRadius(8)
+            .frame(height: 130)
+            .background {
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .fill(phrase.category.cardColor.gradient)
+            }
+            .overlay {
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .stroke(colorScheme == .dark ? .white.opacity(0.1) : .black.opacity(0.1))
+            }
+            .shadow(color: phrase.category.cardColor.opacity(0.3), radius: 8, y: 4)
         }
+        .buttonStyle(.scale)
     }
 }
 
 private struct CategoryPillButton: View {
     let category: PhraseCategory
     @Binding var selectedCategories: [PhraseCategory]
-    @State private var isSelected = false // Used for haptics only
+    @State private var isSelected = false
     
     var body: some View {
         Button {
@@ -182,21 +218,43 @@ private struct CategoryPillButton: View {
                 isSelected.toggle()
             }
         } label: {
-            HStack {
+            HStack(spacing: 6) {
                 if selectedCategories.contains(category) {
                     Image(systemName: "checkmark")
                         .transition(.opacity)
+                        .fontWeight(.semibold)
                 }
                 Text(category.title)
-                    .font(.title2)
+                    .font(.title3)
+                    .fontWeight(.semibold)
             }
             .foregroundStyle(Color.white)
-            .padding(.horizontal, 8)
-            .padding(.vertical, 4)
-            .background(category.cardColor.gradient.opacity(0.8))
-            .clipShape(.capsule)
-        }.sensoryFeedback(.selection, trigger: isSelected)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 8)
+            .background {
+                Capsule(style: .continuous)
+                    .fill(category.cardColor.gradient.opacity(0.8))
+            }
+            .overlay {
+                Capsule(style: .continuous)
+                    .stroke(Color.white.opacity(0.2))
+            }
+        }
+        .buttonStyle(.scale)
+        .sensoryFeedback(.selection, trigger: isSelected)
     }
+}
+
+struct ScaleButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .scaleEffect(configuration.isPressed ? 0.95 : 1)
+            .animation(.spring(duration: 0.2), value: configuration.isPressed)
+    }
+}
+
+extension ButtonStyle where Self == ScaleButtonStyle {
+    static var scale: ScaleButtonStyle { .init() }
 }
 
 #Preview {

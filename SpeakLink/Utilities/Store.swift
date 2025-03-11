@@ -11,7 +11,7 @@ import StoreKit
 @MainActor
 final class Store: ObservableObject {
     
-    private var productIds = []
+    private var productIds = [String]()
     
     @Published private(set) var products: [Product] = []
     @Published private(set) var activeTransactions = Set<StoreKit.Transaction>()
