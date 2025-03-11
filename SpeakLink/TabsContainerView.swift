@@ -128,7 +128,15 @@ struct TabsContainerView: View {
                 }
         }
         .padding(.horizontal)
-        .padding(.bottom, max(UIApplication.shared.windows.first?.safeAreaInsets.bottom ?? 0, 20))
+        .padding(.bottom, safeAreaInsets?.bottom ?? 20)
+    }
+    
+    private var safeAreaInsets: UIEdgeInsets? {
+        guard let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
+              let window = windowScene.windows.first else {
+            return nil
+        }
+        return window.safeAreaInsets
     }
 }
 
