@@ -30,33 +30,14 @@ struct CustomPhraseEntryScreen: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
-                    // Header
                     Text("Enter a word or phrase that you'd like to say to others.")
                         .font(.title2)
                         .fontWeight(.bold)
                         .padding(.horizontal)
                         .multilineTextAlignment(.leading)
                     
-                    // Text Input Area
                     VStack(alignment: .leading, spacing: 8) {
-                        TextField(
-                            "How's your day going?",
-                            text: $enteredText,
-                            axis: .vertical
-                        )
-                        .focused($isFocused)
-                        .font(.body)
-                        .padding()
-                        .background {
-                            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                                .fill(Color(.systemBackground))
-                        }
-                        .overlay {
-                            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                                .stroke(isFocused ? Color.blue : Color(.systemGray4), lineWidth: 1)
-                        }
-                        .shadow(color: .black.opacity(0.05), radius: 8, y: 4)
-                        .lineLimit(5...10)
+                        textField
                         
                         Text("\(remainingCharacters) characters remaining")
                             .font(.caption)
@@ -64,35 +45,7 @@ struct CustomPhraseEntryScreen: View {
                     }
                     .padding(.horizontal)
                     
-                    // Speak Button
-                    VStack {
-                        Button {
-                            speak(text: enteredText)
-                        } label: {
-                            HStack(spacing: 8) {
-                                if isSpeaking {
-                                    Image(systemName: "waveform")
-                                        .symbolEffect(.bounce.up.byLayer, value: isSpeaking)
-                                }
-                                
-                                Text(isSpeaking ? "Speaking..." : "Speak")
-                                    .fontWeight(.semibold)
-                            }
-                            .frame(maxWidth: .infinity)
-                            .font(.title3)
-                            .foregroundStyle(.white)
-                            .padding()
-                            .background {
-                                RoundedRectangle(cornerRadius: 16, style: .continuous)
-                                    .fill(Color.mint.gradient.opacity(isTextValid ? 1 : 0.5))
-                            }
-                            .shadow(color: .mint.opacity(0.3), radius: 8, y: 4)
-                        }
-                        .disabled(!isTextValid || isSpeaking)
-                        .buttonStyle(.scale)
-                        .padding(.horizontal)
-                        .padding(.top, 8)
-                    }
+                    speakButton
                 }
                 .padding(.vertical, 20)
             }
@@ -115,6 +68,67 @@ struct CustomPhraseEntryScreen: View {
                     enteredText = String(enteredText.prefix(maxCharacterCount))
                 }
             }
+        }
+        .toolbar {
+            ToolbarItemGroup(placement: .keyboard) {
+                Spacer()
+                                                
+                Button("Done") {
+                    isFocused = false
+                }.buttonStyle(.plain)
+            }
+        }
+    }
+    
+    private var textField: some View {
+        TextField(
+            "How's your day going?",
+            text: $enteredText,
+            axis: .vertical
+        )
+        .focused($isFocused)
+        .font(.body)
+        .padding()
+        .background {
+            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                .fill(Color(.systemBackground))
+        }
+        .overlay {
+            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                .stroke(isFocused ? Color.blue : Color(.systemGray4), lineWidth: 1)
+        }
+        .shadow(color: .black.opacity(0.05), radius: 8, y: 4)
+        .lineLimit(5...10)
+    }
+    
+    private var speakButton: some View {
+        VStack {
+            Button {
+                speak(text: enteredText)
+            } label: {
+                HStack(spacing: 8) {
+                    if isSpeaking {
+                        Image(systemName: "waveform")
+                            .symbolEffect(.bounce.up.byLayer, value: isSpeaking)
+                    }
+                    
+                    Text(isSpeaking ? "Speaking..." : "Speak")
+                        .fontWeight(.semibold)
+                }
+                .frame(maxWidth: .infinity)
+                .font(.title3)
+                .foregroundStyle(.white)
+                .padding()
+                .background {
+                    RoundedRectangle(cornerRadius: 16, style: .continuous)
+                        .fill(Color.mint.gradient.opacity(isTextValid ? 1 : 0.5))
+                }
+                .shadow(color: .mint.opacity(0.3), radius: 8, y: 4)
+            }
+            .disabled(!isTextValid || isSpeaking)
+            .buttonStyle(.scale)
+            .padding(.horizontal)
+            .padding(.top, 8)
         }
     }
     
