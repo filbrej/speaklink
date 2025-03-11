@@ -65,7 +65,8 @@ struct TabsContainerView: View {
             .navigationBarTitleDisplayMode(.inline)
         }
         .modifier(ColorSchemeModifier(colorScheme: colorScheme))
-        .onAppear {
+        .task {
+            try? await Task.sleep(for: .seconds(2))
             ReviewManager.requestReview()
         }
     }

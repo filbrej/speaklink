@@ -20,7 +20,10 @@ struct SpeakLinkApp: App {
                 .environmentObject(store)
                 .task(id: scenePhase) {
                     if scenePhase == .active {
-                        await store.fetchActiveTransactions()
+                        Task.detached {
+                            try? await Task.sleep(for: .seconds(1))
+                            await store.fetchActiveTransactions()
+                        }
                     }
                     
                     try? Tips.configure([
