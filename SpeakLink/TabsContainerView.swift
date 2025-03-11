@@ -98,6 +98,7 @@ struct TabsContainerView: View {
                 .fontWeight(selectedTab == tab ? .bold : .medium)
                 .foregroundStyle(colorScheme == .dark ? .white : .black)
                 .opacity(selectedTab == tab ? 1 : 0.7)
+
         }
         .frame(maxWidth: .infinity)
         .contentShape(Rectangle())

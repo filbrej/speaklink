@@ -140,7 +140,7 @@
 				B387140C2D7FD2590021E5D3 /* Managers */,
 			);
 			name = SpeakLink;
-			productName = VoiceLink;
+			productName = SpeakLink;
 			productReference = B381167D297E017E007B0BB4 /* SpeakLink.app */;
 			productType = "com.apple.product-type.application";
 		};
