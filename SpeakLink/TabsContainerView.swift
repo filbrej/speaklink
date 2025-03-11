@@ -26,14 +26,6 @@ struct TabsContainerView: View {
             case .settings: "gearshape.fill"
             }
         }
-        
-        var color: Color {
-            switch self {
-            case .phrases: .mint
-            case .custom: .purple
-            case .settings: .orange
-            }
-        }
     }
     
     var body: some View {
@@ -128,8 +120,12 @@ struct TabsContainerView: View {
         .padding(.bottom, 4)
         .background {
             RoundedRectangle(cornerRadius: 32, style: .continuous)
-                .fill(colorScheme == .dark ? Color(uiColor: .systemGray6) : Color(uiColor: .systemGray5))
-                .shadow(color: (colorScheme == .dark ? Color.white : .black).opacity(0.1), radius: 15, y: 5)
+                .fill(.ultraThinMaterial)
+                .shadow(color: Color(.sRGBLinear, white: colorScheme == .dark ? 1 : 0, opacity: 0.1), radius: 20, y: 8)
+                .overlay {
+                    RoundedRectangle(cornerRadius: 32, style: .continuous)
+                        .stroke(Color.primary.opacity(0.1), lineWidth: 1)
+                }
         }
         .padding(.horizontal)
         .padding(.bottom, max(UIApplication.shared.windows.first?.safeAreaInsets.bottom ?? 0, 20))
