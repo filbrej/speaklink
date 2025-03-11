@@ -12,7 +12,6 @@ struct CustomPhraseEntryScreen: View {
     @State private var enteredText: String = ""
     @FocusState private var isFocused: Bool
     @State private var isSpeaking = false
-    @Bindable private var volumeManager = VolumeManager()
     private let synthesizer = AVSpeechSynthesizer()
     private let speechManager = SpeechManager()
     @State private var speechDelegate: SpeechDelegate?
@@ -51,17 +50,6 @@ struct CustomPhraseEntryScreen: View {
             }
             .navigationTitle("Custom Entry")
             .navigationBarTitleDisplayMode(.inline)
-            .onAppear {
-                volumeManager.checkDeviceVolume()
-            }
-            .alert("Check your device's volume level.",
-                   isPresented: $volumeManager.shouldPresentLowVolumeAlert,
-                   actions: {
-                Button("OK") { }
-            },
-                   message: {
-                Text("Your device's volume is a little low, which might make it hard for others to hear what you want to say. Use the volume buttons it adjust it.")
-            })
             .scrollDismissesKeyboard(.immediately)
             .onChange(of: enteredText) {
                 if enteredText.count > maxCharacterCount {
