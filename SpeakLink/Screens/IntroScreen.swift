@@ -56,6 +56,7 @@ struct IntroScreen: View {
                 Spacer()
                 
                 continueButton
+                    .animation(.spring(response: 0.6, dampingFraction: 0.7), value: showContinueButton)
             }
             .padding()
             
@@ -115,14 +116,15 @@ struct IntroScreen: View {
         }
         
         try? await Task.sleep(for: .seconds(1))
-        withAnimation(.easeInOut(duration: 0.7)) {
+        
+        var transaction = Transaction(animation: .easeInOut(duration: 0.7))
+        transaction.disablesAnimations = false
+        withTransaction(transaction) {
             showDetails = true
         }
         
         try? await Task.sleep(for: .seconds(2))
-        withAnimation(.spring(response: 0.6, dampingFraction: 0.7)) {
-            showContinueButton = true
-        }
+        showContinueButton = true
     }
     
     @ViewBuilder
