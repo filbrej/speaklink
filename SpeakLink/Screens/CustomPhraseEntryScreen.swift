@@ -58,23 +58,9 @@ struct CustomPhraseEntryScreen: View {
                         .shadow(color: .black.opacity(0.05), radius: 8, y: 4)
                         .lineLimit(5...10)
                         
-                        // Character count
-                        HStack {
-                            Text("\(remainingCharacters) characters remaining")
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                            
-                            Spacer()
-                            
-                            if isFocused {
-                                Button("Done") {
-                                    isFocused = false
-                                }
-                                .font(.caption.bold())
-                                .foregroundStyle(.blue)
-                            }
-                        }
-                        .padding(.horizontal, 4)
+                        Text("\(remainingCharacters) characters remaining")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
                     }
                     .padding(.horizontal)
                     
