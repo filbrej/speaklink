@@ -126,7 +126,6 @@ struct CustomPhraseEntryScreen: View {
                 .shadow(color: .mint.opacity(0.3), radius: 8, y: 4)
             }
             .disabled(!isTextValid || isSpeaking)
-            .buttonStyle(.scale)
             .padding(.horizontal)
             .padding(.top, 8)
         }

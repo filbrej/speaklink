@@ -196,7 +196,6 @@ private struct PhraseButton: View {
             }
             .shadow(color: phrase.category.cardColor.opacity(0.3), radius: 8, y: 4)
         }
-        .buttonStyle(.scale)
     }
 }
 
@@ -240,21 +239,8 @@ private struct CategoryPillButton: View {
                     .stroke(Color.white.opacity(0.2))
             }
         }
-        .buttonStyle(.scale)
         .sensoryFeedback(.selection, trigger: isSelected)
     }
-}
-
-struct ScaleButtonStyle: ButtonStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .scaleEffect(configuration.isPressed ? 0.95 : 1)
-            .animation(.spring(duration: 0.2), value: configuration.isPressed)
-    }
-}
-
-extension ButtonStyle where Self == ScaleButtonStyle {
-    static var scale: ScaleButtonStyle { .init() }
 }
 
 #Preview {
