@@ -33,11 +33,6 @@ struct PhrasesScreen: View {
             }
         }
         
-        if !searchText.isEmpty {
-            selectedCategories.removeAll()
-            return result
-        }
-        
         if selectedCategories.isEmpty {
             return result
         } else {
@@ -67,6 +62,11 @@ struct PhrasesScreen: View {
                 placement: .navigationBarDrawer(displayMode: .always),
                 prompt: "Search phrases..."
             )
+            .onChange(of: searchText) { oldValue, newValue in
+                if !newValue.isEmpty {
+                    selectedCategories.removeAll()
+                }
+            }
         }
     }
     
