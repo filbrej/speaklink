@@ -79,6 +79,7 @@ struct PhrasesScreen: View {
                 TipView(PhraseButtonTip()).padding()
                 gridView
             }
+            .scrollIndicators(.hidden)
         }
         .navigationTitle("Phrases")
         .navigationBarTitleDisplayMode(.inline)
@@ -183,6 +184,11 @@ private struct PhraseButton: View {
                         .font(.title3)
                         .opacity(isCurrentlySpeaking ? 1 : 0.7)
                         .scaleEffect(isCurrentlySpeaking ? 1.2 : 1)
+                        .symbolEffect(
+                            .variableColor.iterative,
+                            options: .repeating,
+                            isActive: isCurrentlySpeaking
+                        )
                 }.padding([.bottom, .horizontal], 12)
             }
             .foregroundColor(Color.white)
@@ -193,9 +199,11 @@ private struct PhraseButton: View {
             }
             .overlay {
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .stroke(colorScheme == .dark ? .white.opacity(0.1) : .black.opacity(0.1))
+                    .stroke(colorScheme == .dark ? .white.opacity(0.15) : .black.opacity(0.05), lineWidth: 1)
             }
-            .shadow(color: phrase.category.cardColor.opacity(0.3), radius: 8, y: 4)
+            .shadow(color: phrase.category.cardColor.opacity(0.3), radius: 10, y: 5)
+            .scaleEffect(isCurrentlySpeaking ? 1.02 : 1.0)
+            .animation(.spring(response: 0.3), value: isCurrentlySpeaking)
         }
     }
 }
@@ -241,6 +249,7 @@ private struct CategoryPillButton: View {
                     .stroke(Color.white.opacity(0.2))
             }
         }
+        .animation(.spring(response: 0.3), value: selectedCategories.contains(category))
         .disabled(isDisabled)
         .sensoryFeedback(.selection, trigger: isSelected)
     }
