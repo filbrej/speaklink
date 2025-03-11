@@ -7,11 +7,45 @@
 
 import SwiftUI
 import TipKit
+import AVKit
 
 struct PhrasesScreen: View {
     
-    @Bindable private var viewModel = PhrasesViewModel()
     @Bindable private var volumeManager = VolumeManager()
+    private let speechManager = SpeechManager()
+
+    @State private var searchText = ""
+    private var phrases: [Phrase] = Phrase.allCases
+    
+    private var filteredPhrases: [Phrase] {
+        let filteredPhrases = phrases.filter { $0.textToSpeak.lowercased().hasPrefix(searchText.lowercased()) }
+        return searchText.isEmpty ? phrases : filteredPhrases
+    }
+    
+    private let synthesizer = AVSpeechSynthesizer()
+
+    private var categories: [PhraseCategory] {
+        var result = [PhraseCategory]()
+        PhraseCategory.allCases.forEach { category in
+            if filteredPhrases.contains(where: { $0.category == category }) {
+                result.append(category)
+            }
+        }
+        
+        if !searchText.isEmpty {
+            selectedCategories.removeAll()
+            return result
+        }
+        
+        if selectedCategories.isEmpty {
+            return result
+        } else {
+            return selectedCategories
+        }
+    }
+    
+    private var allCategories = PhraseCategory.allCases
+    @State private var selectedCategories = [PhraseCategory]()
     
     private var columns: [GridItem] {
         let minimumSize: CGFloat = UIDevice.isIPad ? 150 : 100
@@ -21,14 +55,14 @@ struct PhrasesScreen: View {
     var body: some View {
         NavigationStack {
             Group {
-                if viewModel.filteredPhrases.isEmpty {
-                    ContentUnavailableView.search(text: viewModel.searchText)
+                if filteredPhrases.isEmpty {
+                    ContentUnavailableView.search(text: searchText)
                 } else {
                     gridContainer
                 }
             }
             .searchable(
-                text: $viewModel.searchText,
+                text: $searchText,
                 placement: .navigationBarDrawer(displayMode: .always)
             )
         }
@@ -36,7 +70,7 @@ struct PhrasesScreen: View {
     
     private var gridContainer: some View {
         VStack(spacing: 0) {
-            if viewModel.searchText.isEmpty {
+            if searchText.isEmpty {
                 gridHeader
             }
             ScrollView {
@@ -60,17 +94,17 @@ struct PhrasesScreen: View {
     }
     
     private var gridView: some View {
-        ForEach(viewModel.categories, id: \.self) { category in
+        ForEach(categories, id: \.self) { category in
             VStack(alignment: .leading, spacing: 8) {
                 Text(category.title)
                     .font(.headline)
                     .foregroundStyle(.secondary)
                 
                 LazyVGrid(columns: columns, spacing: 12) {
-                    ForEach(viewModel.filteredPhrases, id: \.self) { phrase in
+                    ForEach(filteredPhrases, id: \.self) { phrase in
                         if category.phrases.contains(phrase) {
                             PhraseButton(phrase: phrase) {
-                                viewModel.send(.speak(phrase.textToSpeak))
+                                speak(phrase: phrase.textToSpeak)
                             }
                         }
                     }
@@ -82,12 +116,21 @@ struct PhrasesScreen: View {
     private var gridHeader: some View {
         ScrollView(.horizontal) {
             HStack(spacing: 16) {
-                ForEach(viewModel.allCategories, id: \.self) { category in
-                    CategoryPillButton(category: category, selectedCategories: $viewModel.selectedCategories)
+                ForEach(allCategories, id: \.self) { category in
+                    CategoryPillButton(category: category, selectedCategories: $selectedCategories)
                 }
             }
             .padding([.horizontal, .bottom])
         }.scrollIndicators(.hidden)
+    }
+    
+    private func speak(phrase: String) {
+        let utterance = AVSpeechUtterance(string: phrase)
+        utterance.voice = .init(language: "en-US")
+        utterance.rate = Float(speechManager.speechSpeed)
+
+        guard synthesizer.isSpeaking == false else { return }
+        synthesizer.speak(utterance)
     }
 }
 

@@ -45,25 +45,13 @@ struct SettingsScreen: View {
                 }
 
                 Section {
-                    Button("Write a review 📝") {
+                    Button("Leave a review ⭐️") {
                         ReviewManager.requestReviewManually()
                     }
-                    
-                    Button("Leave a tip 🫙") {
-                        isPresented = true
-                    }
-                } header: {
-                    Text("Feedback")
-                } footer: {
-                    Text("If you're finding this app useful, leave a review with your thoughts or suggestions!\n\nOr, if you're feeling generous, supporting my work with a tip goes a long way ❤️")
                 }
             }
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
-        }
-        .sheet(isPresented: $isPresented) {
-            StoreScreen()
-                .presentationDetents([.medium])
         }
     }
 }

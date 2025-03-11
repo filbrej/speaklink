@@ -1,75 +1,26 @@
 {
+  "appPolicies" : {
+    "eula" : "",
+    "policies" : [
+      {
+        "locale" : "en_US",
+        "policyText" : "",
+        "policyURL" : ""
+      }
+    ]
+  },
   "identifier" : "2720F072",
   "nonRenewingSubscriptions" : [
 
   ],
   "products" : [
-    {
-      "displayPrice" : "19.99",
-      "familyShareable" : false,
-      "internalID" : "6476637690",
-      "localizations" : [
-        {
-          "description" : "Buy me a combo meal 🍔🥤",
-          "displayName" : "Large Tip",
-          "locale" : "en_US"
-        }
-      ],
-      "productID" : "com.speaklink.largetip2",
-      "referenceName" : "Large Tip",
-      "type" : "Consumable"
-    },
-    {
-      "displayPrice" : "9.99",
-      "familyShareable" : false,
-      "internalID" : "6476637951",
-      "localizations" : [
-        {
-          "description" : "Buy me lunch 🥪",
-          "displayName" : "Medium Tip",
-          "locale" : "en_US"
-        }
-      ],
-      "productID" : "com.speaklink.mediumtip2",
-      "referenceName" : "Medium Tip",
-      "type" : "Consumable"
-    },
-    {
-      "displayPrice" : "4.99",
-      "familyShareable" : false,
-      "internalID" : "6476637699",
-      "localizations" : [
-        {
-          "description" : "Buy me a coffee ☕️",
-          "displayName" : "Small tip",
-          "locale" : "en_US"
-        }
-      ],
-      "productID" : "com.speaklink.smalltip2",
-      "referenceName" : "Small Tip",
-      "type" : "Consumable"
-    },
-    {
-      "displayPrice" : "49.99",
-      "familyShareable" : false,
-      "internalID" : "6476637862",
-      "localizations" : [
-        {
-          "description" : "Buy me dinner 😱",
-          "displayName" : "Ultra Tip",
-          "locale" : "en_US"
-        }
-      ],
-      "productID" : "com.speaklink.ultratip2",
-      "referenceName" : "Ultra Tip",
-      "type" : "Consumable"
-    }
+
   ],
   "settings" : {
     "_applicationInternalID" : "6476587035",
     "_developerTeamID" : "84Y9NU7GV5",
     "_failTransactionsEnabled" : false,
-    "_lastSynchronizedDate" : 727834642.00338197,
+    "_lastSynchronizedDate" : 763349206.65274096,
     "_locale" : "en_US",
     "_storefront" : "USA",
     "_storeKitErrors" : [
@@ -124,7 +75,7 @@
 
   ],
   "version" : {
-    "major" : 3,
+    "major" : 4,
     "minor" : 0
   }
 }
