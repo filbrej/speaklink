@@ -72,7 +72,7 @@ struct TabsContainerView: View {
         .modifier(ColorSchemeModifier(colorScheme: colorScheme))
         .task {
             try? await Task.sleep(for: .seconds(2))
-            ReviewManager.requestReview()
+            await ReviewManager.requestReview()
         }
     }
 }

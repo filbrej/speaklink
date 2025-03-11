@@ -10,7 +10,8 @@ import Foundation
 
 final class ReviewManager {
     
-    static func requestReview() {
+    @MainActor
+    static func requestReview() async {
         // Count the amount of times that the user has opened the app
         var timesUserOpenedApp = UserDefaults.standard.integer(forKey: AppStorageKeys.appStartups)
         timesUserOpenedApp += 1
@@ -22,7 +23,7 @@ final class ReviewManager {
 
         let lastVersionPromptedForReview = UserDefaults.standard.string(forKey: AppStorageKeys.lastVersionPromptedForReview)
         
-        DispatchQueue.main.async {
+        await MainActor.run {
             let scenes = UIApplication.shared.connectedScenes
             let activeScene = scenes.first(where: { $0.activationState == .foregroundActive })
             
