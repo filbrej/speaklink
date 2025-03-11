@@ -48,6 +48,8 @@ struct PhrasesScreen: View {
         return [GridItem(.adaptive(minimum: minimumSize, maximum: 200), spacing: 16)]
     }
 
+    @GestureState private var isScrolling = false
+
     var body: some View {
         NavigationStack {
             Group {
@@ -125,11 +127,21 @@ struct PhrasesScreen: View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 12) {
                 ForEach(allCategories, id: \.self) { category in
-                    CategoryPillButton(category: category, selectedCategories: $selectedCategories)
+                    CategoryPillButton(
+                        category: category, 
+                        selectedCategories: $selectedCategories,
+                        isDisabled: isScrolling
+                    )
                 }
             }
             .padding([.horizontal, .bottom])
         }
+        .simultaneousGesture(
+            DragGesture()
+                .updating($isScrolling) { _, state, _ in
+                    state = true
+                }
+        )
     }
     
     private func speak(phrase: Phrase) {
@@ -202,6 +214,7 @@ private struct PhraseButton: View {
 private struct CategoryPillButton: View {
     let category: PhraseCategory
     @Binding var selectedCategories: [PhraseCategory]
+    let isDisabled: Bool
     @State private var isSelected = false
     
     var body: some View {
@@ -239,6 +252,7 @@ private struct CategoryPillButton: View {
                     .stroke(Color.white.opacity(0.2))
             }
         }
+        .disabled(isDisabled)
         .sensoryFeedback(.selection, trigger: isSelected)
     }
 }
