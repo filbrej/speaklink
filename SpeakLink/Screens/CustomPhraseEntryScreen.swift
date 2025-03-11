@@ -12,9 +12,9 @@ struct CustomPhraseEntryScreen: View {
     @State private var enteredText: String = ""
     @FocusState private var isFocused: Bool
     @State private var isSpeaking = false
-    private let synthesizer = AVSpeechSynthesizer()
-    private let speechManager = SpeechManager()
+    @State private var synthesizer: AVSpeechSynthesizer?
     @State private var speechDelegate: SpeechDelegate?
+    private let speechManager = SpeechManager()
     
     private let maxCharacterCount = 200
     private var remainingCharacters: Int {
@@ -87,6 +87,12 @@ struct CustomPhraseEntryScreen: View {
         }
         .shadow(color: .black.opacity(0.05), radius: 8, y: 4)
         .lineLimit(5...10)
+        .accessibilityLabel("Custom phrase text entry")
+        .onChange(of: enteredText) { _, newValue in
+            if newValue.count > maxCharacterCount {
+                enteredText = String(newValue.prefix(maxCharacterCount))
+            }
+        }
     }
     
     private var speakButton: some View {
@@ -120,40 +126,29 @@ struct CustomPhraseEntryScreen: View {
     }
     
     private func speak(text: String) {
+        if synthesizer == nil {
+            synthesizer = AVSpeechSynthesizer()
+        }
+        
         let utterance = AVSpeechUtterance(string: text)
         utterance.voice = .init(language: "en-US")
         utterance.rate = Float(speechManager.speechSpeed)
         
         // Prevent phrases overlapping
-        guard synthesizer.isSpeaking == false else { return }
+        guard synthesizer?.isSpeaking == false else { return }
         
         withAnimation(.spring) {
             isSpeaking = true
         }
         
-        // Create and store delegate before speaking
         speechDelegate = SpeechDelegate(onFinish: {
             withAnimation(.spring) {
                 self.isSpeaking = false
             }
-            // Clear delegate reference after use
-            self.speechDelegate = nil
         })
-        synthesizer.delegate = speechDelegate
-        synthesizer.speak(utterance)
-    }
-}
 
-private class SpeechDelegate: NSObject, AVSpeechSynthesizerDelegate {
-    let onFinish: () -> Void
-    
-    init(onFinish: @escaping () -> Void) {
-        self.onFinish = onFinish
-        super.init()
-    }
-    
-    func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
-        onFinish()
+        synthesizer?.delegate = speechDelegate
+        synthesizer?.speak(utterance)
     }
 }
 

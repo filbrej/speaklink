@@ -64,7 +64,7 @@ struct PhrasesScreen: View {
                 placement: .navigationBarDrawer(displayMode: .always),
                 prompt: "Search phrases..."
             )
-            .onChange(of: searchText) { oldValue, newValue in
+            .onChange(of: searchText) { _, newValue in
                 if !newValue.isEmpty {
                     selectedCategories.removeAll()
                 }
@@ -145,10 +145,13 @@ struct PhrasesScreen: View {
         synthesizer.speak(utterance)
         
         // Reset speaking state after a delay
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-            withAnimation(.spring(duration: 0.3)) {
-                if speakingPhrase == phrase {
-                    speakingPhrase = nil
+        Task {
+            try? await Task.sleep(for: .seconds(0.5))
+            await MainActor.run {
+                withAnimation {
+                    if speakingPhrase == phrase {
+                        speakingPhrase = nil
+                    }
                 }
             }
         }

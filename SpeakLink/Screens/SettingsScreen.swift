@@ -53,7 +53,7 @@ struct SettingsScreen: View {
                             .padding(.vertical, 8)
                         }
                         .buttonStyle(.bordered)
-                        .tint(.mint)
+                        .tint(isSpeaking ? .red : .mint)
                     }
                 } footer: {
                     Text("Adjust how fast the phrases are spoken. You can preview the speed using the button above.")
@@ -105,6 +105,7 @@ struct SettingsScreen: View {
         }
     }
     
+    @MainActor
     private func previewSpeech() {
         guard !isSpeaking else {
             synthesizer.stopSpeaking(at: .immediate)
@@ -129,19 +130,6 @@ struct SettingsScreen: View {
         })
         synthesizer.delegate = speechDelegate
         synthesizer.speak(utterance)
-    }
-}
-
-private class SpeechDelegate: NSObject, AVSpeechSynthesizerDelegate {
-    let onFinish: () -> Void
-    
-    init(onFinish: @escaping () -> Void) {
-        self.onFinish = onFinish
-        super.init()
-    }
-    
-    func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
-        onFinish()
     }
 }
 

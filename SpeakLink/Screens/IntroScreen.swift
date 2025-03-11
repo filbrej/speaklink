@@ -110,6 +110,7 @@ struct IntroScreen: View {
         .opacity(showContinueButton ? 1.0 : 0.0)
     }
     
+    @MainActor
     private func animateSequence() async {
         withAnimation(.spring(response: 0.7, dampingFraction: 0.7)) {
             isAnimating = true
