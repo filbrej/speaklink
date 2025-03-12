@@ -31,7 +31,13 @@ struct IntroScreen: View {
             title: "Quick access",
             subtitle: "Organized categories make it easy to find exactly what you need to say.",
             icon: "hand.tap.fill"
-        ),.init(
+        ),
+        .init(
+            title: "Express yourself by drawing",
+            subtitle: "Use the drawing tool to create visual messages, or just have fun.",
+            icon: "pencil.tip"
+        ),
+        .init(
             title: "Personalized your experience",
             subtitle: "Adjust speech speed and other settings to match your preferences.",
             icon: "gearshape.fill"
@@ -43,7 +49,7 @@ struct IntroScreen: View {
             Color(UIColor.systemBackground)
                 .ignoresSafeArea()
             
-            VStack(spacing: 30) {
+            VStack(spacing: 24) {
                 Spacer()
                 
                 // App Icon with animation
@@ -59,8 +65,6 @@ struct IntroScreen: View {
                     .animation(.spring(response: 0.6, dampingFraction: 0.7), value: showContinueButton)
             }
             .padding()
-            
-
         }
         .task {
             await animateSequence()
