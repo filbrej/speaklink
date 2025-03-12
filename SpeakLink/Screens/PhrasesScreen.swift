@@ -11,7 +11,8 @@ import AVKit
 
 struct PhrasesScreen: View {
     private let speechManager = SpeechManager()
-
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    
     @State private var searchText = ""
     @State private var speakingPhrase: Phrase?
     private var phrases: [Phrase] = Phrase.allCases
@@ -42,11 +43,26 @@ struct PhrasesScreen: View {
     @State private var selectedCategories = [PhraseCategory]()
     
     private var columns: [GridItem] {
-        let minimumSize: CGFloat = UIDevice.isIPad ? 180 : 150
-        return [GridItem(.adaptive(minimum: minimumSize, maximum: 200), spacing: 16)]
+        let minimumSize: CGFloat = dynamicTypeSize >= .xxLarge ? 
+            (UIDevice.isIPad ? 230 : 200) : 
+            (UIDevice.isIPad ? 180 : 150)
+        return [GridItem(.adaptive(minimum: minimumSize, maximum: dynamicTypeSize >= .xxLarge ? 250 : 200), spacing: dynamicPadding)]
     }
 
     @GestureState private var isScrolling = false
+    
+    private var dynamicPadding: CGFloat {
+        switch dynamicTypeSize {
+        case .xSmall, .small, .medium:
+            return 16
+        case .large, .xLarge:
+            return 20
+        case .xxLarge, .xxxLarge:
+            return 24
+        default:
+            return 28
+        }
+    }
 
     var body: some View {
         NavigationStack {
@@ -76,7 +92,7 @@ struct PhrasesScreen: View {
                 gridHeader
             }
             ScrollView {
-                TipView(PhraseButtonTip()).padding()
+                TipView(PhraseButtonTip()).padding(dynamicPadding)
                 gridView
             }
             .scrollIndicators(.hidden)
@@ -87,42 +103,45 @@ struct PhrasesScreen: View {
     
     private var gridView: some View {
         ForEach(categories, id: \.self) { category in
-            VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: dynamicPadding * 0.75) {
                 Text(category.title)
                     .font(.title3.bold())
                     .foregroundStyle(.primary)
-                    .padding(.horizontal)
+                    .padding(.horizontal, dynamicPadding)
+                    .accessibilityAddTraits(.isHeader)
                 
-                LazyVGrid(columns: columns, spacing: 16) {
+                LazyVGrid(columns: columns, spacing: dynamicPadding) {
                     ForEach(filteredPhrases, id: \.self) { phrase in
                         if category.phrases.contains(phrase) {
                             PhraseButton(
                                 phrase: phrase,
-                                isCurrentlySpeaking: speakingPhrase == phrase
+                                isCurrentlySpeaking: speakingPhrase == phrase,
+                                dynamicTypeSize: dynamicTypeSize
                             ) {
                                 speak(phrase: phrase)
                             }
                         }
                     }
                 }
-                .padding(.horizontal)
+                .padding(.horizontal, dynamicPadding)
             }
-            .padding(.vertical)
+            .padding(.vertical, dynamicPadding)
         }
     }
     
     private var gridHeader: some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 12) {
+            HStack(spacing: dynamicPadding * 0.75) {
                 ForEach(allCategories, id: \.self) { category in
                     CategoryPillButton(
                         category: category, 
                         selectedCategories: $selectedCategories,
-                        isDisabled: isScrolling
+                        isDisabled: isScrolling,
+                        dynamicTypeSize: dynamicTypeSize
                     )
                 }
             }
-            .padding([.horizontal, .bottom])
+            .padding([.horizontal, .bottom], dynamicPadding)
         }
         .simultaneousGesture(
             DragGesture()
@@ -160,9 +179,34 @@ struct PhrasesScreen: View {
 private struct PhraseButton: View {
     let phrase: Phrase
     let isCurrentlySpeaking: Bool
+    let dynamicTypeSize: DynamicTypeSize
     let action: () -> ()
     
     @Environment(\.colorScheme) private var colorScheme
+    
+    private var buttonHeight: CGFloat {
+        switch dynamicTypeSize {
+        case .xSmall, .small, .medium:
+            return 130
+        case .large, .xLarge:
+            return 150
+        case .xxLarge:
+            return 170
+        default:
+            return 190
+        }
+    }
+    
+    private var iconPadding: CGFloat {
+        switch dynamicTypeSize {
+        case .xSmall, .small, .medium, .large:
+            return 12
+        case .xLarge, .xxLarge:
+            return 16
+        default:
+            return 20
+        }
+    }
     
     var body: some View {
         Button {
@@ -171,12 +215,13 @@ private struct PhraseButton: View {
             VStack(alignment: .leading) {
                 Spacer()
                 
-                HStack {
+                HStack(alignment: .center) {
                     Text(phrase.displayText)
                         .font(.title3)
                         .fontWeight(.semibold)
                         .multilineTextAlignment(.leading)
-                        .minimumScaleFactor(0.8)
+                        .minimumScaleFactor(0.7)
+                        .lineLimit(dynamicTypeSize >= .xxLarge ? 4 : 3)
                     
                     Spacer()
                     
@@ -189,10 +234,11 @@ private struct PhraseButton: View {
                             options: .repeating,
                             isActive: isCurrentlySpeaking
                         )
-                }.padding([.bottom, .horizontal], 12)
+                        .accessibilityHidden(true)
+                }.padding([.bottom, .horizontal], iconPadding)
             }
             .foregroundColor(Color.white)
-            .frame(height: 130)
+            .frame(height: buttonHeight)
             .background {
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
                     .fill(phrase.category.cardColor.gradient)
@@ -205,6 +251,9 @@ private struct PhraseButton: View {
             .scaleEffect(isCurrentlySpeaking ? 1.02 : 1.0)
             .animation(.spring(response: 0.3), value: isCurrentlySpeaking)
         }
+        .accessibilityLabel(phrase.displayText)
+        .accessibilityHint("Tap to speak this phrase")
+        .accessibilityAddTraits(isCurrentlySpeaking ? .isSelected : [])
     }
 }
 
@@ -212,7 +261,34 @@ private struct CategoryPillButton: View {
     let category: PhraseCategory
     @Binding var selectedCategories: [PhraseCategory]
     let isDisabled: Bool
+    let dynamicTypeSize: DynamicTypeSize
     @State private var isSelected = false
+    
+    private var pillPadding: CGFloat {
+        switch dynamicTypeSize {
+        case .xSmall, .small, .medium:
+            return 8
+        case .large, .xLarge:
+            return 10
+        case .xxLarge, .xxxLarge:
+            return 12
+        default:
+            return 14
+        }
+    }
+    
+    private var horizontalPadding: CGFloat {
+        switch dynamicTypeSize {
+        case .xSmall, .small, .medium:
+            return 16
+        case .large, .xLarge:
+            return 18
+        case .xxLarge, .xxxLarge:
+            return 20
+        default:
+            return 22
+        }
+    }
     
     var body: some View {
         Button {
@@ -232,14 +308,17 @@ private struct CategoryPillButton: View {
                     Image(systemName: "checkmark")
                         .transition(.opacity)
                         .fontWeight(.semibold)
+                        .imageScale(dynamicTypeSize >= .xxLarge ? .large : .medium)
                 }
                 Text(category.title)
-                    .font(.title3)
+                    .font(dynamicTypeSize >= .xxLarge ? .title2 : .title3)
                     .fontWeight(.semibold)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
             }
             .foregroundStyle(Color.white)
-            .padding(.horizontal, 16)
-            .padding(.vertical, 8)
+            .padding(.horizontal, horizontalPadding)
+            .padding(.vertical, pillPadding)
             .background {
                 Capsule(style: .continuous)
                     .fill(category.cardColor.gradient.opacity(0.8))
@@ -252,6 +331,9 @@ private struct CategoryPillButton: View {
         .animation(.spring(response: 0.3), value: selectedCategories.contains(category))
         .disabled(isDisabled)
         .sensoryFeedback(.selection, trigger: isSelected)
+        .accessibilityLabel("\(category.title) category")
+        .accessibilityValue(selectedCategories.contains(category) ? "Selected" : "Not selected")
+        .accessibilityHint("Tap to \(selectedCategories.contains(category) ? "deselect" : "select") this category")
     }
 }
 
