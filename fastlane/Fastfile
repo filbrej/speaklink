@@ -16,8 +16,20 @@
 default_platform(:ios)
 
 platform :ios do
-  desc "Description of what the lane does"
-  lane :custom_lane do
-    # add actions here: https://docs.fastlane.tools/actions
+  desc "Build and upload to TestFlight"
+  lane :beta do
+
+    # Ensure we're on the latest code
+    ensure_git_status_clean
+    
+    # Get latest certificates and provisioning profiles
+    get_certificates
+    get_provisioning_profile
+
+    build_app(scheme: "SpeakLink")
+
+    # Upload to TestFlight
+    upload_to_testflight
+
   end
 end
