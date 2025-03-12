@@ -18,6 +18,7 @@ struct IntroScreen: View {
     @State private var isAnimating = false
     @State private var showDetails = false
     @State private var showContinueButton = false
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     
     @AppStorage(AppStorageKeys.hasSeenIntro) var hasSeenIntro = false
     
@@ -49,52 +50,101 @@ struct IntroScreen: View {
             Color(UIColor.systemBackground)
                 .ignoresSafeArea()
             
-            VStack(spacing: 24) {
-                Spacer()
-                
-                // App Icon with animation
-                header
-                
-                if showDetails {
-                    detailsView
+            ScrollView {
+                VStack(spacing: dynamicVerticalSpacing) {
+                    // App Icon with animation
+                    header
+                        .padding(.top, dynamicTypeSize >= .xxLarge ? 20 : 40)
+                    
+                    if showDetails {
+                        detailsView
+                            .padding(.top, dynamicVerticalSpacing)
+                    }
+                    
+                    Spacer(minLength: dynamicVerticalSpacing)
+                    
+                    continueButton
+                        .animation(.spring(response: 0.6, dampingFraction: 0.7), value: showContinueButton)
+                        .padding(.bottom, dynamicTypeSize >= .xxLarge ? 30 : 50)
                 }
-                
-                Spacer()
-                
-                continueButton
-                    .animation(.spring(response: 0.6, dampingFraction: 0.7), value: showContinueButton)
+                .padding()
             }
-            .padding()
+            .scrollIndicators(.hidden)
+            .scrollDisabled(dynamicTypeSize < .xLarge)
         }
         .task {
             await animateSequence()
         }
     }
     
+    private var dynamicVerticalSpacing: CGFloat {
+        switch dynamicTypeSize {
+        case .xSmall, .small, .medium:
+            return 24
+        case .large, .xLarge:
+            return 30
+        case .xxLarge, .xxxLarge:
+            return 36
+        default:
+            return 42
+        }
+    }
+    
     private var header: some View {
-        Group {
+        VStack(spacing: dynamicVerticalSpacing * 0.5) {
             Image(systemName: "waveform.circle.fill")
                 .resizable()
                 .aspectRatio(contentMode: .fit)
-                .frame(width: 100, height: 100)
+                .frame(width: iconSize, height: iconSize)
                 .foregroundStyle(.blue.gradient)
                 .symbolEffect(.pulse, options: .repeating, value: isAnimating)
                 .scaleEffect(isAnimating ? 1.0 : 0.8)
                 .opacity(isAnimating ? 1.0 : 0.5)
+                .accessibilityHidden(true)
             
             Text("SpeakLink")
-                .font(.system(size: 42, weight: .bold, design: .rounded))
+                .font(.system(size: appNameFontSize, weight: .bold, design: .rounded))
                 .foregroundStyle(.primary)
                 .opacity(isAnimating ? 1.0 : 0.0)
+                .minimumScaleFactor(0.7)
+                .lineLimit(1)
+                .accessibilityAddTraits(.isHeader)
+        }
+    }
+    
+    private var iconSize: CGFloat {
+        switch dynamicTypeSize {
+        case .xSmall, .small, .medium:
+            return 100
+        case .large, .xLarge:
+            return 90
+        case .xxLarge, .xxxLarge:
+            return 80
+        default:
+            return 70
+        }
+    }
+    
+    private var appNameFontSize: CGFloat {
+        switch dynamicTypeSize {
+        case .xSmall, .small, .medium:
+            return 42
+        case .large, .xLarge:
+            return 38
+        case .xxLarge, .xxxLarge:
+            return 34
+        default:
+            return 30
         }
     }
     
     private var detailsView: some View {
-        VStack(spacing: 25) {
+        VStack(spacing: dynamicVerticalSpacing * 0.8) {
             ForEach(items) { item in
                 featuredItem(item)
             }
-        }.transition(.opacity.combined(with: .move(edge: .bottom)))
+        }
+        .transition(.opacity.combined(with: .move(edge: .bottom)))
     }
     
     private var continueButton: some View {
@@ -104,14 +154,25 @@ struct IntroScreen: View {
             Text("Continue")
                 .font(.headline)
                 .foregroundColor(.white)
-                .frame(height: 55)
+                .frame(height: buttonHeight)
                 .frame(maxWidth: .infinity)
                 .background(Color.blue.gradient)
                 .cornerRadius(14)
-                .padding(.horizontal, 30)
+                .padding(.horizontal, dynamicTypeSize >= .xxLarge ? 10 : 30)
         }
-        .padding(.bottom, 50)
         .opacity(showContinueButton ? 1.0 : 0.0)
+        .accessibilityHint("Continues to the main app")
+    }
+    
+    private var buttonHeight: CGFloat {
+        switch dynamicTypeSize {
+        case .xSmall, .small, .medium, .large:
+            return 55
+        case .xLarge, .xxLarge:
+            return 65
+        default:
+            return 75
+        }
     }
     
     @MainActor
@@ -136,23 +197,39 @@ struct IntroScreen: View {
     private func featuredItem(_ item: IntroItem) -> some View {
         HStack(alignment: .top, spacing: 15) {
             Image(systemName: item.icon)
-                .font(.system(size: 28))
+                .font(.system(size: iconFontSize, weight: .semibold))
                 .foregroundStyle(.blue.gradient)
-                .frame(width: 40)
+                .frame(width: iconFontSize + 12)
+                .accessibilityHidden(true)
             
             VStack(alignment: .leading, spacing: 4) {
                 Text(item.title)
                     .font(.headline)
                     .foregroundStyle(.primary)
+                    .fixedSize(horizontal: false, vertical: true)
                 
                 Text(item.subtitle)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
+            .accessibilityElement(children: .combine)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.horizontal, 20)
+        .padding(.horizontal, dynamicTypeSize >= .xxLarge ? 10 : 20)
+    }
+    
+    private var iconFontSize: CGFloat {
+        switch dynamicTypeSize {
+        case .xSmall, .small, .medium:
+            return 28
+        case .large, .xLarge:
+            return 32
+        case .xxLarge:
+            return 36
+        default:
+            return 40
+        }
     }
 }
 
