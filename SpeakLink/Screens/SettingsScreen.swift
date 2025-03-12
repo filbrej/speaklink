@@ -10,6 +10,7 @@ import AVKit
 
 struct SettingsScreen: View {
     private let speechManager = SpeechManager()
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     
     @AppStorage(AppStorageKeys.speechSpeed) var speechSpeed = 0.5
     @AppStorage(AppStorageKeys.appAppearance) var selectedAppearance: AppAppearance = .system
@@ -18,26 +19,75 @@ struct SettingsScreen: View {
     private let synthesizer = AVSpeechSynthesizer()
     @State private var speechDelegate: SpeechDelegate?
     
+    private var dynamicPadding: CGFloat {
+        switch dynamicTypeSize {
+        case .xSmall, .small, .medium:
+            return 16
+        case .large, .xLarge:
+            return 18
+        case .xxLarge, .xxxLarge:
+            return 20
+        default:
+            return 22
+        }
+    }
+    
+    private var dynamicSpacing: CGFloat {
+        switch dynamicTypeSize {
+        case .xSmall, .small, .medium:
+            return 16
+        case .large, .xLarge:
+            return 20
+        case .xxLarge, .xxxLarge:
+            return 24
+        default:
+            return 28
+        }
+    }
+    
+    private var buttonPadding: CGFloat {
+        switch dynamicTypeSize {
+        case .xSmall, .small, .medium:
+            return 8
+        case .large, .xLarge:
+            return 10
+        case .xxLarge, .xxxLarge:
+            return 12
+        default:
+            return 14
+        }
+    }
+    
     var body: some View {
         NavigationStack {
             Form {
                 Section {
-                    VStack(alignment: .leading, spacing: 16) {
+                    VStack(alignment: .leading, spacing: dynamicSpacing) {
                         HStack {
                             Text("Speech Speed")
-                                .font(.headline)
+                                .font(dynamicTypeSize >= .xxLarge ? .title3.bold() : .headline)
+                                .fixedSize(horizontal: false, vertical: true)
                             Spacer()
                             Text("\(Int(speechSpeed * 200))%")
                                 .foregroundStyle(.secondary)
                                 .monospacedDigit()
+                                .font(dynamicTypeSize >= .xxLarge ? .title3 : .body)
                         }
                         
-                        HStack {
+                        HStack(spacing: dynamicPadding) {
                             Image(systemName: "tortoise.fill")
                                 .foregroundStyle(.secondary)
+                                .imageScale(dynamicTypeSize >= .xxLarge ? .large : .medium)
+                                .accessibilityHidden(true)
+                            
                             Slider(value: $speechSpeed)
+                                .accessibilityLabel("Speech speed")
+                                .accessibilityValue("\(Int(speechSpeed * 200)) percent")
+                                .accessibilityHint("Adjust how fast the phrases are spoken")
+                            
                             Image(systemName: "hare.fill")
                                 .foregroundStyle(.secondary)
+                                .accessibilityHidden(true)
                         }
                         
                         Button {
@@ -46,17 +96,25 @@ struct SettingsScreen: View {
                             HStack {
                                 Image(systemName: isSpeaking ? "stop.fill" : "play.fill")
                                     .contentTransition(.symbolEffect(.replace))
+                                    .imageScale(dynamicTypeSize >= .xxLarge ? .large : .medium)
+                                
                                 Text(isSpeaking ? "Stop Preview" : "Preview Speed")
                                     .contentTransition(.numericText())
+                                    .font(dynamicTypeSize >= .xxLarge ? .title3 : .body)
                             }
                             .frame(maxWidth: .infinity)
-                            .padding(.vertical, 8)
+                            .padding(.vertical, buttonPadding)
                         }
                         .buttonStyle(.bordered)
                         .tint(isSpeaking ? .red : .mint)
+                        .accessibilityLabel(isSpeaking ? "Stop preview" : "Preview speech speed")
+                        .accessibilityHint(isSpeaking ? "Stop the current speech preview" : "Listen to a speech sample at the current speed")
                     }
+                    .padding(.vertical, dynamicPadding * 0.5)
                 } footer: {
                     Text("Adjust how fast the phrases are spoken. You can preview the speed using the button above.")
+                        .font(dynamicTypeSize >= .xxLarge ? .callout : .caption)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
                 
                 Section {
@@ -67,10 +125,13 @@ struct SettingsScreen: View {
                             }
                         } label: {
                             HStack {
-                                Label(
-                                    appearance.title,
-                                    systemImage: appearance.iconName
-                                )
+                                Label {
+                                    Text(appearance.title)
+                                        .font(dynamicTypeSize >= .xxLarge ? .title3 : .body)
+                                } icon: {
+                                    Image(systemName: appearance.iconName)
+                                        .imageScale(dynamicTypeSize >= .xxLarge ? .large : .medium)
+                                }
                                 .foregroundStyle(.primary)
                                 
                                 Spacer()
@@ -79,25 +140,43 @@ struct SettingsScreen: View {
                                     Image(systemName: "checkmark.circle.fill")
                                         .foregroundStyle(.mint)
                                         .transition(.scale.combined(with: .opacity))
+                                        .imageScale(dynamicTypeSize >= .xxLarge ? .large : .medium)
                                 }
                             }
+                            .padding(.vertical, dynamicTypeSize >= .xxLarge ? buttonPadding * 0.8 : 0)
                         }
+                        .accessibilityLabel("\(appearance.title) appearance")
+                        .accessibilityValue(appearance == selectedAppearance ? "Selected" : "Not selected")
+                        .accessibilityAddTraits(appearance == selectedAppearance ? .isSelected : [])
                     }
                 } header: {
                     Text("App Appearance")
+                        .font(dynamicTypeSize >= .xxLarge ? .headline : .subheadline)
                 } footer: {
                     Text("Choose how the app looks. System will match your device's appearance settings.")
+                        .font(dynamicTypeSize >= .xxLarge ? .callout : .caption)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
 
                 Section {
                     Button {
                         ReviewManager.routeToReview()
                     } label: {
-                        Label("Rate SpeakLink", systemImage: "star.fill")
-                            .foregroundStyle(.primary)
+                        Label {
+                            Text("Rate SpeakLink")
+                                .font(dynamicTypeSize >= .xxLarge ? .title3 : .body)
+                        } icon: {
+                            Image(systemName: "star.fill")
+                                .imageScale(dynamicTypeSize >= .xxLarge ? .large : .medium)
+                        }
+                        .foregroundStyle(.primary)
+                        .padding(.vertical, dynamicTypeSize >= .xxLarge ? buttonPadding * 0.8 : 0)
                     }
+                    .accessibilityHint("Opens App Store to rate this app")
                 } footer: {
                     Text("If you're enjoying SpeakLink, please consider leaving a review. It helps others find the app!")
+                        .font(dynamicTypeSize >= .xxLarge ? .callout : .caption)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
             .navigationTitle("Settings")
