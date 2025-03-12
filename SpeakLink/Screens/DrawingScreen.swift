@@ -35,8 +35,7 @@ struct DrawingScreen: View {
                     selectedColor: $selectedColor,
                     lineWidth: $lineWidth,
                     showingColorPicker: $showingColorPicker,
-                    onClear: clearCanvas,
-                    onSave: saveDrawing
+                    onClear: clearCanvas
                 )
                 .padding(.horizontal)
                 .padding(.bottom, 10)
@@ -48,30 +47,12 @@ struct DrawingScreen: View {
                     .padding()
                     .presentationDetents([.height(200)])
             }
-            .toolbar {
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    Button {
-                        saveDrawing()
-                    } label: {
-                        Image(systemName: "square.and.arrow.down")
-                    }
-                }
-            }
         }
     }
     
     private func clearCanvas() {
         currentDrawing = PKDrawing()
         canvasView.drawing = currentDrawing
-    }
-    
-    private func saveDrawing() {
-        let image = canvasView.drawing.image(from: canvasView.bounds, scale: UIScreen.main.scale)
-        UIImageWriteToSavedPhotosAlbum(image, nil, nil, nil)
-        
-        // Show a brief success message
-        let generator = UINotificationFeedbackGenerator()
-        generator.notificationOccurred(.success)
     }
 }
 
@@ -122,8 +103,7 @@ struct ToolbarView: View {
     @Binding var lineWidth: CGFloat
     @Binding var showingColorPicker: Bool
     let onClear: () -> Void
-    let onSave: () -> Void
-    
+
     let colors: [Color] = [.black, .blue, .red, .green, .orange, .purple]
     
     var body: some View {
@@ -174,17 +154,6 @@ struct ToolbarView: View {
                         .background(Color.red)
                         .cornerRadius(8)
                 }
-                
-                Button {
-                    onSave()
-                } label: {
-                    Label("Save", systemImage: "square.and.arrow.down")
-                        .foregroundColor(.white)
-                        .padding(.horizontal, 20)
-                        .padding(.vertical, 8)
-                        .background(Color.mint)
-                        .cornerRadius(8)
-                }
             }
         }
     }
@@ -211,4 +180,4 @@ struct ColorButton: View {
 
 #Preview {
     DrawingScreen()
-} 
+}
