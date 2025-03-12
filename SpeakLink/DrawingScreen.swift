@@ -19,7 +19,12 @@ struct DrawingScreen: View {
     var body: some View {
         NavigationStack {
             VStack {
-                DrawingCanvas(canvasView: $canvasView, drawing: $currentDrawing, selectedColor: $selectedColor, lineWidth: $lineWidth)
+                DrawingCanvas(
+                    canvasView: $canvasView,
+                    drawing: $currentDrawing,
+                    selectedColor: $selectedColor,
+                    lineWidth: $lineWidth
+                )
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .background(Color(UIColor.systemBackground))
                     .cornerRadius(15)
@@ -82,12 +87,33 @@ struct DrawingCanvas: UIViewRepresentable {
         canvasView.isOpaque = false
         canvasView.backgroundColor = .clear
         canvasView.drawing = drawing
+        canvasView.delegate = context.coordinator
         return canvasView
     }
     
     func updateUIView(_ uiView: PKCanvasView, context: Context) {
+        // Only update the tool when color or line width changes
         uiView.tool = PKInkingTool(.pen, color: UIColor(selectedColor), width: lineWidth)
-        uiView.drawing = drawing
+        
+        // Don't reset the drawing here - it'll lose changes
+        // Let the coordinator handle drawing updates
+    }
+    
+    func makeCoordinator() -> Coordinator {
+        Coordinator(self)
+    }
+    
+    class Coordinator: NSObject, PKCanvasViewDelegate {
+        var parent: DrawingCanvas
+        
+        init(_ parent: DrawingCanvas) {
+            self.parent = parent
+        }
+        
+        func canvasViewDrawingDidChange(_ canvasView: PKCanvasView) {
+            // Update the binding only when drawing actually changes
+            parent.drawing = canvasView.drawing
+        }
     }
 }
 

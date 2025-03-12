@@ -2,7 +2,7 @@
 //  DrawingScreen.swift
 //  SpeakLink
 //
-//  Created by Filip Brej on 3/12/25.
+//  Created by Filip Brej on 11/20/24.
 //
 
 import SwiftUI
@@ -19,7 +19,12 @@ struct DrawingScreen: View {
     var body: some View {
         NavigationStack {
             VStack {
-                DrawingCanvas(canvasView: $canvasView, drawing: $currentDrawing, selectedColor: $selectedColor, lineWidth: $lineWidth)
+                DrawingCanvas(
+                    canvasView: $canvasView,
+                    drawing: $currentDrawing,
+                    selectedColor: $selectedColor,
+                    lineWidth: $lineWidth
+                )
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .background(Color(UIColor.systemBackground))
                     .cornerRadius(15)
@@ -30,7 +35,8 @@ struct DrawingScreen: View {
                     selectedColor: $selectedColor,
                     lineWidth: $lineWidth,
                     showingColorPicker: $showingColorPicker,
-                    onClear: clearCanvas
+                    onClear: clearCanvas,
+                    onSave: saveDrawing
                 )
                 .padding(.horizontal)
                 .padding(.bottom, 10)
@@ -42,12 +48,30 @@ struct DrawingScreen: View {
                     .padding()
                     .presentationDetents([.height(200)])
             }
+            .toolbar {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button {
+                        saveDrawing()
+                    } label: {
+                        Image(systemName: "square.and.arrow.down")
+                    }
+                }
+            }
         }
     }
     
     private func clearCanvas() {
         currentDrawing = PKDrawing()
         canvasView.drawing = currentDrawing
+    }
+    
+    private func saveDrawing() {
+        let image = canvasView.drawing.image(from: canvasView.bounds, scale: UIScreen.main.scale)
+        UIImageWriteToSavedPhotosAlbum(image, nil, nil, nil)
+        
+        // Show a brief success message
+        let generator = UINotificationFeedbackGenerator()
+        generator.notificationOccurred(.success)
     }
 }
 
@@ -63,12 +87,33 @@ struct DrawingCanvas: UIViewRepresentable {
         canvasView.isOpaque = false
         canvasView.backgroundColor = .clear
         canvasView.drawing = drawing
+        canvasView.delegate = context.coordinator
         return canvasView
     }
     
     func updateUIView(_ uiView: PKCanvasView, context: Context) {
+        // Only update the tool when color or line width changes
         uiView.tool = PKInkingTool(.pen, color: UIColor(selectedColor), width: lineWidth)
-        uiView.drawing = drawing
+        
+        // Don't reset the drawing here - it'll lose changes
+        // Let the coordinator handle drawing updates
+    }
+    
+    func makeCoordinator() -> Coordinator {
+        Coordinator(self)
+    }
+    
+    class Coordinator: NSObject, PKCanvasViewDelegate {
+        var parent: DrawingCanvas
+        
+        init(_ parent: DrawingCanvas) {
+            self.parent = parent
+        }
+        
+        func canvasViewDrawingDidChange(_ canvasView: PKCanvasView) {
+            // Update the binding only when drawing actually changes
+            parent.drawing = canvasView.drawing
+        }
     }
 }
 
@@ -77,15 +122,9 @@ struct ToolbarView: View {
     @Binding var lineWidth: CGFloat
     @Binding var showingColorPicker: Bool
     let onClear: () -> Void
+    let onSave: () -> Void
     
-    let colors: [Color] = [
-        .black,
-        .blue,
-        .red,
-        .green,
-        .orange,
-        .purple
-    ]
+    let colors: [Color] = [.black, .blue, .red, .green, .orange, .purple]
     
     var body: some View {
         VStack(spacing: 15) {
@@ -123,15 +162,29 @@ struct ToolbarView: View {
                 }
             }
             
-            Button {
-                onClear()
-            } label: {
-                Label("Clear", systemImage: "trash")
-                    .foregroundColor(.white)
-                    .padding(.horizontal, 20)
-                    .padding(.vertical, 8)
-                    .background(Color.red)
-                    .cornerRadius(8)
+            // Action buttons
+            HStack(spacing: 20) {
+                Button {
+                    onClear()
+                } label: {
+                    Label("Clear", systemImage: "trash")
+                        .foregroundColor(.white)
+                        .padding(.horizontal, 20)
+                        .padding(.vertical, 8)
+                        .background(Color.red)
+                        .cornerRadius(8)
+                }
+                
+                Button {
+                    onSave()
+                } label: {
+                    Label("Save", systemImage: "square.and.arrow.down")
+                        .foregroundColor(.white)
+                        .padding(.horizontal, 20)
+                        .padding(.vertical, 8)
+                        .background(Color.mint)
+                        .cornerRadius(8)
+                }
             }
         }
     }
