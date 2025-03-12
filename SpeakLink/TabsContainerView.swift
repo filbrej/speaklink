@@ -12,26 +12,25 @@ struct TabsContainerView: View {
     
     var body: some View {
         TabView {
-            NavigationStack {
-                PhrasesScreen()
-            }
-            .tabItem {
-                Label("Phrases", systemImage: "square.grid.3x3.fill")
-            }
+            PhrasesScreen()
+                .tabItem {
+                    Label("Phrases", systemImage: "square.grid.3x3.fill")
+                }
             
-            NavigationStack {
-                CustomPhraseEntryScreen()
-            }
-            .tabItem {
-                Label("Custom", systemImage: "keyboard.fill")
-            }
+            CustomPhraseEntryScreen()
+                .tabItem {
+                    Label("Custom", systemImage: "keyboard.fill")
+                }
             
-            NavigationStack {
-                SettingsScreen()
-            }
-            .tabItem {
-                Label("Settings", systemImage: "gearshape.fill")
-            }
+            DrawingScreen()
+                .tabItem {
+                    Label("Drawing", systemImage: "pencil.tip")
+                }
+            
+            SettingsScreen()
+                .tabItem {
+                    Label("Settings", systemImage: "gearshape.fill")
+                }
         }
         .tint(.mint) // Apply mint accent color to match your app's theme
         .onAppear {

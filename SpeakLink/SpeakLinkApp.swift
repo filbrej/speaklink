@@ -7,6 +7,7 @@
 
 import SwiftUI
 import TipKit
+import PencilKit
 
 @main
 struct SpeakLinkApp: App {

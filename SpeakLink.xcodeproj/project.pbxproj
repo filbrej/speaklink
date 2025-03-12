@@ -27,6 +27,7 @@
 		B3E48E502D814E3D0050043B /* IntroScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3E48E4B2D814E3D0050043B /* IntroScreen.swift */; };
 		B3E48E512D814E3D0050043B /* PhrasesScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3E48E4C2D814E3D0050043B /* PhrasesScreen.swift */; };
 		B3E48E522D814E3D0050043B /* SettingsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3E48E4D2D814E3D0050043B /* SettingsScreen.swift */; };
+		B3E48E542D8154A20050043B /* DrawingScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3E48E532D8154A20050043B /* DrawingScreen.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -52,6 +53,8 @@
 		B3E48E4B2D814E3D0050043B /* IntroScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntroScreen.swift; sourceTree = "<group>"; };
 		B3E48E4C2D814E3D0050043B /* PhrasesScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhrasesScreen.swift; sourceTree = "<group>"; };
 		B3E48E4D2D814E3D0050043B /* SettingsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsScreen.swift; sourceTree = "<group>"; };
+		B3E48E532D8154A20050043B /* DrawingScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DrawingScreen.swift; sourceTree = "<group>"; };
+		B3E48E552D81563E0050043B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -101,6 +104,7 @@
 		B381167F297E017E007B0BB4 /* SpeakLink */ = {
 			isa = PBXGroup;
 			children = (
+				B3E48E552D81563E0050043B /* Info.plist */,
 				B3811680297E017E007B0BB4 /* SpeakLinkApp.swift */,
 				B3235255297F9F2000F754A6 /* TabsContainerView.swift */,
 				B380B26C2B61DE1000454A2A /* StoreConfiguration.storekit */,
@@ -145,6 +149,7 @@
 				B3E48E4A2D814E3D0050043B /* CustomPhraseEntryScreen.swift */,
 				B3E48E4B2D814E3D0050043B /* IntroScreen.swift */,
 				B3E48E4C2D814E3D0050043B /* PhrasesScreen.swift */,
+				B3E48E532D8154A20050043B /* DrawingScreen.swift */,
 				B3E48E4D2D814E3D0050043B /* SettingsScreen.swift */,
 			);
 			path = Screens;
@@ -226,6 +231,7 @@
 				B34D2B192A6464E8007FE727 /* PhraseCategory.swift in Sources */,
 				B3235256297F9F2000F754A6 /* TabsContainerView.swift in Sources */,
 				B35D21182B5F5F33009C0810 /* Store.swift in Sources */,
+				B3E48E542D8154A20050043B /* DrawingScreen.swift in Sources */,
 				B3811681297E017E007B0BB4 /* SpeakLinkApp.swift in Sources */,
 				B3E48E482D814E380050043B /* ReviewManager.swift in Sources */,
 				B3E48E492D814E380050043B /* SpeechManager.swift in Sources */,
@@ -372,6 +378,7 @@
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = SpeakLink/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = SpeakLink;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.medical";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
@@ -415,6 +422,7 @@
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = SpeakLink/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = SpeakLink;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.medical";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
