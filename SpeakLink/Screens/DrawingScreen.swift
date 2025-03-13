@@ -73,6 +73,19 @@ struct DrawingScreen: View {
             }
             .navigationTitle("Drawing")
             .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button {
+                        undoLastStroke()
+                    } label: {
+                        Image(systemName: "arrow.uturn.backward")
+                            .font(dynamicTypeSize >= .xxLarge ? .title3 : .body)
+                    }
+                    .accessibilityLabel("Undo")
+                    .accessibilityHint("Tap to undo the last drawing stroke")
+                    .accessibilityAddTraits(.isButton)
+                }
+            }
             .sheet(isPresented: $showingColorPicker) {
                 ColorPicker("Select a color", selection: $selectedColor)
                     .padding(dynamicPadding)
@@ -86,9 +99,13 @@ struct DrawingScreen: View {
         currentDrawing = PKDrawing()
         canvasView.drawing = currentDrawing
     }
+    
+    private func undoLastStroke() {
+        canvasView.undoManager?.undo()
+    }
 }
 
-struct DrawingCanvas: UIViewRepresentable {
+private struct DrawingCanvas: UIViewRepresentable {
     @Binding var canvasView: PKCanvasView
     @Binding var drawing: PKDrawing
     @Binding var selectedColor: Color
@@ -101,15 +118,14 @@ struct DrawingCanvas: UIViewRepresentable {
         canvasView.backgroundColor = .clear
         canvasView.drawing = drawing
         canvasView.delegate = context.coordinator
+        
+        canvasView.undoManager?.addObserver(context.coordinator, forKeyPath: "canUndo", options: [.new], context: nil)
+        
         return canvasView
     }
     
     func updateUIView(_ uiView: PKCanvasView, context: Context) {
-        // Only update the tool when color or line width changes
         uiView.tool = PKInkingTool(.pen, color: UIColor(selectedColor), width: lineWidth)
-        
-        // Don't reset the drawing here - it'll lose changes
-        // Let the coordinator handle drawing updates
     }
     
     func makeCoordinator() -> Coordinator {
@@ -121,23 +137,27 @@ struct DrawingCanvas: UIViewRepresentable {
         
         init(_ parent: DrawingCanvas) {
             self.parent = parent
+            super.init()
         }
         
         func canvasViewDrawingDidChange(_ canvasView: PKCanvasView) {
-            // Update the binding only when drawing actually changes
             parent.drawing = canvasView.drawing
+        }
+        
+        deinit {
+            parent.canvasView.undoManager?.removeObserver(self, forKeyPath: "canUndo")
         }
     }
 }
 
-struct ToolbarView: View {
+private struct ToolbarView: View {
     @Binding var selectedColor: Color
     @Binding var lineWidth: CGFloat
     @Binding var showingColorPicker: Bool
     let onClear: () -> Void
     let dynamicTypeSize: DynamicTypeSize
     let spacing: CGFloat
-
+    
     let colors: [Color] = [.black, .blue, .red, .green, .orange, .purple]
     
     private var buttonFontSize: CGFloat {
@@ -181,72 +201,73 @@ struct ToolbarView: View {
     
     var body: some View {
         VStack(spacing: spacing) {
-            // Line width slider
-            HStack {
-                Text("Line Width")
-                    .font(dynamicTypeSize >= .xxLarge ? .title3 : .callout)
-                    .foregroundColor(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                
-                Slider(value: $lineWidth, in: 1...20, step: 1)
-                    .accessibilityLabel("Line width")
-                    .accessibilityValue("\(Int(lineWidth)) points")
-                    .accessibilityHint("Adjust the thickness of the drawing line")
-                
-                Text("\(Int(lineWidth))")
-                    .font(dynamicTypeSize >= .xxLarge ? .title3 : .callout)
-                    .foregroundColor(.secondary)
-                    .frame(width: dynamicTypeSize >= .xxLarge ? 35 : 25)
-                    .monospacedDigit()
-            }
+            sizeSlider
+            colorSelector
+            clearButton
+        }
+    }
+    
+    private var sizeSlider: some View {
+        VStack(alignment: .leading) {
+            Text("Line Width")
+                .font(dynamicTypeSize >= .xxLarge ? .title3 : .callout)
+                .foregroundColor(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
             
-            // Color selection
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: dynamicTypeSize >= .xxLarge ? 14 : 10) {
-                    ForEach(colors, id: \.self) { color in
-                        ColorButton(
-                            color: color,
-                            isSelected: selectedColor == color,
-                            size: colorButtonSize
-                        ) {
-                            selectedColor = color
-                        }
-                        .accessibilityLabel("\(colorName(for: color)) color")
-                        .accessibilityAddTraits(selectedColor == color ? .isSelected : [])
+            Slider(value: $lineWidth, in: 1...20, step: 1)
+                .accessibilityLabel("Line width")
+                .accessibilityValue("\(Int(lineWidth)) points")
+                .accessibilityHint("Adjust the thickness of the drawing line")
+        }
+    }
+    
+    private var colorSelector: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: dynamicTypeSize >= .xxLarge ? 14 : 10) {
+                ForEach(colors, id: \.self) { color in
+                    colorButton(
+                        color: color,
+                        isSelected: selectedColor == color,
+                        size: colorButtonSize
+                    ) {
+                        selectedColor = color
                     }
-                    
-                    Button {
-                        showingColorPicker = true
-                    } label: {
-                        Image(systemName: "plus")
-                            .font(.system(size: buttonFontSize, weight: .bold))
-                            .foregroundColor(.white)
-                            .frame(width: colorButtonSize, height: colorButtonSize)
-                            .background(Color.gray)
-                            .clipShape(Circle())
-                    }
-                    .accessibilityLabel("Custom color")
-                    .accessibilityHint("Open color picker to choose a custom color")
+                    .accessibilityLabel("\(colorName(for: color)) color")
+                    .accessibilityAddTraits(selectedColor == color ? .isSelected : [])
                 }
-                .padding(.vertical, 4)
-            }
-            .scrollDisabled(dynamicTypeSize < .xLarge)
-            
-            // Action buttons
-            HStack(spacing: 20) {
+                
                 Button {
-                    onClear()
+                    showingColorPicker = true
                 } label: {
-                    Label("Clear", systemImage: "trash")
-                        .font(dynamicTypeSize >= .xxLarge ? .title3 : .body)
+                    Image(systemName: "plus")
+                        .font(.system(size: buttonFontSize, weight: .bold))
                         .foregroundColor(.white)
-                        .padding(.horizontal, dynamicTypeSize >= .xxLarge ? 25 : 20)
-                        .padding(.vertical, buttonPadding)
-                        .background(Color.red)
-                        .cornerRadius(8)
+                        .frame(width: colorButtonSize, height: colorButtonSize)
+                        .background(Color.gray)
+                        .clipShape(Circle())
                 }
-                .accessibilityHint("Clears the drawing canvas")
+                .accessibilityLabel("Custom color")
+                .accessibilityHint("Open color picker to choose a custom color")
             }
+            .padding(.vertical, 4)
+        }
+        .scrollDisabled(dynamicTypeSize < .xLarge)
+    }
+    
+    private var clearButton: some View {
+        HStack(spacing: 20) {
+            Button {
+                onClear()
+            } label: {
+                Label("Clear", systemImage: "trash")
+                    .font(dynamicTypeSize >= .xxLarge ? .title3 : .body)
+                    .foregroundColor(.white)
+                    .padding(.horizontal, dynamicTypeSize >= .xxLarge ? 25 : 20)
+                    .padding(.vertical, buttonPadding)
+                    .background(Color.red)
+                    .cornerRadius(8)
+            }
+            .accessibilityHint("Clears the drawing canvas")
         }
     }
     
@@ -261,16 +282,17 @@ struct ToolbarView: View {
         default: return "Selected"
         }
     }
-}
-
-struct ColorButton: View {
-    let color: Color
-    let isSelected: Bool
-    let size: CGFloat
-    let action: () -> Void
     
-    var body: some View {
-        Button(action: action) {
+    @ViewBuilder
+    private func colorButton(
+        color: Color,
+        isSelected: Bool,
+        size: CGFloat,
+        action: @escaping () -> Void
+    ) -> some View {
+        Button {
+            action()
+        } label: {
             Circle()
                 .fill(color)
                 .frame(width: size, height: size)
