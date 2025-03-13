@@ -8,13 +8,70 @@
 import Foundation
 import StoreKit
 
+enum SubscriptionTier: String, CaseIterable {
+    case weekly = "com.filipbrej.speaklink.weekly"
+    case monthly = "com.filipbrej.speaklink.monthly"
+    case yearly = "com.filipbrej.speaklink.yearly"
+    
+    var displayName: String {
+        switch self {
+        case .weekly: return "Weekly"
+        case .monthly: return "Monthly"
+        case .yearly: return "Yearly"
+        }
+    }
+    
+    var duration: String {
+        switch self {
+        case .weekly: return "7 days"
+        case .monthly: return "1 month"
+        case .yearly: return "1 year"
+        }
+    }
+}
+
+enum PremiumFeature {
+    case unlimitedCustomPhrases
+    case drawingTools
+    case favorites
+    
+    var iconName: String {
+        switch self {
+        case .unlimitedCustomPhrases:
+            "text.bubble.fill"
+        case .drawingTools:
+            "paintbrush.fill"
+        case .favorites:
+            "star.fill"
+        }
+    }
+    
+    var description: String {
+        switch self {
+        case .unlimitedCustomPhrases:
+            return "Create unlimited custom phrases with SpeakLink Premium and save them for quick access anytime."
+        case .drawingTools:
+            return "Access a complete suite of drawing tools with more colors, brush styles, and precision controls."
+        case .favorites:
+            return "Add phrases to your favorites for quick access anytime."
+        }
+    }
+}
+
 @MainActor
 final class Store: ObservableObject {
     
-    private var productIds = [String]()
+    private var productIds: [String] = SubscriptionTier.allCases.map { $0.rawValue }
     
     @Published private(set) var products: [Product] = []
     @Published private(set) var activeTransactions = Set<StoreKit.Transaction>()
+    @Published private(set) var subscriptionStatus: SubscriptionStatus = .notSubscribed
+    
+    // Represents the user's subscription status
+    enum SubscriptionStatus {
+        case notSubscribed
+        case subscribed(expirationDate: Date, tier: SubscriptionTier)
+    }
         
     private var updates: Task<Void, Never>?
 
@@ -22,10 +79,17 @@ final class Store: ObservableObject {
         updates = Task {
             for await update in StoreKit.Transaction.updates {
                 if let transaction = try? update.payloadValue {
+                    await processTransaction(transaction)
                     activeTransactions.insert(transaction)
                     await transaction.finish()
                 }
             }
+        }
+        
+        Task {
+            await fetchProducts()
+            await fetchActiveTransactions()
+            await updateSubscriptionStatus()
         }
     }
     
@@ -43,6 +107,7 @@ final class Store: ObservableObject {
         }
         
         self.activeTransactions = activeTransactions
+        await updateSubscriptionStatus()
     }
     
     func fetchProducts() async {
@@ -60,6 +125,7 @@ final class Store: ObservableObject {
         switch result {
         case .success(let verificationResult):
             if let transaction = try? verificationResult.payloadValue {
+                await processTransaction(transaction)
                 activeTransactions.insert(transaction)
                 await transaction.finish()
             }
@@ -67,6 +133,73 @@ final class Store: ObservableObject {
             break
         @unknown default:
             break
+        }
+    }
+    
+    private func processTransaction(_ transaction: StoreKit.Transaction) async {
+        await updateSubscriptionStatus()
+    }
+    
+    func updateSubscriptionStatus() async {
+        var latestExpirationDate: Date?
+        var currentTier: SubscriptionTier?
+        
+        for transaction in activeTransactions {
+            guard transaction.revocationDate == nil else { continue }
+            
+            // Check if this transaction corresponds to a subscription tier
+            guard let tier = SubscriptionTier.allCases.first(where: { $0.rawValue == transaction.productID }) else { continue }
+            
+            // Check if the transaction is still valid
+            guard let expirationDate = transaction.expirationDate, expirationDate > Date() else { continue }
+            
+            // Keep track of the latest expiration date
+            if latestExpirationDate == nil || expirationDate > latestExpirationDate! {
+                latestExpirationDate = expirationDate
+                currentTier = tier
+            }
+        }
+        
+        if let expirationDate = latestExpirationDate, let tier = currentTier {
+            self.subscriptionStatus = .subscribed(expirationDate: expirationDate, tier: tier)
+        } else {
+            self.subscriptionStatus = .notSubscribed
+        }
+    }
+    
+    func isSubscribed() -> Bool {
+        switch subscriptionStatus {
+        case .subscribed:
+            return true
+        case .notSubscribed:
+            return false
+        }
+    }
+    
+    func getProductForTier(_ tier: SubscriptionTier) -> Product? {
+        return products.first { $0.id == tier.rawValue }
+    }
+    
+    func restorePurchases() async {
+        do {
+            try await AppStore.sync()
+            await fetchActiveTransactions()
+        } catch {
+            print("Failed to restore purchases: \(error)")
+        }
+    }
+    
+    // Check if a feature requires subscription and is locked
+    func isFeatureLocked(_ feature: PremiumFeature) -> Bool {
+        switch feature {
+        case .unlimitedCustomPhrases:
+            // For example, free users get 5 custom phrases
+            return false // This would normally check count against limit
+        case .drawingTools:
+            // For example, free users get basic drawing tools
+            return !isSubscribed()
+        case .favorites:
+            return !isSubscribed()
         }
     }
 }

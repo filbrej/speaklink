@@ -7,15 +7,18 @@
 
 import SwiftUI
 import AVKit
+import StoreKit
 
 struct SettingsScreen: View {
     private let speechManager = SpeechManager()
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @EnvironmentObject private var store: Store
     
     @AppStorage(AppStorageKeys.speechSpeed) var speechSpeed = 0.5
     @AppStorage(AppStorageKeys.appAppearance) var selectedAppearance: AppAppearance = .system
     @State private var previewText = "Hello! This is a preview of the speech speed."
     @State private var isSpeaking = false
+    @State private var showSubscriptionScreen = false
     private let synthesizer = AVSpeechSynthesizer()
     @State private var speechDelegate: SpeechDelegate?
     
@@ -61,6 +64,68 @@ struct SettingsScreen: View {
     var body: some View {
         NavigationStack {
             Form {
+                Section {
+                    VStack(alignment: .leading, spacing: 8) {
+                        HStack {
+                            Text("Subscription")
+                                .font(dynamicTypeSize >= .xxLarge ? .title3.bold() : .headline)
+                            
+                            Spacer()
+                            
+                            subscriptionBadge
+                        }
+                        
+                        if case let .subscribed(expirationDate, tier) = store.subscriptionStatus {
+                            Text("Your \(tier.displayName) subscription is active")
+                                .font(dynamicTypeSize >= .xxLarge ? .body : .subheadline)
+                                .foregroundStyle(.secondary)
+                            
+                            Text("Renews on \(expirationDate.formatted(date: .abbreviated, time: .omitted))")
+                                .font(dynamicTypeSize >= .xxLarge ? .callout : .caption)
+                                .foregroundStyle(.secondary)
+                        } else {
+                            Text("Upgrade to unlock all premium features")
+                                .font(dynamicTypeSize >= .xxLarge ? .body : .subheadline)
+                                .foregroundStyle(.secondary)
+                        }
+                        
+                        Button {
+                            if case .subscribed = store.subscriptionStatus {
+                                if let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene {
+                                    Task {
+                                        try? await AppStore.showManageSubscriptions(in: scene)
+                                    }
+                                }
+                            } else {
+                                showSubscriptionScreen = true
+                            }
+                        } label: {
+                            HStack {
+                                Image(systemName: "star.circle.fill")
+                                    .imageScale(dynamicTypeSize >= .xxLarge ? .large : .medium)
+                                
+                                Text(store.isSubscribed() ? "Manage Subscription" : "Upgrade to Premium")
+                                    .font(dynamicTypeSize >= .xxLarge ? .title3 : .body)
+                            }
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, buttonPadding)
+                        }
+                        .buttonStyle(.bordered)
+                        .tint(store.isSubscribed() ? .blue : .purple)
+                    }
+                    .padding(.vertical, dynamicPadding * 0.5)
+                } footer: {
+                    if store.isSubscribed() {
+                        Text("You have full access to all premium features. Manage your subscription in App Store settings.")
+                            .font(dynamicTypeSize >= .xxLarge ? .callout : .caption)
+                            .fixedSize(horizontal: false, vertical: true)
+                    } else {
+                        Text("Upgrade to premium to unlock unlimited phrases, advanced drawing tools, and more.")
+                            .font(dynamicTypeSize >= .xxLarge ? .callout : .caption)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                
                 Section {
                     VStack(alignment: .leading, spacing: dynamicSpacing) {
                         HStack {
@@ -181,6 +246,9 @@ struct SettingsScreen: View {
             }
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
+            .sheet(isPresented: $showSubscriptionScreen) {
+                SubscriptionScreen()
+            }
         }
     }
     
@@ -210,6 +278,18 @@ struct SettingsScreen: View {
         synthesizer.delegate = speechDelegate
         synthesizer.speak(utterance)
     }
+    
+    private var subscriptionBadge: some View {
+        Text(store.isSubscribed() ? "Premium" : "Free")
+            .font(.caption.bold())
+            .foregroundColor(.white)
+            .padding(.horizontal, 8)
+            .padding(.vertical, 4)
+            .background(
+                Capsule()
+                    .fill(store.isSubscribed() ? Color.purple : Color.gray)
+            )
+    }
 }
 
 extension AppAppearance {
@@ -224,4 +304,5 @@ extension AppAppearance {
 
 #Preview {
     SettingsScreen()
+        .environmentObject(Store())
 }

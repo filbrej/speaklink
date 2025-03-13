@@ -13,4 +13,9 @@ struct AppStorageKeys {
     static var appStartups = "appStartups"
     static let lastVersionPromptedForReview = "lastVersionPromptedForReview"
     static let hasSeenIntro = "hasSeenIntro"
+    
+    // Subscription-related keys
+    static let hasSeenSubscriptionOffer = "hasSeenSubscriptionOffer"
+    static let lastSubscriptionPromptDate = "lastSubscriptionPromptDate"
+    static let preferredSubscriptionTier = "preferredSubscriptionTier"
 }
