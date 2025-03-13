@@ -82,7 +82,6 @@
 				B367B57B2B781F3C002FCD3B /* DeviceDetectors.swift */,
 				B39A8CF22D80DD2700B28A42 /* SpeechDelegate.swift */,
 				B3703CC32B73508600465828 /* Tips.swift */,
-				B36A6AC82D839103002E4477 /* SubscriptionOverlay.swift */,
 				B39DA22F2B20F6C200F19B72 /* AppStorageKeys.swift */,
 				B34D2B182A6464E8007FE727 /* PhraseCategory.swift */,
 				B34D2B1B2A646A65007FE727 /* Phrases.swift */,
@@ -97,6 +96,14 @@
 				B36A6ACC2D839D76002E4477 /* View+Ext.swift */,
 			);
 			path = Extensions;
+			sourceTree = "<group>";
+		};
+		B36A6ACF2D83A7B2002E4477 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				B36A6AC82D839103002E4477 /* SubscriptionOverlay.swift */,
+			);
+			path = Views;
 			sourceTree = "<group>";
 		};
 		B3811674297E017E007B0BB4 = {
@@ -126,6 +133,7 @@
 				B36A6ACB2D839D6E002E4477 /* Extensions */,
 				B3E48E4E2D814E3D0050043B /* Screens */,
 				B3E48E472D814E380050043B /* Managers */,
+				B36A6ACF2D83A7B2002E4477 /* Views */,
 				B34D2B1A2A646A3A007FE727 /* Utilities */,
 				B3811684297E017F007B0BB4 /* Assets.xcassets */,
 				B3811686297E017F007B0BB4 /* SpeakLink.entitlements */,

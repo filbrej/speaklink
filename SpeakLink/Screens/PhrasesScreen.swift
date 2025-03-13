@@ -12,9 +12,12 @@ import AVKit
 struct PhrasesScreen: View {
     private let speechManager = SpeechManager()
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @EnvironmentObject private var store: Store
     
     @State private var searchText = ""
     @State private var speakingPhrase: Phrase?
+    @State private var favoritePhrases = Set<Phrase>()
+    @State private var showSubscriptionOverlay = false
     private var phrases: [Phrase] = Phrase.allCases
     
     private var filteredPhrases: [Phrase] {
@@ -83,6 +86,9 @@ struct PhrasesScreen: View {
                     selectedCategories.removeAll()
                 }
             }
+            .premiumFeatureOverlay(for: .favorites, isPresented: $showSubscriptionOverlay) {
+                showSubscriptionOverlay = false
+            }
         }
     }
     
@@ -116,10 +122,15 @@ struct PhrasesScreen: View {
                             PhraseButton(
                                 phrase: phrase,
                                 isCurrentlySpeaking: speakingPhrase == phrase,
-                                dynamicTypeSize: dynamicTypeSize
-                            ) {
-                                speak(phrase: phrase)
-                            }
+                                isFavorite: favoritePhrases.contains(phrase),
+                                dynamicTypeSize: dynamicTypeSize,
+                                speakAction: {
+                                    speak(phrase: phrase)
+                                },
+                                favoriteAction: {
+                                    toggleFavorite(phrase: phrase)
+                                }
+                            )
                         }
                     }
                 }
@@ -174,13 +185,30 @@ struct PhrasesScreen: View {
             }
         }
     }
+    
+    private func toggleFavorite(phrase: Phrase) {
+        if store.isFeatureLocked(.favorites) {
+            showSubscriptionOverlay = true
+            return
+        }
+        
+        withAnimation(.spring(duration: 0.3)) {
+            if favoritePhrases.contains(phrase) {
+                favoritePhrases.remove(phrase)
+            } else {
+                favoritePhrases.insert(phrase)
+            }
+        }
+    }
 }
 
 private struct PhraseButton: View {
     let phrase: Phrase
     let isCurrentlySpeaking: Bool
+    let isFavorite: Bool
     let dynamicTypeSize: DynamicTypeSize
-    let action: () -> ()
+    let speakAction: () -> Void
+    let favoriteAction: () -> Void
     
     @Environment(\.colorScheme) private var colorScheme
     
@@ -209,51 +237,67 @@ private struct PhraseButton: View {
     }
     
     var body: some View {
-        Button {
-            action()
-        } label: {
-            VStack(alignment: .leading) {
-                Spacer()
-                
-                HStack(alignment: .center) {
-                    Text(phrase.displayText)
-                        .font(.title3)
-                        .fontWeight(.semibold)
-                        .multilineTextAlignment(.leading)
-                        .minimumScaleFactor(0.7)
-                        .lineLimit(dynamicTypeSize >= .xxLarge ? 4 : 3)
+            Button {
+                speakAction()
+            } label: {
+                VStack(alignment: .leading) {
+                    HStack {
+                        Spacer()
+                        Button {
+                            favoriteAction()
+                        } label: {
+                            Image(systemName: isFavorite ? "star.fill" : "star")
+                                .font(.title3)
+                                .foregroundColor(.white)
+                                .padding(8)
+                                .contentShape(Rectangle())
+                        }
+                        .accessibilityLabel(isFavorite ? "Remove from favorites" : "Add to favorites")
+                    }
+                    .padding(.top, iconPadding)
+                    .padding(.trailing, iconPadding * 0.5)
                     
                     Spacer()
                     
-                    Image(systemName: "waveform")
-                        .font(.title3)
-                        .opacity(isCurrentlySpeaking ? 1 : 0.7)
-                        .scaleEffect(isCurrentlySpeaking ? 1.2 : 1)
-                        .symbolEffect(
-                            .variableColor.iterative,
-                            options: .repeating,
-                            isActive: isCurrentlySpeaking
-                        )
-                        .accessibilityHidden(true)
-                }.padding([.bottom, .horizontal], iconPadding)
+                    HStack(alignment: .center) {
+                        Text(phrase.displayText)
+                            .font(.title3)
+                            .fontWeight(.semibold)
+                            .multilineTextAlignment(.leading)
+                            .minimumScaleFactor(0.7)
+                            .lineLimit(dynamicTypeSize >= .xxLarge ? 4 : 3)
+                        
+                        Spacer()
+                        
+                        Image(systemName: "waveform")
+                            .font(.title3)
+                            .opacity(isCurrentlySpeaking ? 1 : 0.7)
+                            .scaleEffect(isCurrentlySpeaking ? 1.2 : 1)
+                            .symbolEffect(
+                                .variableColor.iterative,
+                                options: .repeating,
+                                isActive: isCurrentlySpeaking
+                            )
+                            .accessibilityHidden(true)
+                    }.padding([.bottom, .horizontal], iconPadding)
+                }
+                .foregroundColor(Color.white)
+                .frame(height: buttonHeight)
+                .background {
+                    RoundedRectangle(cornerRadius: 16, style: .continuous)
+                        .fill(phrase.category.cardColor.gradient)
+                }
+                .overlay {
+                    RoundedRectangle(cornerRadius: 16, style: .continuous)
+                        .stroke(colorScheme == .dark ? .white.opacity(0.15) : .black.opacity(0.05), lineWidth: 1)
+                }
+                .shadow(color: phrase.category.cardColor.opacity(0.3), radius: 10, y: 5)
             }
-            .foregroundColor(Color.white)
-            .frame(height: buttonHeight)
-            .background {
-                RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .fill(phrase.category.cardColor.gradient)
-            }
-            .overlay {
-                RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .stroke(colorScheme == .dark ? .white.opacity(0.15) : .black.opacity(0.05), lineWidth: 1)
-            }
-            .shadow(color: phrase.category.cardColor.opacity(0.3), radius: 10, y: 5)
             .scaleEffect(isCurrentlySpeaking ? 1.02 : 1.0)
             .animation(.spring(response: 0.3), value: isCurrentlySpeaking)
-        }
-        .accessibilityLabel(phrase.displayText)
-        .accessibilityHint("Tap to speak this phrase")
-        .accessibilityAddTraits(isCurrentlySpeaking ? .isSelected : [])
+            .accessibilityLabel(phrase.displayText)
+            .accessibilityHint("Tap to speak this phrase")
+            .accessibilityAddTraits(isCurrentlySpeaking ? .isSelected : [])
     }
 }
 
@@ -339,4 +383,5 @@ private struct CategoryPillButton: View {
 
 #Preview {
     PhrasesScreen()
+        .environmentObject(Store())
 }

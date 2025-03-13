@@ -7,12 +7,11 @@
 
 import SwiftUI
 
-// Helper view modifier to present the subscription overlay
 extension View {
     func premiumFeatureOverlay(
         for feature: PremiumFeature,
         isPresented: Binding<Bool>,
-        action: @escaping () -> Void = {}
+        dismissHandler: @escaping () -> Void = {}
     ) -> some View {
         self.overlay {
             if isPresented.wrappedValue {
@@ -22,10 +21,10 @@ extension View {
                         isPresented.wrappedValue = false
                     }
                 
-                SubscriptionOverlay(feature: feature, actionHandler: action)
+                SubscriptionOverlay(feature: feature, dismissHandler: dismissHandler)
                     .transition(.scale.combined(with: .opacity))
             }
         }
-        .animation(.spring(), value: isPresented.wrappedValue)
+        .animation(.spring(duration: 0.3, bounce: 0.3), value: isPresented.wrappedValue)
     }
 }

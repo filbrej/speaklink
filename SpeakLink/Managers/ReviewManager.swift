@@ -12,7 +12,6 @@ final class ReviewManager {
     
     @MainActor
     static func requestReview() async {
-        // Count the amount of times that the user has opened the app
         var timesUserOpenedApp = UserDefaults.standard.integer(forKey: AppStorageKeys.appStartups)
         timesUserOpenedApp += 1
         UserDefaults.standard.set(timesUserOpenedApp, forKey: AppStorageKeys.appStartups)
@@ -27,7 +26,6 @@ final class ReviewManager {
             let scenes = UIApplication.shared.connectedScenes
             let activeScene = scenes.first(where: { $0.activationState == .foregroundActive })
             
-            // If a user has opened the app more than 10 times on the current version installed, ask to leave a review.
             guard let scene = activeScene as? UIWindowScene,
                   timesUserOpenedApp > 10,
                   currentVersion != lastVersionPromptedForReview

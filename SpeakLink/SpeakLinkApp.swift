@@ -27,7 +27,6 @@ struct SpeakLinkApp: App {
             }
             .animation(.easeInOut(duration: 0.5), value: hasSeenIntro)
             .task {
-                // Load products when app starts
                 await store.fetchProducts()
                 await store.fetchActiveTransactions()
             }

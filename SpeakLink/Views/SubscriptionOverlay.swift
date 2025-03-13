@@ -9,9 +9,8 @@ import SwiftUI
 
 struct SubscriptionOverlay: View {
     @State private var showSubscriptionScreen = false
-    @Environment(\.dismiss) private var dismiss
     let feature: PremiumFeature
-    let actionHandler: () -> Void
+    let dismissHandler: () -> Void
     
     var body: some View {
         VStack(spacing: 25) {
@@ -52,7 +51,7 @@ struct SubscriptionOverlay: View {
                 }
                 
                 Button {
-                    dismiss()
+                    dismissHandler()
                 } label: {
                     Text("Maybe Later")
                         .font(.subheadline)
@@ -90,7 +89,7 @@ struct SubscriptionOverlay: View {
         .overlay {
             SubscriptionOverlay(
                 feature: .drawingTools,
-                actionHandler: {}
+                dismissHandler: {}
             )
         }
 }

@@ -16,7 +16,10 @@ final class SpeechDelegate: NSObject, AVSpeechSynthesizerDelegate {
         super.init()
     }
     
-    func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
+    func speechSynthesizer(
+        _ synthesizer: AVSpeechSynthesizer,
+        didFinish utterance: AVSpeechUtterance
+    ) {
         onFinish()
     }
 }
