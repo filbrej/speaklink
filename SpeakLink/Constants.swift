@@ -7,4 +7,5 @@
 
 import Foundation
 
-public let amountOfFreeCustomPhrases = 5
+public let amountOfFreeCustomPhrases = 3
+public let amountOfFreeDrawings = 3

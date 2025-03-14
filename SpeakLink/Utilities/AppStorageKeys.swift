@@ -22,4 +22,7 @@ struct AppStorageKeys {
     // Custom phrase usage tracking
     static let customPhrasesUsedToday = "customPhrasesUsedToday"
     static let lastCustomPhraseDate = "lastCustomPhraseDate"
+    
+    // Drawing count tracking
+    static let userDrawingCount = "userDrawingCount"
 }

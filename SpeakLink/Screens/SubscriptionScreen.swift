@@ -64,7 +64,7 @@ struct SubscriptionScreen: View {
         VStack(alignment: .leading, spacing: 15) {
             FeatureRow(icon: "text.bubble.fill", text: "Unlimited custom phrases")
             FeatureRow(icon: "paintbrush.fill", text: "Advanced drawing tools")
-            FeatureRow(icon: "star", text: "Favorite phrases")
+            FeatureRow(icon: "star.fill", text: "Favorite phrases")
         }
         .padding(.vertical, 10)
     }

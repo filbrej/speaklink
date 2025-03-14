@@ -67,7 +67,7 @@ struct SubscriptionOverlay: View {
                 .shadow(color: Color.black.opacity(0.2), radius: 10, x: 0, y: 5)
         )
         .padding(.horizontal, 30)
-        .sheet(isPresented: $showSubscriptionScreen) {
+        .fullScreenCover(isPresented: $showSubscriptionScreen) {
             SubscriptionScreen()
         }
     }

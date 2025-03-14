@@ -248,7 +248,7 @@ struct SettingsScreen: View {
             }
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
-            .sheet(isPresented: $showSubscriptionScreen) {
+            .fullScreenCover(isPresented: $showSubscriptionScreen) {
                 SubscriptionScreen()
             }
         }
