@@ -280,16 +280,17 @@ struct SubscriptionOptionCard: View {
     var body: some View {
         VStack(spacing: 10) {
             Text(tier.displayName)
-                .font(dynamicTypeSize >= .xxxLarge ? .largeTitle : .headline)
+                .font(.headline)
                 .foregroundColor(.white)
                 .minimumScaleFactor(0.7)
                 .lineLimit(1)
             
             Text(price)
-                .font(.system(size: 22, weight: .bold))
+                .font(.title.bold())
                 .foregroundColor(.white)
                 .minimumScaleFactor(0.7)
                 .lineLimit(1)
+                .fixedSize(horizontal: true, vertical: false)
             
             if tier == .yearly {
                 Text("Best value")
@@ -298,6 +299,7 @@ struct SubscriptionOptionCard: View {
                     .padding(.horizontal, 8)
                     .padding(.vertical, 3)
                     .background(Capsule().fill(Color.yellow.opacity(0.3)))
+                    .fixedSize(horizontal: true, vertical: false)
             } else {
                 Text(tier.duration)
                     .font(.caption)
