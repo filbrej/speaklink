@@ -204,6 +204,7 @@ final class Store: ObservableObject {
             
             // Reset counter if it's a new day
             if !Calendar.current.isDateInToday(lastUsageDate) {
+                UserDefaults.standard.set(0, forKey: AppStorageKeys.customPhrasesUsedToday)
                 return false
             }
             
