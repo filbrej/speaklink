@@ -25,4 +25,7 @@ struct AppStorageKeys {
     
     // Drawing count tracking
     static let userDrawingCount = "userDrawingCount"
+    
+    // Favorites tracking
+    static let favoritesKey = "userFavoritePhrases"
 }

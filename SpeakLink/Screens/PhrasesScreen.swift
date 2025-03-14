@@ -102,6 +102,10 @@ struct PhrasesScreen: View {
                 showSubscriptionOverlay = false
             }
         }
+        .onAppear {
+            // Load saved favorites when view appears
+            favoritePhrases = UserDefaults.standard.loadFavoritePhrases()
+        }
     }
     
     private var gridContainer: some View {
@@ -230,6 +234,9 @@ struct PhrasesScreen: View {
             } else {
                 favoritePhrases.insert(phrase)
             }
+            
+            // Save favorites to UserDefaults whenever they change
+            UserDefaults.standard.saveFavoritePhrases(favoritePhrases)
         }
     }
 }
