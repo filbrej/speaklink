@@ -101,8 +101,10 @@ struct SettingsScreen: View {
                             }
                         } label: {
                             HStack {
-                                Image(systemName: "star.circle.fill")
-                                    .imageScale(dynamicTypeSize >= .xxLarge ? .large : .medium)
+                                if !store.isSubscribed() {
+                                    Image(systemName: "star.circle.fill")
+                                        .imageScale(dynamicTypeSize >= .xxLarge ? .large : .medium)
+                                }
                                 
                                 Text(store.isSubscribed() ? "Manage Subscription" : "Upgrade to Premium")
                                     .font(dynamicTypeSize >= .xxLarge ? .title3 : .body)

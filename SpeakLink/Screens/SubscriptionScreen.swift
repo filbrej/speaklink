@@ -63,7 +63,7 @@ struct SubscriptionScreen: View {
     private var featureList: some View {
         VStack(alignment: .leading, spacing: 15) {
             FeatureRow(icon: "text.bubble.fill", text: "Unlimited custom phrases")
-            FeatureRow(icon: "pen", text: "Advanced drawing tools")
+            FeatureRow(icon: "paintbrush.fill", text: "Advanced drawing tools")
             FeatureRow(icon: "star", text: "Favorite phrases")
         }
         .padding(.vertical, 10)
