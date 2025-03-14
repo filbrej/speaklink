@@ -68,6 +68,7 @@ struct SubscriptionScreen: View {
                     .padding()
                 }
             }
+            .toolbarBackground(.hidden, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .navigationBarLeading) {
                     Button {
