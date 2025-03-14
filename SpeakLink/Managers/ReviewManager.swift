@@ -22,19 +22,18 @@ final class ReviewManager {
 
         let lastVersionPromptedForReview = UserDefaults.standard.string(forKey: AppStorageKeys.lastVersionPromptedForReview)
         
-        await MainActor.run {
-            let scenes = UIApplication.shared.connectedScenes
-            let activeScene = scenes.first(where: { $0.activationState == .foregroundActive })
-            
-            guard let scene = activeScene as? UIWindowScene,
-                  timesUserOpenedApp > 10,
-                  currentVersion != lastVersionPromptedForReview
-            else { return }
-            
-            AppStore.requestReview(in: scene)
-            
-            UserDefaults.standard.set(currentVersion, forKey: AppStorageKeys.lastVersionPromptedForReview)
-        }
+        let scenes = UIApplication.shared.connectedScenes
+        let activeScene = scenes.first(where: { $0.activationState == .foregroundActive })
+        
+        guard let scene = activeScene as? UIWindowScene,
+              scene.activationState == .foregroundActive,
+              timesUserOpenedApp > 10,
+              currentVersion != lastVersionPromptedForReview
+        else { return }
+        
+        AppStore.requestReview(in: scene)
+        
+        UserDefaults.standard.set(currentVersion, forKey: AppStorageKeys.lastVersionPromptedForReview)
     }
     
     static func routeToReview() {
