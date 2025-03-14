@@ -21,8 +21,19 @@ struct PhrasesScreen: View {
     private var phrases: [Phrase] = Phrase.allCases
     
     private var filteredPhrases: [Phrase] {
-        let filteredPhrases = phrases.filter { $0.textToSpeak.lowercased().hasPrefix(searchText.lowercased()) }
-        return searchText.isEmpty ? phrases : filteredPhrases
+        var result = phrases
+        
+        // Apply search filter if there's search text
+        if !searchText.isEmpty {
+            result = result.filter { $0.textToSpeak.localizedStandardContains(searchText) }
+        }
+        
+        // Filter by favorites if favorites filter is active
+        if showingFavoritesOnly {
+            result = result.filter { favoritePhrases.contains($0) }
+        }
+        
+        return result
     }
     
     private let synthesizer = AVSpeechSynthesizer()
@@ -44,6 +55,7 @@ struct PhrasesScreen: View {
     
     private var allCategories = PhraseCategory.allCases
     @State private var selectedCategories = [PhraseCategory]()
+    @State private var showingFavoritesOnly = false
     
     private var columns: [GridItem] {
         let minimumSize: CGFloat = dynamicTypeSize >= .xxLarge ? 
@@ -98,8 +110,26 @@ struct PhrasesScreen: View {
                 gridHeader
             }
             ScrollView {
-                TipView(PhraseButtonTip()).padding(dynamicPadding)
-                gridView
+                if showingFavoritesOnly && favoritePhrases.isEmpty {
+                    VStack(spacing: dynamicPadding) {
+                        Image(systemName: "star.slash")
+                            .font(.system(size: 60))
+                            .foregroundColor(.secondary)
+                        Text("No favorite phrases yet")
+                            .font(.title2)
+                            .fontWeight(.medium)
+                        Text("Tap the star on any phrase to add it to your favorites")
+                            .font(.body)
+                            .foregroundColor(.secondary)
+                            .multilineTextAlignment(.center)
+                            .padding(.horizontal)
+                    }
+                    .padding(.top, 100)
+                    .frame(maxWidth: .infinity)
+                } else {
+                    TipView(PhraseButtonTip()).padding(dynamicPadding)
+                    gridView
+                }
             }
             .scrollIndicators(.hidden)
         }
@@ -143,11 +173,26 @@ struct PhrasesScreen: View {
     private var gridHeader: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: dynamicPadding * 0.75) {
+                // Favorites pill button
+                FavoritesPillButton(
+                    showingFavoritesOnly: $showingFavoritesOnly,
+                    favoritePhrases: favoritePhrases,
+                    isDisabled: isScrolling,
+                    dynamicTypeSize: dynamicTypeSize,
+                    onToggle: {
+                        // Clear category filters when toggling to favorites
+                        if showingFavoritesOnly {
+                            selectedCategories.removeAll()
+                        }
+                    }
+                )
+                
                 ForEach(allCategories, id: \.self) { category in
                     CategoryPillButton(
                         category: category, 
                         selectedCategories: $selectedCategories,
-                        isDisabled: isScrolling,
+                        showingFavoritesOnly: $showingFavoritesOnly,
+                        isDisabled: isScrolling || showingFavoritesOnly,
                         dynamicTypeSize: dynamicTypeSize
                     )
                 }
@@ -301,9 +346,83 @@ private struct PhraseButton: View {
     }
 }
 
+private struct FavoritesPillButton: View {
+    @Binding var showingFavoritesOnly: Bool
+    let favoritePhrases: Set<Phrase>
+    let isDisabled: Bool
+    let dynamicTypeSize: DynamicTypeSize
+    let onToggle: () -> Void
+    
+    private var pillPadding: CGFloat {
+        switch dynamicTypeSize {
+        case .xSmall, .small, .medium:
+            return 8
+        case .large, .xLarge:
+            return 10
+        case .xxLarge, .xxxLarge:
+            return 12
+        default:
+            return 14
+        }
+    }
+    
+    private var horizontalPadding: CGFloat {
+        switch dynamicTypeSize {
+        case .xSmall, .small, .medium:
+            return 16
+        case .large, .xLarge:
+            return 18
+        case .xxLarge, .xxxLarge:
+            return 20
+        default:
+            return 22
+        }
+    }
+    
+    var body: some View {
+        Button {
+            withAnimation(.spring(duration: 0.3)) {
+                showingFavoritesOnly.toggle()
+                onToggle()
+            }
+        } label: {
+            HStack(spacing: 6) {
+                Image(systemName: showingFavoritesOnly ? "star.fill" : "star")
+                    .fontWeight(.semibold)
+                    .imageScale(dynamicTypeSize >= .xxLarge ? .large : .medium)
+                
+                Text("Favorites")
+                    .font(dynamicTypeSize >= .xxLarge ? .title2 : .title3)
+                    .fontWeight(.semibold)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+            }
+            .foregroundStyle(Color.white)
+            .padding(.horizontal, horizontalPadding)
+            .padding(.vertical, pillPadding)
+            .background {
+                Capsule(style: .continuous)
+                    .fill(Color.yellow.gradient.opacity(showingFavoritesOnly ? 1 : 0.8))
+            }
+            .overlay {
+                Capsule(style: .continuous)
+                    .stroke(Color.white.opacity(0.2))
+            }
+        }
+        .disabled(isDisabled || favoritePhrases.isEmpty)
+        .opacity(favoritePhrases.isEmpty ? 0.5 : 1)
+        .animation(.spring(response: 0.3), value: showingFavoritesOnly)
+        .sensoryFeedback(.selection, trigger: showingFavoritesOnly)
+        .accessibilityLabel("Favorites filter")
+        .accessibilityValue(showingFavoritesOnly ? "Selected" : "Not selected")
+        .accessibilityHint(favoritePhrases.isEmpty ? "No favorite phrases" : "Tap to \(showingFavoritesOnly ? "show all phrases" : "show only favorite phrases")")
+    }
+}
+
 private struct CategoryPillButton: View {
     let category: PhraseCategory
     @Binding var selectedCategories: [PhraseCategory]
+    @Binding var showingFavoritesOnly: Bool
     let isDisabled: Bool
     let dynamicTypeSize: DynamicTypeSize
     @State private var isSelected = false
@@ -373,7 +492,8 @@ private struct CategoryPillButton: View {
             }
         }
         .animation(.spring(response: 0.3), value: selectedCategories.contains(category))
-        .disabled(isDisabled)
+        .disabled(isDisabled || showingFavoritesOnly)
+        .opacity(showingFavoritesOnly ? 0.5 : 1)
         .sensoryFeedback(.selection, trigger: isSelected)
         .accessibilityLabel("\(category.title) category")
         .accessibilityValue(selectedCategories.contains(category) ? "Selected" : "Not selected")
