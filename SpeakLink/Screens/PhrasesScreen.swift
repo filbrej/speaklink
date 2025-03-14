@@ -98,7 +98,10 @@ struct PhrasesScreen: View {
                     selectedCategories.removeAll()
                 }
             }
-            .premiumFeatureOverlay(for: .favorites, isPresented: $showSubscriptionOverlay) {
+            .premiumFeatureOverlay(
+                for: .favorites,
+                isPresented: $showSubscriptionOverlay
+            ) {
                 showSubscriptionOverlay = false
             }
         }

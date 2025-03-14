@@ -68,7 +68,10 @@ struct SubscriptionOverlay: View {
         )
         .padding(.horizontal, 30)
         .fullScreenCover(isPresented: $showSubscriptionScreen) {
-            SubscriptionScreen()
+            SubscriptionScreen(onSubscribe: {
+                // Dismiss the overlay when subscription is successful
+                dismissHandler()
+            })
         }
     }
     
