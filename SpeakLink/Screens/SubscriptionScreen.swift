@@ -11,6 +11,7 @@ import StoreKit
 struct SubscriptionScreen: View {
     @EnvironmentObject private var store: Store
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var selectedTier: SubscriptionTier = .monthly
     @State private var isPurchasing = false
     @State private var showError = false
@@ -19,30 +20,69 @@ struct SubscriptionScreen: View {
     private let gradientStart = Color(red: 0.1, green: 0.2, blue: 0.45)
     private let gradientEnd = Color(red: 0.3, green: 0.4, blue: 0.9)
     
+    // Determine if we should use vertical layout based on dynamic type size
+    private var useVerticalLayout: Bool {
+        return dynamicTypeSize >= .xxxLarge
+    }
+    
+    // Determine if scrolling should be enabled
+    private var enableScrolling: Bool {
+        return dynamicTypeSize > .xLarge
+    }
+    
     var body: some View {
-        ZStack {
-            LinearGradient(gradient: Gradient(colors: [gradientStart, gradientEnd]),
-                          startPoint: .topLeading, 
-                          endPoint: .bottomTrailing)
-                .ignoresSafeArea()
-            
-            VStack(spacing: 25) {
-                headerView
+        NavigationStack {
+            ZStack {
+                LinearGradient(gradient: Gradient(colors: [gradientStart, gradientEnd]),
+                              startPoint: .topLeading, 
+                              endPoint: .bottomTrailing)
+                    .ignoresSafeArea()
                 
-                featureList
-                
-                subscriptionOptions
-                
-                purchaseButton
-                
-                footerLinks
+                if enableScrolling {
+                    ScrollView {
+                        VStack(spacing: 25) {
+                            headerView
+                            
+                            featureList
+                            
+                            subscriptionOptions
+                            
+                            purchaseButton
+                            
+                            footerLinks
+                        }
+                        .padding()
+                    }
+                } else {
+                    VStack(spacing: 25) {
+                        headerView
+                        
+                        featureList
+                        
+                        subscriptionOptions
+                        
+                        purchaseButton
+                        
+                        footerLinks
+                    }
+                    .padding()
+                }
             }
-            .padding()
-        }
-        .alert("Error", isPresented: $showError) {
-            Button("OK") { showError = false }
-        } message: {
-            Text(errorMessage)
+            .toolbar {
+                ToolbarItem(placement: .navigationBarLeading) {
+                    Button {
+                        dismiss()
+                    } label: {
+                        Image(systemName: "xmark")
+                            .foregroundColor(.white)
+                    }
+                }
+            }
+            .alert("Error", isPresented: $showError) {
+                Button("OK") { showError = false }
+            } message: {
+                Text(errorMessage)
+            }
         }
     }
     
@@ -74,22 +114,41 @@ struct SubscriptionScreen: View {
             Text("Choose your plan")
                 .font(.headline)
                 .foregroundColor(.white)
+                .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
             
-            HStack(spacing: 10) {
-                ForEach(SubscriptionTier.allCases, id: \.self) { tier in
-                    SubscriptionOptionCard(
-                        tier: tier,
-                        isSelected: selectedTier == tier,
-                        price: store.getProductForTier(tier)?.displayPrice ?? "...",
-                        onTap: {
-                            withAnimation(.spring()) {
-                                selectedTier = tier
+            if useVerticalLayout {
+                VStack(spacing: 15) {
+                    ForEach(SubscriptionTier.allCases, id: \.self) { tier in
+                        SubscriptionOptionCard(
+                            tier: tier,
+                            isSelected: selectedTier == tier,
+                            price: store.getProductForTier(tier)?.displayPrice ?? "...",
+                            onTap: {
+                                withAnimation(.spring()) {
+                                    selectedTier = tier
+                                }
                             }
-                        }
-                    )
+                        )
+                    }
                 }
+                .padding(.horizontal, 5)
+            } else {
+                HStack(spacing: 10) {
+                    ForEach(SubscriptionTier.allCases, id: \.self) { tier in
+                        SubscriptionOptionCard(
+                            tier: tier,
+                            isSelected: selectedTier == tier,
+                            price: store.getProductForTier(tier)?.displayPrice ?? "...",
+                            onTap: {
+                                withAnimation(.spring()) {
+                                    selectedTier = tier
+                                }
+                            }
+                        )
+                    }
+                }
+                .padding(.horizontal, 5)
             }
-            .padding(.horizontal, 5)
         }
     }
     
@@ -195,7 +254,6 @@ struct FeatureRow: View {
                 .background(Circle().fill(Color.blue.opacity(0.3)))
             
             Text(text)
-                .font(.system(size: 16))
                 .foregroundColor(.white)
             
             Spacer()
@@ -208,16 +266,21 @@ struct SubscriptionOptionCard: View {
     let isSelected: Bool
     let price: String
     let onTap: () -> Void
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     
     var body: some View {
         VStack(spacing: 10) {
             Text(tier.displayName)
-                .font(.headline)
+                .font(dynamicTypeSize >= .xxxLarge ? .largeTitle : .headline)
                 .foregroundColor(.white)
+                .minimumScaleFactor(0.7)
+                .lineLimit(1)
             
             Text(price)
                 .font(.system(size: 22, weight: .bold))
                 .foregroundColor(.white)
+                .minimumScaleFactor(0.7)
+                .lineLimit(1)
             
             if tier == .yearly {
                 Text("Best value")
