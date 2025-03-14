@@ -106,6 +106,10 @@ struct CustomPhraseEntryScreen: View {
                 .padding(.vertical, dynamicPadding * 1.25)
             }
             .scrollDisabled(dynamicTypeSize < .xLarge)
+            .contentShape(Rectangle())
+            .onTapGesture {
+                isFocused = false
+            }
             .navigationTitle("Custom Entry")
             .navigationBarTitleDisplayMode(.inline)
             .scrollDismissesKeyboard(.immediately)
