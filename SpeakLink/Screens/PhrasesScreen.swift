@@ -110,26 +110,8 @@ struct PhrasesScreen: View {
                 gridHeader
             }
             ScrollView {
-                if showingFavoritesOnly && favoritePhrases.isEmpty {
-                    VStack(spacing: dynamicPadding) {
-                        Image(systemName: "star.slash")
-                            .font(.system(size: 60))
-                            .foregroundColor(.secondary)
-                        Text("No favorite phrases yet")
-                            .font(.title2)
-                            .fontWeight(.medium)
-                        Text("Tap the star on any phrase to add it to your favorites")
-                            .font(.body)
-                            .foregroundColor(.secondary)
-                            .multilineTextAlignment(.center)
-                            .padding(.horizontal)
-                    }
-                    .padding(.top, 100)
-                    .frame(maxWidth: .infinity)
-                } else {
                     TipView(PhraseButtonTip()).padding(dynamicPadding)
                     gridView
-                }
             }
             .scrollIndicators(.hidden)
         }
@@ -240,6 +222,11 @@ struct PhrasesScreen: View {
         withAnimation(.spring(duration: 0.3)) {
             if favoritePhrases.contains(phrase) {
                 favoritePhrases.remove(phrase)
+                
+                // If we just removed the last favorite and favorites filter is on, turn it off
+                if favoritePhrases.isEmpty && showingFavoritesOnly {
+                    showingFavoritesOnly = false
+                }
             } else {
                 favoritePhrases.insert(phrase)
             }
@@ -409,7 +396,7 @@ private struct FavoritesPillButton: View {
                     .stroke(Color.white.opacity(0.2))
             }
         }
-        .disabled(isDisabled || favoritePhrases.isEmpty)
+        .disabled(isDisabled || (favoritePhrases.isEmpty && !showingFavoritesOnly))
         .opacity(favoritePhrases.isEmpty ? 0.5 : 1)
         .animation(.spring(response: 0.3), value: showingFavoritesOnly)
         .sensoryFeedback(.selection, trigger: showingFavoritesOnly)
