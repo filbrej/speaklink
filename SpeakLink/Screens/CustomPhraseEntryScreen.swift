@@ -14,7 +14,9 @@ struct CustomPhraseEntryScreen: View {
     @State private var isSpeaking = false
     @State private var synthesizer: AVSpeechSynthesizer?
     @State private var speechDelegate: SpeechDelegate?
+    @State private var showSubscriptionOverlay = false
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @EnvironmentObject private var store: Store
     private let speechManager = SpeechManager()
     
     private let maxCharacterCount = 200
@@ -24,6 +26,18 @@ struct CustomPhraseEntryScreen: View {
     
     private var isTextValid: Bool {
         !enteredText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+    
+    private var phrasesRemainingToday: Int {
+        let usedToday = UserDefaults.standard.integer(forKey: AppStorageKeys.customPhrasesUsedToday)
+        let lastUsageDate = UserDefaults.standard.object(forKey: AppStorageKeys.lastCustomPhraseDate) as? Date ?? Date.distantPast
+        
+        // Reset counter if it's a new day
+        if !Calendar.current.isDateInToday(lastUsageDate) {
+            return amountOfFreeCustomPhrases
+        }
+        
+        return max(0, amountOfFreeCustomPhrases - usedToday)
     }
     
     private var dynamicPadding: CGFloat {
@@ -67,11 +81,23 @@ struct CustomPhraseEntryScreen: View {
                     VStack(alignment: .leading, spacing: dynamicPadding * 0.5) {
                         textField
                         
-                        Text("\(remainingCharacters) characters remaining")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                            .padding(.leading, 4)
-                            .accessibilityLabel("\(remainingCharacters) characters remaining out of \(maxCharacterCount)")
+                        HStack {
+                            Text("\(remainingCharacters) characters remaining")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                                .padding(.leading, 4)
+                                .accessibilityLabel("\(remainingCharacters) characters remaining out of \(maxCharacterCount)")
+                            
+                            Spacer()
+                            
+                            if !store.isSubscribed() {
+                                Text("\(phrasesRemainingToday) of 5 phrases remaining")
+                                    .font(.caption)
+                                    .foregroundStyle(phrasesRemainingToday < 3 ? .red : .secondary)
+                                    .padding(.trailing, 4)
+                                    .accessibilityLabel("\(phrasesRemainingToday) of 5 phrases remaining today")
+                            }
+                        }
                     }
                     .padding(.horizontal, dynamicPadding)
                     
@@ -87,6 +113,12 @@ struct CustomPhraseEntryScreen: View {
                 if enteredText.count > maxCharacterCount {
                     enteredText = String(enteredText.prefix(maxCharacterCount))
                 }
+            }
+            .premiumFeatureOverlay(
+                for: .unlimitedCustomPhrases,
+                isPresented: $showSubscriptionOverlay
+            ) {
+                showSubscriptionOverlay = false
             }
         }
         .toolbar {
@@ -168,6 +200,29 @@ struct CustomPhraseEntryScreen: View {
     }
     
     private func speak(text: String) {
+        // Check if the user has reached their limit and needs to upgrade
+        if store.isFeatureLocked(.unlimitedCustomPhrases) {
+            showSubscriptionOverlay = true
+            return
+        }
+        
+        // Track usage if not subscribed
+        if !store.isSubscribed() {
+            let currentDate = Date()
+            let lastUsageDate = UserDefaults.standard.object(forKey: AppStorageKeys.lastCustomPhraseDate) as? Date ?? Date.distantPast
+            
+            // Reset counter if it's a new day
+            if !Calendar.current.isDateInToday(lastUsageDate) {
+                UserDefaults.standard.set(1, forKey: AppStorageKeys.customPhrasesUsedToday)
+            } else {
+                let currentCount = UserDefaults.standard.integer(forKey: AppStorageKeys.customPhrasesUsedToday)
+                UserDefaults.standard.set(currentCount + 1, forKey: AppStorageKeys.customPhrasesUsedToday)
+            }
+            
+            // Update last usage date
+            UserDefaults.standard.set(currentDate, forKey: AppStorageKeys.lastCustomPhraseDate)
+        }
+        
         if synthesizer == nil {
             synthesizer = AVSpeechSynthesizer()
         }
@@ -196,4 +251,5 @@ struct CustomPhraseEntryScreen: View {
 
 #Preview {
     CustomPhraseEntryScreen()
+        .environmentObject(Store())
 }

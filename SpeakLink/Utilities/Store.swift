@@ -49,7 +49,7 @@ enum PremiumFeature {
     var description: String {
         switch self {
         case .unlimitedCustomPhrases:
-            return "Create unlimited custom phrases with SpeakLink Premium and save them for quick access anytime."
+            return "Free accounts are limited to \(amountOfFreeCustomPhrases) custom phrases per day. Upgrade to Premium for unlimited custom phrases and save them for quick access anytime."
         case .drawingTools:
             return "Access a complete suite of drawing tools with more colors, brush styles, and precision controls."
         case .favorites:
@@ -193,8 +193,22 @@ final class Store: ObservableObject {
     func isFeatureLocked(_ feature: PremiumFeature) -> Bool {
         switch feature {
         case .unlimitedCustomPhrases:
-            // For example, free users get 5 custom phrases
-            return false // This would normally check count against limit
+            // Check if user has a subscription
+            if isSubscribed() {
+                return false
+            }
+            
+            // Check if user has reached the daily limit
+            let usedToday = UserDefaults.standard.integer(forKey: AppStorageKeys.customPhrasesUsedToday)
+            let lastUsageDate = UserDefaults.standard.object(forKey: AppStorageKeys.lastCustomPhraseDate) as? Date ?? Date.distantPast
+            
+            // Reset counter if it's a new day
+            if !Calendar.current.isDateInToday(lastUsageDate) {
+                return false
+            }
+            
+            // Free users get 5 custom phrases per day
+            return usedToday >= amountOfFreeCustomPhrases
         case .drawingTools:
             // For example, free users get basic drawing tools
             return !isSubscribed()

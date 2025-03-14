@@ -18,4 +18,8 @@ struct AppStorageKeys {
     static let hasSeenSubscriptionOffer = "hasSeenSubscriptionOffer"
     static let lastSubscriptionPromptDate = "lastSubscriptionPromptDate"
     static let preferredSubscriptionTier = "preferredSubscriptionTier"
+    
+    // Custom phrase usage tracking
+    static let customPhrasesUsedToday = "customPhrasesUsedToday"
+    static let lastCustomPhraseDate = "lastCustomPhraseDate"
 }
