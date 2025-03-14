@@ -17,6 +17,9 @@ struct SubscriptionScreen: View {
     @State private var showError = false
     @State private var errorMessage = ""
     
+    // Add a callback for successful subscription
+    var onSubscribe: (() -> Void)?
+    
     private let gradientStart = Color(red: 0.1, green: 0.2, blue: 0.45)
     private let gradientEnd = Color(red: 0.3, green: 0.4, blue: 0.9)
     
@@ -217,6 +220,9 @@ struct SubscriptionScreen: View {
         do {
             try await store.purchase(product)
             isPurchasing = false
+            
+            // Call the onSubscribe callback before dismissing
+            onSubscribe?()
             dismiss()
         } catch {
             isPurchasing = false
@@ -233,6 +239,8 @@ struct SubscriptionScreen: View {
         isPurchasing = false
         
         if store.isSubscribed() {
+            // Also call the onSubscribe callback when restoring a subscription
+            onSubscribe?()
             dismiss()
         } else {
             errorMessage = "No purchases found to restore."

@@ -34,10 +34,10 @@ struct CustomPhraseEntryScreen: View {
         
         // Reset counter if it's a new day
         if !Calendar.current.isDateInToday(lastUsageDate) {
-            return amountOfFreeCustomPhrases
+            return Constants.amountOfFreePhrases
         }
         
-        return max(0, amountOfFreeCustomPhrases - usedToday)
+        return max(0, Constants.amountOfFreePhrases - usedToday)
     }
     
     private var dynamicPadding: CGFloat {
@@ -91,11 +91,11 @@ struct CustomPhraseEntryScreen: View {
                             Spacer()
                             
                             if !store.isSubscribed() {
-                                Text("\(phrasesRemainingToday) of 5 phrases remaining")
+                                Text("\(phrasesRemainingToday) of \(Constants.amountOfFreePhrases) phrases remaining")
                                     .font(.caption)
                                     .foregroundStyle(phrasesRemainingToday < 3 ? .red : .secondary)
                                     .padding(.trailing, 4)
-                                    .accessibilityLabel("\(phrasesRemainingToday) of 5 phrases remaining today")
+                                    .accessibilityLabel("\(phrasesRemainingToday) of \(Constants.amountOfFreePhrases) phrases remaining today")
                             }
                         }
                     }

@@ -7,5 +7,7 @@
 
 import Foundation
 
-public let amountOfFreeCustomPhrases = 3
-public let amountOfFreeDrawings = 3
+enum Constants {
+    static let amountOfFreePhrases: Int = 3
+    static let amountOfFreeDrawings: Int = 3
+}

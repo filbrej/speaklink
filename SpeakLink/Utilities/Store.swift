@@ -49,7 +49,7 @@ enum PremiumFeature {
     var description: String {
         switch self {
         case .unlimitedCustomPhrases:
-            return "Free accounts are limited to \(amountOfFreeCustomPhrases) custom phrases per day. Upgrade to Premium for unlimited custom phrases and save them for quick access anytime."
+            return "Free accounts are limited to \(Constants.amountOfFreePhrases) custom phrases per day. Upgrade to Premium for unlimited custom phrases and save them for quick access anytime."
         case .drawingTools:
             return "Access a complete suite of drawing tools with more colors, brush styles, and precision controls."
         case .favorites:
@@ -208,7 +208,7 @@ final class Store: ObservableObject {
             }
             
             // Free users get 5 custom phrases per day
-            return usedToday >= amountOfFreeCustomPhrases
+            return usedToday >= Constants.amountOfFreePhrases
         case .drawingTools:
             // For example, free users get basic drawing tools
             return !isSubscribed()

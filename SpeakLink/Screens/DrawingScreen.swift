@@ -52,7 +52,7 @@ struct DrawingScreen: View {
     
     // Calculate if the user has reached the drawing limit
     private var hasReachedDrawingLimit: Bool {
-        return drawingCount >= amountOfFreeDrawings
+        return drawingCount >= Constants.amountOfFreeDrawings
     }
     
     var body: some View {
@@ -60,13 +60,13 @@ struct DrawingScreen: View {
             VStack(spacing: dynamicPadding) {
                 if !store.isSubscribed() {
                     HStack {
-                        Text("Free drawings used: \(drawingCount)/\(amountOfFreeDrawings)")
+                        Text("Free drawings used: \(drawingCount)/\(Constants.amountOfFreeDrawings)")
                             .font(dynamicTypeSize >= .xxLarge ? .title3 : .callout)
                             .foregroundColor(.secondary)
                         Spacer()
                     }
                     .padding(.horizontal, dynamicPadding)
-                    .accessibilityLabel("Free drawings: \(drawingCount) out of \(amountOfFreeDrawings)")
+                    .accessibilityLabel("Free drawings: \(drawingCount) out of \(Constants.amountOfFreeDrawings)")
                 }
                 
                 DrawingCanvas(
@@ -149,7 +149,7 @@ struct DrawingScreen: View {
                 .font(.title2.bold())
                 .padding(.bottom, 8)
             
-            Text("You've reached the limit of \(amountOfFreeDrawings) free drawings")
+            Text("You've reached the limit of \(Constants.amountOfFreeDrawings) free drawings")
                 .multilineTextAlignment(.center)
                 .padding(.bottom, 16)
             
