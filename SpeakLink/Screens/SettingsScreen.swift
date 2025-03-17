@@ -80,9 +80,11 @@ struct SettingsScreen: View {
                                 .font(dynamicTypeSize >= .xxLarge ? .body : .subheadline)
                                 .foregroundStyle(.secondary)
                             
-                            Text("Renews on \(expirationDate.formatted(date: .abbreviated, time: .omitted))")
-                                .font(dynamicTypeSize >= .xxLarge ? .callout : .caption)
-                                .foregroundStyle(.secondary)
+                            if let expirationDate {
+                                Text("Renews on \(expirationDate.formatted(date: .abbreviated, time: .omitted))")
+                                    .font(dynamicTypeSize >= .xxLarge ? .callout : .caption)
+                                    .foregroundStyle(.secondary)
+                            }
                         } else {
                             Text("Upgrade to unlock all premium features")
                                 .font(dynamicTypeSize >= .xxLarge ? .body : .subheadline)

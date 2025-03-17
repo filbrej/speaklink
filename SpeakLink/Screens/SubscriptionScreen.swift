@@ -11,7 +11,6 @@ import StoreKit
 struct SubscriptionScreen: View {
     @EnvironmentObject private var store: Store
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var selectedTier: SubscriptionTier = .monthly
     @State private var isPurchasing = false
     @State private var showError = false
@@ -23,16 +22,6 @@ struct SubscriptionScreen: View {
     private let gradientStart = Color(red: 0.1, green: 0.2, blue: 0.45)
     private let gradientEnd = Color(red: 0.3, green: 0.4, blue: 0.9)
     
-    // Determine if we should use vertical layout based on dynamic type size
-    private var useVerticalLayout: Bool {
-        return dynamicTypeSize >= .xxxLarge
-    }
-    
-    // Determine if scrolling should be enabled
-    private var enableScrolling: Bool {
-        return dynamicTypeSize > .xLarge
-    }
-    
     var body: some View {
         NavigationStack {
             ZStack {
@@ -41,22 +30,7 @@ struct SubscriptionScreen: View {
                               endPoint: .bottomTrailing)
                     .ignoresSafeArea()
                 
-                if enableScrolling {
-                    ScrollView {
-                        VStack(spacing: 25) {
-                            headerView
-                            
-                            featureList
-                            
-                            subscriptionOptions
-                            
-                            purchaseButton
-                            
-                            footerLinks
-                        }
-                        .padding()
-                    }
-                } else {
+                ScrollView {
                     VStack(spacing: 25) {
                         headerView
                         
@@ -68,7 +42,7 @@ struct SubscriptionScreen: View {
                         
                         footerLinks
                     }
-                    .padding()
+                    .padding(.horizontal)
                 }
             }
             .toolbarBackground(.hidden, for: .navigationBar)
@@ -91,7 +65,7 @@ struct SubscriptionScreen: View {
     }
     
     private var headerView: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: 4) {
             Text("SpeakLink Premium")
                 .font(.system(size: 32, weight: .bold))
                 .foregroundColor(.white)
@@ -101,7 +75,7 @@ struct SubscriptionScreen: View {
                 .foregroundColor(.white.opacity(0.8))
                 .padding(.bottom, 5)
         }
-        .padding(.top, 20)
+        .padding(.top, 10)
     }
     
     private var featureList: some View {
@@ -118,41 +92,22 @@ struct SubscriptionScreen: View {
             Text("Choose your plan")
                 .font(.headline)
                 .foregroundColor(.white)
-                .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
             
-            if useVerticalLayout {
-                VStack(spacing: 15) {
-                    ForEach(SubscriptionTier.allCases, id: \.self) { tier in
-                        SubscriptionOptionCard(
-                            tier: tier,
-                            isSelected: selectedTier == tier,
-                            price: store.getProductForTier(tier)?.displayPrice ?? "...",
-                            onTap: {
-                                withAnimation(.spring()) {
-                                    selectedTier = tier
-                                }
+            VStack(spacing: 15) {
+                ForEach(SubscriptionTier.allCases, id: \.self) { tier in
+                    SubscriptionOptionCard(
+                        tier: tier,
+                        isSelected: selectedTier == tier,
+                        price: store.getProductForTier(tier)?.displayPrice ?? "$79.99",
+                        onTap: {
+                            withAnimation(.spring()) {
+                                selectedTier = tier
                             }
-                        )
-                    }
+                        }
+                    )
                 }
-                .padding(.horizontal, 5)
-            } else {
-                HStack(spacing: 10) {
-                    ForEach(SubscriptionTier.allCases, id: \.self) { tier in
-                        SubscriptionOptionCard(
-                            tier: tier,
-                            isSelected: selectedTier == tier,
-                            price: store.getProductForTier(tier)?.displayPrice ?? "...",
-                            onTap: {
-                                withAnimation(.spring()) {
-                                    selectedTier = tier
-                                }
-                            }
-                        )
-                    }
-                }
-                .padding(.horizontal, 5)
             }
+            .padding(.horizontal, 5)
         }
     }
     
@@ -220,8 +175,6 @@ struct SubscriptionScreen: View {
         do {
             try await store.purchase(product)
             isPurchasing = false
-            
-            // Call the onSubscribe callback before dismissing
             onSubscribe?()
             dismiss()
         } catch {
@@ -239,7 +192,6 @@ struct SubscriptionScreen: View {
         isPurchasing = false
         
         if store.isSubscribed() {
-            // Also call the onSubscribe callback when restoring a subscription
             onSubscribe?()
             dismiss()
         } else {
@@ -249,8 +201,7 @@ struct SubscriptionScreen: View {
     }
 }
 
-// Supporting Views
-struct FeatureRow: View {
+private struct FeatureRow: View {
     let icon: String
     let text: String
     
@@ -270,7 +221,7 @@ struct FeatureRow: View {
     }
 }
 
-struct SubscriptionOptionCard: View {
+private struct SubscriptionOptionCard: View {
     let tier: SubscriptionTier
     let isSelected: Bool
     let price: String
@@ -278,32 +229,41 @@ struct SubscriptionOptionCard: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     
     var body: some View {
-        VStack(spacing: 10) {
-            Text(tier.displayName)
-                .font(.headline)
-                .foregroundColor(.white)
-                .minimumScaleFactor(0.7)
-                .lineLimit(1)
+        
+        VStack(alignment: .leading, spacing: 10) {
             
-            Text(price)
-                .font(.title.bold())
-                .foregroundColor(.white)
-                .minimumScaleFactor(0.7)
-                .lineLimit(1)
-                .fixedSize(horizontal: true, vertical: false)
+            HStack {
+                Text(tier.displayName)
+                    .font(.headline)
+                    .foregroundColor(.white)
+                    .minimumScaleFactor(0.7)
+                    .lineLimit(1)
             
-            if tier == .yearly {
-                Text("Best value")
-                    .font(.caption)
-                    .foregroundColor(.yellow)
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 3)
-                    .background(Capsule().fill(Color.yellow.opacity(0.3)))
-                    .fixedSize(horizontal: true, vertical: false)
-            } else {
-                Text(tier.duration)
-                    .font(.caption)
-                    .foregroundColor(.white.opacity(0.7))
+                Spacer()
+                
+                VStack(alignment: .trailing, spacing: 2) {
+                    Text(price)
+                        .font(.subheadline.bold())
+                        .foregroundColor(.white)
+                        .minimumScaleFactor(0.7)
+                        .lineLimit(1)
+                        .fixedSize(horizontal: true, vertical: false)
+                    
+                    if tier == .lifetime {
+                        Text("Best value")
+                            .font(.caption)
+                            .foregroundColor(.yellow)
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 3)
+                            .background(Capsule().fill(Color.yellow.opacity(0.3)))
+                            .fixedSize(horizontal: true, vertical: false)
+                    } else {
+                        Text(tier.duration)
+                            .font(.caption)
+                            .foregroundColor(.white.opacity(0.7))
+                    }
+                }
+                .multilineTextAlignment(.trailing)
             }
         }
         .frame(maxWidth: .infinity)

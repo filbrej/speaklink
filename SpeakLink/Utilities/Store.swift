@@ -12,20 +12,23 @@ enum SubscriptionTier: String, CaseIterable {
     case weekly = "com.filipbrej.speaklink.weekly"
     case monthly = "com.filipbrej.speaklink.monthly"
     case yearly = "com.filipbrej.speaklink.yearly"
+    case lifetime = "com.filipbrej.speaklink.lifetime"
     
     var displayName: String {
         switch self {
         case .weekly: return "Weekly"
         case .monthly: return "Monthly"
         case .yearly: return "Yearly"
+        case .lifetime: return "Lifetime"
         }
     }
     
     var duration: String {
         switch self {
-        case .weekly: return "7 days"
-        case .monthly: return "1 month"
-        case .yearly: return "1 year"
+        case .weekly: return "per week"
+        case .monthly: return "per month"
+        case .yearly: return "per year"
+        case .lifetime: return "Lifetime Access"
         }
     }
 }
@@ -69,7 +72,7 @@ final class Store: ObservableObject {
     
     enum SubscriptionStatus {
         case notSubscribed
-        case subscribed(expirationDate: Date, tier: SubscriptionTier)
+        case subscribed(expirationDate: Date?, tier: SubscriptionTier)
     }
         
     private var updates: Task<Void, Never>?
@@ -149,10 +152,13 @@ final class Store: ObservableObject {
             // Check if this transaction corresponds to a subscription tier
             guard let tier = SubscriptionTier.allCases.first(where: { $0.rawValue == transaction.productID }) else { continue }
             
-            // Check if the transaction is still valid
+            if tier == .lifetime {
+                subscriptionStatus = .subscribed(expirationDate: nil, tier: .lifetime)
+                return
+            }
+            
             guard let expirationDate = transaction.expirationDate, expirationDate > Date() else { continue }
             
-            // Keep track of the latest expiration date
             if latestExpirationDate == nil || expirationDate > latestExpirationDate! {
                 latestExpirationDate = expirationDate
                 currentTier = tier
