@@ -15,6 +15,7 @@ struct SpeakLinkApp: App {
     @Environment(\.scenePhase) private var scenePhase
     @StateObject private var store = Store()
     @AppStorage(AppStorageKeys.hasSeenIntro) private var hasSeenIntro = false
+    @Environment(\.colorScheme) private var colorScheme
     
     var body: some Scene {
         WindowGroup {
@@ -30,6 +31,7 @@ struct SpeakLinkApp: App {
                 await store.fetchProducts()
                 await store.fetchActiveTransactions()
             }
+            .modifier(ColorSchemeModifier(colorScheme: colorScheme))
         }
     }
     

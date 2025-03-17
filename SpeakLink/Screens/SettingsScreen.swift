@@ -184,46 +184,19 @@ struct SettingsScreen: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 
-                Section {
+                Picker(selection: $selectedAppearance) {
                     ForEach(AppAppearance.allCases) { appearance in
-                        Button {
-                            withAnimation(.spring(duration: 0.3)) {
-                                selectedAppearance = appearance
-                            }
-                        } label: {
-                            HStack {
-                                Label {
-                                    Text(appearance.title)
-                                        .font(dynamicTypeSize >= .xxLarge ? .title3 : .body)
-                                } icon: {
-                                    Image(systemName: appearance.iconName)
-                                        .imageScale(dynamicTypeSize >= .xxLarge ? .large : .medium)
-                                }
-                                .foregroundStyle(.primary)
-                                
-                                Spacer()
-                                
-                                if appearance == selectedAppearance {
-                                    Image(systemName: "checkmark.circle.fill")
-                                        .foregroundStyle(.mint)
-                                        .transition(.scale.combined(with: .opacity))
-                                        .imageScale(dynamicTypeSize >= .xxLarge ? .large : .medium)
-                                }
-                            }
-                            .padding(.vertical, dynamicTypeSize >= .xxLarge ? buttonPadding * 0.8 : 0)
+                        Label {
+                            Text(appearance.title)
+                        } icon: {
+                            Image(systemName: appearance.iconName)
                         }
-                        .accessibilityLabel("\(appearance.title) appearance")
-                        .accessibilityValue(appearance == selectedAppearance ? "Selected" : "Not selected")
-                        .accessibilityAddTraits(appearance == selectedAppearance ? .isSelected : [])
+                        .tag(appearance)
                     }
-                } header: {
+                } label: {
                     Text("App Appearance")
-                        .font(dynamicTypeSize >= .xxLarge ? .headline : .subheadline)
-                } footer: {
-                    Text("Choose how the app looks. System will match your device's appearance settings.")
-                        .font(dynamicTypeSize >= .xxLarge ? .callout : .caption)
-                        .fixedSize(horizontal: false, vertical: true)
                 }
+                .pickerStyle(.inline)
 
                 Section {
                     Button {

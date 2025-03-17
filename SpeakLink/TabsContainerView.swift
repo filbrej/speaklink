@@ -61,7 +61,6 @@ struct TabsContainerView: View {
             UITabBar.appearance().standardAppearance = appearance
             UITabBar.appearance().scrollEdgeAppearance = appearance
         }
-        .modifier(ColorSchemeModifier(colorScheme: colorScheme))
         .task {
             try? await Task.sleep(for: .seconds(2))
             await ReviewManager.requestReview()
