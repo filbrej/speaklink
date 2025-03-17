@@ -52,7 +52,6 @@ struct IntroScreen: View {
             
             ScrollView {
                 VStack(spacing: dynamicVerticalSpacing) {
-                    // App Icon with animation
                     header
                         .padding(.top, dynamicTypeSize >= .xxLarge ? 20 : 40)
                     
@@ -61,7 +60,7 @@ struct IntroScreen: View {
                             .padding(.top, dynamicVerticalSpacing)
                     }
                     
-                    Spacer(minLength: dynamicVerticalSpacing)
+                    Spacer()
                     
                     continueButton
                         .animation(.spring(response: 0.6, dampingFraction: 0.7), value: showContinueButton)
