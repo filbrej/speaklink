@@ -22,7 +22,6 @@ struct DrawingScreen: View {
     @State private var drawingCount: Int = UserDefaults.standard.integer(forKey: AppStorageKeys.userDrawingCount)
     @State private var showSubscriptionScreen = false
     @State private var isCanvasEmpty = true
-    @State private var showingSavePrompt = false
     
     private var dynamicPadding: CGFloat {
         switch dynamicTypeSize {
@@ -99,13 +98,13 @@ struct DrawingScreen: View {
                     lineWidth: $lineWidth,
                     showingColorPicker: $showingColorPicker,
                     onClear: clearCanvas,
-                    onSave: { showingSavePrompt = true },
-                    canSave: !isCanvasEmpty && !hasReachedDrawingLimit,
                     dynamicTypeSize: dynamicTypeSize,
                     spacing: toolbarSpacing
                 )
                 .padding(.horizontal, dynamicPadding)
                 .padding(.bottom, dynamicPadding * 0.6)
+                .disabled(hasReachedDrawingLimit)
+                .opacity(hasReachedDrawingLimit ? 0.7 : 1)
             }
             .navigationTitle("Drawing")
             .navigationBarTitleDisplayMode(.inline)
@@ -131,14 +130,6 @@ struct DrawingScreen: View {
             }
             .fullScreenCover(isPresented: $showSubscriptionScreen) {
                 SubscriptionScreen()
-            }
-            .alert("Save Drawing", isPresented: $showingSavePrompt) {
-                Button("Cancel", role: .cancel) { }
-                Button("Save") {
-                    saveDrawing()
-                }
-            } message: {
-                Text("Do you want to save this drawing?")
             }
         }
     }
@@ -175,36 +166,17 @@ struct DrawingScreen: View {
         currentDrawing = PKDrawing()
         canvasView.drawing = currentDrawing
         isCanvasEmpty = true
+        
+        drawingCount += 1
+        UserDefaults.standard.set(drawingCount, forKey: AppStorageKeys.userDrawingCount)
+        
+        if hasReachedDrawingLimit {
+            showSubscriptionScreen = true
+        }
     }
     
     private func undoLastStroke() {
         canvasView.undoManager?.undo()
-    }
-    
-    private func saveDrawing() {
-        // Only save if we haven't reached the limit
-        guard !hasReachedDrawingLimit else {
-            showSubscriptionScreen = true
-            return
-        }
-        
-        // Don't save empty drawings
-        guard !isCanvasEmpty else { return }
-        
-        // Add current drawing to drawings array
-        drawings.append(currentDrawing)
-        
-        // Update drawing count and save to UserDefaults
-        drawingCount += 1
-        UserDefaults.standard.set(drawingCount, forKey: AppStorageKeys.userDrawingCount)
-        
-        // Clear canvas for new drawing
-        clearCanvas()
-        
-        // Check if we've now reached the limit
-        if hasReachedDrawingLimit {
-            showSubscriptionScreen = true
-        }
     }
 }
 
@@ -260,8 +232,6 @@ private struct ToolbarView: View {
     @Binding var lineWidth: CGFloat
     @Binding var showingColorPicker: Bool
     let onClear: () -> Void
-    var onSave: (() -> Void)?
-    var canSave: Bool = true
     let dynamicTypeSize: DynamicTypeSize
     let spacing: CGFloat
     
@@ -310,14 +280,7 @@ private struct ToolbarView: View {
         VStack(spacing: spacing) {
             sizeSlider
             colorSelector
-            
-            HStack(spacing: 20) {
-                clearButton
-                
-                if let onSave = onSave {
-                    saveButton(onSave: onSave)
-                }
-            }
+            clearButton
         }
     }
     
@@ -380,25 +343,7 @@ private struct ToolbarView: View {
                 .background(Color.red)
                 .cornerRadius(8)
         }
-        .disabled(!canSave)
         .accessibilityHint("Clears the drawing canvas")
-        
-    }
-    
-    private func saveButton(onSave: @escaping () -> Void) -> some View {
-        Button {
-            onSave()
-        } label: {
-            Label("Save", systemImage: "square.and.arrow.down")
-                .font(dynamicTypeSize >= .xxLarge ? .title3 : .body)
-                .foregroundColor(.white)
-                .padding(.horizontal, dynamicTypeSize >= .xxLarge ? 25 : 20)
-                .padding(.vertical, buttonPadding)
-                .background(canSave ? Color.blue : Color.gray)
-                .cornerRadius(8)
-        }
-        .disabled(!canSave)
-        .accessibilityHint("Save your drawing")
     }
     
     private func colorName(for color: Color) -> String {
