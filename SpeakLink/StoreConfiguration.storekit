@@ -20,7 +20,7 @@
     "_applicationInternalID" : "6476587035",
     "_developerTeamID" : "84Y9NU7GV5",
     "_failTransactionsEnabled" : false,
-    "_lastSynchronizedDate" : 763351663.24312401,
+    "_lastSynchronizedDate" : 763926253.13149297,
     "_locale" : "en_US",
     "_storefront" : "USA",
     "_storeKitErrors" : [
@@ -73,13 +73,9 @@
   },
   "subscriptionGroups" : [
     {
-      "id" : "21364811",
+      "id" : "21650188",
       "localizations" : [
-        {
-          "description" : "Full access to all SpeakLink features",
-          "displayName" : "SpeakLink Premium",
-          "locale" : "en_US"
-        }
+
       ],
       "name" : "SpeakLink Premium",
       "subscriptions" : [
@@ -90,27 +86,22 @@
           "codeOffers" : [
 
           ],
-          "displayPrice" : "1.99",
+          "displayPrice" : "4.99",
           "familyShareable" : false,
-          "groupNumber" : 1,
-          "internalID" : "6476587035",
-          "introductoryOffer" : {
-            "internalID" : "0D92B56B",
-            "numberOfPeriods" : 1,
-            "paymentMode" : "free",
-            "subscriptionPeriod" : "P3D"
-          },
+          "groupNumber" : 2,
+          "internalID" : "6743320709",
+          "introductoryOffer" : null,
           "localizations" : [
             {
-              "description" : "Weekly access to all SpeakLink features",
-              "displayName" : "Weekly Premium",
+              "description" : "Monthly access to all SpeakLink features",
+              "displayName" : "Monthly Premium",
               "locale" : "en_US"
             }
           ],
-          "productID" : "com.filipbrej.speaklink.weekly",
-          "recurringSubscriptionPeriod" : "P1W",
-          "referenceName" : "Weekly Premium",
-          "subscriptionGroupID" : "21364811",
+          "productID" : "com.filipbrej.speaklink.monthly",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "Monthly Premium",
+          "subscriptionGroupID" : "21650188",
           "type" : "RecurringSubscription",
           "winbackOffers" : [
 
@@ -123,27 +114,22 @@
           "codeOffers" : [
 
           ],
-          "displayPrice" : "4.99",
+          "displayPrice" : "1.99",
           "familyShareable" : false,
-          "groupNumber" : 2,
-          "internalID" : "6476587036",
-          "introductoryOffer" : {
-            "internalID" : "0D92B56C",
-            "numberOfPeriods" : 1,
-            "paymentMode" : "free",
-            "subscriptionPeriod" : "P3D"
-          },
+          "groupNumber" : 1,
+          "internalID" : "6743320387",
+          "introductoryOffer" : null,
           "localizations" : [
             {
-              "description" : "Monthly access to all SpeakLink features",
-              "displayName" : "Monthly Premium",
+              "description" : "Weekly access to all SpeakLink features.",
+              "displayName" : "Weekly Premium",
               "locale" : "en_US"
             }
           ],
-          "productID" : "com.filipbrej.speaklink.monthly",
-          "recurringSubscriptionPeriod" : "P1M",
-          "referenceName" : "Monthly Premium",
-          "subscriptionGroupID" : "21364811",
+          "productID" : "com.filipbrej.speaklink.weekly",
+          "recurringSubscriptionPeriod" : "P1W",
+          "referenceName" : "Weekly Premium",
+          "subscriptionGroupID" : "21650188",
           "type" : "RecurringSubscription",
           "winbackOffers" : [
 
@@ -159,12 +145,8 @@
           "displayPrice" : "39.99",
           "familyShareable" : false,
           "groupNumber" : 3,
-          "internalID" : "6476587037",
-          "introductoryOffer" : {
-            "internalID" : "0D92B56D",
-            "paymentMode" : "free",
-            "subscriptionPeriod" : "P3D"
-          },
+          "internalID" : "6743320605",
+          "introductoryOffer" : null,
           "localizations" : [
             {
               "description" : "Yearly access to all SpeakLink features",
@@ -175,7 +157,7 @@
           "productID" : "com.filipbrej.speaklink.yearly",
           "recurringSubscriptionPeriod" : "P1Y",
           "referenceName" : "Yearly Premium",
-          "subscriptionGroupID" : "21364811",
+          "subscriptionGroupID" : "21650188",
           "type" : "RecurringSubscription",
           "winbackOffers" : [
 
