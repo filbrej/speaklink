@@ -18,7 +18,7 @@ final class ReviewManager {
         
         let infoDictionaryKey = kCFBundleVersionKey as String
         guard let currentVersion = Bundle.main.object(forInfoDictionaryKey: infoDictionaryKey) as? String
-            else { fatalError("Expected to find a bundle version in the info dictionary") }
+            else { fatalError("Bundle version not found in the application info dictionary") }
 
         let lastVersionPromptedForReview = UserDefaults.standard.string(forKey: AppStorageKeys.lastVersionPromptedForReview)
         

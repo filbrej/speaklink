@@ -25,7 +25,7 @@ struct IntroScreen: View {
     private let items: [IntroItem] = [
         .init(
             title: "Communication made simple",
-            subtitle: "Speak with ease using predefined phrases or create your own custom speech.",
+            subtitle: "Speak with ease using predefined phrases or create your own.",
             icon: "message.fill"
         ),
         .init(
@@ -39,7 +39,7 @@ struct IntroScreen: View {
             icon: "pencil.tip"
         ),
         .init(
-            title: "Personalized your experience",
+            title: "Personalize your experience",
             subtitle: "Adjust speech speed and other settings to match your preferences.",
             icon: "gearshape.fill"
         )

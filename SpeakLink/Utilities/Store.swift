@@ -189,7 +189,7 @@ final class Store: ObservableObject {
         }
     }
     
-    // Check if a feature requires subscription and is locked
+    // Checks if a premium feature is locked based on subscription status and usage limits
     func isFeatureLocked(_ feature: PremiumFeature) -> Bool {
         switch feature {
         case .unlimitedCustomPhrases:
