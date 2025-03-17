@@ -49,7 +49,7 @@ enum PremiumFeature {
     var description: String {
         switch self {
         case .unlimitedCustomPhrases:
-            return "Free accounts are limited to \(Constants.amountOfFreePhrases) custom phrases per day. Upgrade to Premium for unlimited custom phrases and save them for quick access anytime."
+            return "Free accounts are limited to \(Constants.amountOfFreePhrases) custom phrases per day. Upgrade to Premium for unlimited custom phrases."
         case .drawingTools:
             return "Access a complete suite of drawing tools with more colors, brush styles, and precision controls."
         case .favorites:
@@ -64,10 +64,9 @@ final class Store: ObservableObject {
     private var productIds: [String] = SubscriptionTier.allCases.map { $0.rawValue }
     
     @Published private(set) var products: [Product] = []
-    @Published private(set) var activeTransactions = Set<StoreKit.Transaction>()
+    @Published private(set) var activeTransactions = Set<Transaction>()
     @Published private(set) var subscriptionStatus: SubscriptionStatus = .notSubscribed
     
-    // Represents the user's subscription status
     enum SubscriptionStatus {
         case notSubscribed
         case subscribed(expirationDate: Date, tier: SubscriptionTier)
@@ -77,7 +76,7 @@ final class Store: ObservableObject {
 
     init() { 
         updates = Task {
-            for await update in StoreKit.Transaction.updates {
+            for await update in Transaction.updates {
                 if let transaction = try? update.payloadValue {
                     await processTransaction(transaction)
                     activeTransactions.insert(transaction)
@@ -98,9 +97,9 @@ final class Store: ObservableObject {
     }
     
     func fetchActiveTransactions() async {
-        var activeTransactions: Set<StoreKit.Transaction> = []
+        var activeTransactions: Set<Transaction> = []
         
-        for await entitlement in StoreKit.Transaction.currentEntitlements {
+        for await entitlement in Transaction.currentEntitlements {
             if let transaction = try? entitlement.payloadValue {
                 activeTransactions.insert(transaction)
             }
@@ -136,7 +135,7 @@ final class Store: ObservableObject {
         }
     }
     
-    private func processTransaction(_ transaction: StoreKit.Transaction) async {
+    private func processTransaction(_ transaction: Transaction) async {
         await updateSubscriptionStatus()
     }
     
@@ -193,17 +192,16 @@ final class Store: ObservableObject {
     func isFeatureLocked(_ feature: PremiumFeature) -> Bool {
         switch feature {
         case .unlimitedCustomPhrases:
-            // Check if user has a subscription
-            if isSubscribed() {
-                return false
-            }
+            guard !isSubscribed() else { return false }
             
             // Check if user has reached the daily limit
             let usedToday = UserDefaults.standard.integer(forKey: AppStorageKeys.customPhrasesUsedToday)
             let lastUsageDate = UserDefaults.standard.object(forKey: AppStorageKeys.lastCustomPhraseDate) as? Date ?? Date.distantPast
             
             // Reset counter if it's a new day
-            if !Calendar.current.isDateInToday(lastUsageDate) {
+            let isNewDay = !Calendar.current.isDateInToday(lastUsageDate)
+
+            if isNewDay {
                 UserDefaults.standard.set(0, forKey: AppStorageKeys.customPhrasesUsedToday)
                 return false
             }
@@ -211,7 +209,6 @@ final class Store: ObservableObject {
             // Free users get 5 custom phrases per day
             return usedToday >= Constants.amountOfFreePhrases
         case .drawingTools:
-            // For example, free users get basic drawing tools
             return !isSubscribed()
         case .favorites:
             return !isSubscribed()

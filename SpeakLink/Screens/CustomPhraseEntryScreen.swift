@@ -91,9 +91,10 @@ struct CustomPhraseEntryScreen: View {
                             Spacer()
                             
                             if !store.isSubscribed() {
-                                Text("\(phrasesRemainingToday) of \(Constants.amountOfFreePhrases) phrases remaining")
+                                Text("\(phrasesRemainingToday) of \(Constants.amountOfFreePhrases) phrases remaining today")
+                                    .multilineTextAlignment(.trailing)
                                     .font(.caption)
-                                    .foregroundStyle(phrasesRemainingToday < 3 ? .red : .secondary)
+                                    .foregroundStyle(phrasesRemainingToday == 0 ? .red : .secondary)
                                     .padding(.trailing, 4)
                                     .accessibilityLabel("\(phrasesRemainingToday) of \(Constants.amountOfFreePhrases) phrases remaining today")
                             }
