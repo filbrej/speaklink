@@ -236,7 +236,6 @@ struct SettingsScreen: View {
                             Image(systemName: "star.fill")
                                 .imageScale(dynamicTypeSize >= .xxLarge ? .large : .medium)
                         }
-                        .foregroundStyle(.primary)
                         .padding(.vertical, dynamicTypeSize >= .xxLarge ? buttonPadding * 0.8 : 0)
                     }
                     .accessibilityHint("Opens App Store to rate this app")
