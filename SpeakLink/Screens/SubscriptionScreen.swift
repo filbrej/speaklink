@@ -98,7 +98,7 @@ struct SubscriptionScreen: View {
                     SubscriptionOptionCard(
                         tier: tier,
                         isSelected: selectedTier == tier,
-                        price: store.getProductForTier(tier)?.displayPrice ?? "$79.99",
+                        price: store.getProductForTier(tier)?.displayPrice ?? "...",
                         onTap: {
                             withAnimation(.spring()) {
                                 selectedTier = tier
