@@ -27,11 +27,12 @@ extension UserDefaults {
         var favorites = Set<Phrase>()
         let allCases = Array(Phrase.allCases)
         
-        for index in phraseIndices {
+        phraseIndices.forEach { index in
             if index >= 0 && index < allCases.count {
                 favorites.insert(allCases[index])
             }
         }
+        
         return favorites
     }
 }

@@ -20,7 +20,7 @@
     "_applicationInternalID" : "6476587035",
     "_developerTeamID" : "84Y9NU7GV5",
     "_failTransactionsEnabled" : false,
-    "_lastSynchronizedDate" : 763926253.13149297,
+    "_lastSynchronizedDate" : 763956240.28434896,
     "_locale" : "en_US",
     "_storefront" : "USA",
     "_storeKitErrors" : [
@@ -79,6 +79,34 @@
       ],
       "name" : "SpeakLink Premium",
       "subscriptions" : [
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "79.99",
+          "familyShareable" : false,
+          "groupNumber" : 4,
+          "internalID" : "6743417385",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "Lifetime access to all SpeakLink features.",
+              "displayName" : "Lifetime Premium",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "com.filipbrej.speaklink.lifetime",
+          "recurringSubscriptionPeriod" : "P6M",
+          "referenceName" : "Lifetime Premium",
+          "subscriptionGroupID" : "21650188",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : [
+
+          ]
+        },
         {
           "adHocOffers" : [
 

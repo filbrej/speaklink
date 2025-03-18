@@ -10,7 +10,6 @@ import PencilKit
 
 struct DrawingScreen: View {
     @State private var canvasView = PKCanvasView()
-    @State private var drawings: [PKDrawing] = []
     @State private var currentDrawing: PKDrawing = PKDrawing()
     @State private var showingColorPicker = false
     @State private var selectedColor: Color = .black

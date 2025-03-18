@@ -60,10 +60,12 @@ struct SettingsScreen: View {
             return 14
         }
     }
-    
+
+    // MARK: - View
     var body: some View {
         NavigationStack {
             Form {
+                // MARK: Subscription section
                 Section {
                     VStack(alignment: .leading, spacing: 8) {
                         HStack {
@@ -76,11 +78,13 @@ struct SettingsScreen: View {
                         }
                         
                         if case let .subscribed(expirationDate, tier) = store.subscriptionStatus {
-                            Text("Your \(tier.displayName) subscription is active")
+                            let text: String = store.hasLifetimeAccess ? "You have lifetime access" : "Your \(tier.displayName) subscription is active"
+                            
+                            Text(text)
                                 .font(dynamicTypeSize >= .xxLarge ? .body : .subheadline)
                                 .foregroundStyle(.secondary)
                             
-                            if let expirationDate {
+                            if store.isSubscribed() {
                                 Text("Renews on \(expirationDate.formatted(date: .abbreviated, time: .omitted))")
                                     .font(dynamicTypeSize >= .xxLarge ? .callout : .caption)
                                     .foregroundStyle(.secondary)
@@ -91,36 +95,16 @@ struct SettingsScreen: View {
                                 .foregroundStyle(.secondary)
                         }
                         
-                        Button {
-                            if case .subscribed = store.subscriptionStatus {
-                                if let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene {
-                                    Task {
-                                        try? await AppStore.showManageSubscriptions(in: scene)
-                                    }
-                                }
-                            } else {
-                                showSubscriptionScreen = true
-                            }
-                        } label: {
-                            HStack {
-                                if !store.isSubscribed() {
-                                    Image(systemName: "star.circle.fill")
-                                        .imageScale(dynamicTypeSize >= .xxLarge ? .large : .medium)
-                                }
-                                
-                                Text(store.isSubscribed() ? "Manage Subscription" : "Upgrade to Premium")
-                                    .font(dynamicTypeSize >= .xxLarge ? .title3 : .body)
-                            }
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, buttonPadding)
+                        if !store.hasLifetimeAccess {
+                            manageSubscriptionButton
                         }
-                        .buttonStyle(.bordered)
-                        .tint(store.isSubscribed() ? .blue : .purple)
                     }
                     .padding(.vertical, dynamicPadding * 0.5)
                 } footer: {
                     if store.isSubscribed() {
-                        Text("You have full access to all premium features. Manage your subscription in App Store settings.")
+                        let text = store.hasLifetimeAccess ? "You have lifetime access to all premium features." : "You have full access to all premium features. Manage your subscription in App Store settings."
+                        
+                        Text(text)
                             .font(dynamicTypeSize >= .xxLarge ? .callout : .caption)
                             .fixedSize(horizontal: false, vertical: true)
                     } else {
@@ -130,6 +114,7 @@ struct SettingsScreen: View {
                     }
                 }
                 
+                // MARK: Speed section
                 Section {
                     VStack(alignment: .leading, spacing: dynamicSpacing) {
                         HStack {
@@ -200,6 +185,7 @@ struct SettingsScreen: View {
                 }
                 .pickerStyle(.inline)
 
+                // MARK: Review section
                 Section {
                     Button {
                         ReviewManager.routeToReview()
@@ -226,6 +212,35 @@ struct SettingsScreen: View {
                 SubscriptionScreen()
             }
         }
+    }
+
+    // MARK: Functions
+    private var manageSubscriptionButton: some View {
+        Button {
+            if case .subscribed = store.subscriptionStatus {
+                if let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene {
+                    Task {
+                        try? await AppStore.showManageSubscriptions(in: scene)
+                    }
+                }
+            } else {
+                showSubscriptionScreen = true
+            }
+        } label: {
+            HStack {
+                if !store.isSubscribed() {
+                    Image(systemName: "star.circle.fill")
+                        .imageScale(dynamicTypeSize >= .xxLarge ? .large : .medium)
+                }
+                
+                Text(store.isSubscribed() ? "Manage Subscription" : "Upgrade to Premium")
+                    .font(dynamicTypeSize >= .xxLarge ? .title3 : .body)
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, buttonPadding)
+        }
+        .buttonStyle(.bordered)
+        .tint(store.isSubscribed() ? .blue : .purple)
     }
     
     @MainActor

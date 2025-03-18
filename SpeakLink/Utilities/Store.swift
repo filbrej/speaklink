@@ -12,7 +12,7 @@ enum SubscriptionTier: String, CaseIterable {
     case weekly = "com.filipbrej.speaklink.weekly"
     case monthly = "com.filipbrej.speaklink.monthly"
     case yearly = "com.filipbrej.speaklink.yearly"
-    case lifetime = "com.filipbrej.speaklink.lifetime"
+    case lifetime = "com.filipbrej.speaklink.permanent"
     
     var displayName: String {
         switch self {
@@ -69,10 +69,11 @@ final class Store: ObservableObject {
     @Published private(set) var products: [Product] = []
     @Published private(set) var activeTransactions = Set<Transaction>()
     @Published private(set) var subscriptionStatus: SubscriptionStatus = .notSubscribed
+    @Published private(set) var hasLifetimeAccess = false
     
     enum SubscriptionStatus {
         case notSubscribed
-        case subscribed(expirationDate: Date?, tier: SubscriptionTier)
+        case subscribed(expirationDate: Date, tier: SubscriptionTier)
     }
         
     private var updates: Task<Void, Never>?
@@ -149,13 +150,16 @@ final class Store: ObservableObject {
         for transaction in activeTransactions {
             guard transaction.revocationDate == nil else { continue }
             
-            // Check if this transaction corresponds to a subscription tier
-            guard let tier = SubscriptionTier.allCases.first(where: { $0.rawValue == transaction.productID }) else { continue }
-            
-            if tier == .lifetime {
-                subscriptionStatus = .subscribed(expirationDate: nil, tier: .lifetime)
+            guard transaction.productID != SubscriptionTier.lifetime.rawValue else {
+                hasLifetimeAccess = true
                 return
             }
+            
+            // Skip lifetime purchase when checking subscriptions
+            guard transaction.productID != SubscriptionTier.lifetime.rawValue else { continue }
+            
+            // Check if this transaction corresponds to a subscription tier
+            guard let tier = SubscriptionTier.allCases.first(where: { $0.rawValue == transaction.productID }) else { continue }
             
             guard let expirationDate = transaction.expirationDate, expirationDate > Date() else { continue }
             
@@ -173,11 +177,13 @@ final class Store: ObservableObject {
     }
     
     func isSubscribed() -> Bool {
+        if hasLifetimeAccess { return true }
+        
         switch subscriptionStatus {
-        case .subscribed:
-            return true
         case .notSubscribed:
             return false
+        case .subscribed:
+            return true
         }
     }
     
