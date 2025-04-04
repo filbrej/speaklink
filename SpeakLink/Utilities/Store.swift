@@ -9,14 +9,12 @@ import Foundation
 import StoreKit
 
 enum SubscriptionTier: String, CaseIterable {
-    case weekly = "com.filipbrej.speaklink.weekly"
     case monthly = "com.filipbrej.speaklink.monthly"
     case yearly = "com.filipbrej.speaklink.yearly"
     case lifetime = "com.filipbrej.speaklink.permanent"
     
     var displayName: String {
         switch self {
-        case .weekly: return "Weekly"
         case .monthly: return "Monthly"
         case .yearly: return "Yearly"
         case .lifetime: return "Lifetime"
@@ -25,7 +23,6 @@ enum SubscriptionTier: String, CaseIterable {
     
     var duration: String {
         switch self {
-        case .weekly: return "per week"
         case .monthly: return "per month"
         case .yearly: return "per year"
         case .lifetime: return "Lifetime Access"

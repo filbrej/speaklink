@@ -20,7 +20,7 @@
     "_applicationInternalID" : "6476587035",
     "_developerTeamID" : "84Y9NU7GV5",
     "_failTransactionsEnabled" : false,
-    "_lastSynchronizedDate" : 763961095.47799003,
+    "_lastSynchronizedDate" : 764017533.51349497,
     "_locale" : "en_US",
     "_storefront" : "USA",
     "_storeKitErrors" : [
@@ -88,7 +88,7 @@
           ],
           "displayPrice" : "4.99",
           "familyShareable" : false,
-          "groupNumber" : 1,
+          "groupNumber" : 2,
           "internalID" : "6743320709",
           "introductoryOffer" : null,
           "localizations" : [
@@ -144,7 +144,7 @@
           ],
           "displayPrice" : "39.99",
           "familyShareable" : false,
-          "groupNumber" : 1,
+          "groupNumber" : 3,
           "internalID" : "6743320605",
           "introductoryOffer" : null,
           "localizations" : [

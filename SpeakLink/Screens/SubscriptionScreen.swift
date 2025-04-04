@@ -98,7 +98,7 @@ struct SubscriptionScreen: View {
                     SubscriptionOptionCard(
                         tier: tier,
                         isSelected: selectedTier == tier,
-                        price: store.getProductForTier(tier)?.displayPrice ?? "...",
+                        price: store.getProductForTier(tier)?.displayPrice ?? "$49.99",
                         onTap: {
                             withAnimation(.spring()) {
                                 selectedTier = tier
@@ -149,6 +149,16 @@ struct SubscriptionScreen: View {
                 }
             } label: {
                 Text("Restore Purchases")
+                    .font(.subheadline)
+                    .foregroundColor(.white.opacity(0.8))
+            }
+            
+            HStack(spacing: 20) {
+                Link("Terms of Use", destination: URL(string: Constants.eula)!)
+                    .font(.subheadline)
+                    .foregroundColor(.white.opacity(0.8))
+                
+                Link("Privacy Policy", destination: URL(string: Constants.privacyPolicy)!)
                     .font(.subheadline)
                     .foregroundColor(.white.opacity(0.8))
             }
