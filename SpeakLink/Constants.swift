@@ -11,5 +11,5 @@ enum Constants {
     static let amountOfFreePhrases: Int = 3
     static let amountOfFreeDrawings: Int = 3
     static let privacyPolicy: String = "https://gist.github.com/itsjustfil/4e5d161c125a872218a896278ef0b788"
-    static let eula: String = "https://gist.github.com/itsjustfil/ce8607a2cae058433f7a24da76f88dad"
+    static let eula: String = "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
 }
