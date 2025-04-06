@@ -11,7 +11,7 @@ import StoreKit
 enum SubscriptionTier: String, CaseIterable {
     case monthly = "com.filipbrej.speaklink.monthly"
     case yearly = "com.filipbrej.speaklink.yearly"
-    case lifetime = "com.filipbrej.speaklink.permanent"
+    case lifetime = "com.filipbrej.speaklink.lifetimeAccess"
     
     var displayName: String {
         switch self {
