@@ -77,24 +77,23 @@ struct SettingsScreen: View {
                             subscriptionBadge
                         }
                         
-                        if case let .subscribed(expirationDate, tier) = store.subscriptionStatus {
-                            let text: String = store.hasLifetimeAccess ? "You have lifetime access" : "Your \(tier.displayName) subscription is active"
-                            
-                            Text(text)
-                                .font(dynamicTypeSize >= .xxLarge ? .body : .subheadline)
-                                .foregroundStyle(.secondary)
-                            
-                            if store.isSubscribed() {
-                                Text("Renews on \(expirationDate.formatted(date: .abbreviated, time: .omitted))")
-                                    .font(dynamicTypeSize >= .xxLarge ? .callout : .caption)
-                                    .foregroundStyle(.secondary)
+                        Group {
+                            if store.hasLifetimeAccess {
+                                Text("You have lifetime access.")
+                            } else if case let .subscribed(expirationDate, tier) = store.subscriptionStatus {
+                                Text("Your \(tier.displayName) subscription is active.")
+                                
+                                if store.isSubscribed() {
+                                    Text("Renews on \(expirationDate.formatted(date: .abbreviated, time: .omitted)).")
+                                        .font(dynamicTypeSize >= .xxLarge ? .callout : .caption)
+                                }
+                            } else {
+                                Text("Upgrade to unlock all premium features.")
                             }
-                        } else {
-                            Text("Upgrade to unlock all premium features")
-                                .font(dynamicTypeSize >= .xxLarge ? .body : .subheadline)
-                                .foregroundStyle(.secondary)
                         }
-                        
+                        .font(dynamicTypeSize >= .xxLarge ? .body : .subheadline)
+                        .foregroundStyle(.secondary)
+
                         if !store.hasLifetimeAccess {
                             manageSubscriptionButton
                         }

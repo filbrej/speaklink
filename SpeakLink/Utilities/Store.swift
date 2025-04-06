@@ -174,7 +174,7 @@ final class Store: ObservableObject {
     }
     
     func isSubscribed() -> Bool {
-        if hasLifetimeAccess { return true }
+        guard !hasLifetimeAccess else { return true }
         
         switch subscriptionStatus {
         case .notSubscribed:

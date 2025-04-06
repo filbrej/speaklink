@@ -50,7 +50,8 @@ struct DrawingScreen: View {
     
     // Calculate if the user has reached the drawing limit
     private var hasReachedDrawingLimit: Bool {
-        return drawingCount >= Constants.amountOfFreeDrawings
+        return drawingCount >= Constants.amountOfFreeDrawings && !store
+            .isSubscribed()
     }
     
     var body: some View {
@@ -139,7 +140,7 @@ struct DrawingScreen: View {
                 .font(.title2.bold())
                 .padding(.bottom, 8)
             
-            Text("You've reached the limit of \(Constants.amountOfFreeDrawings) free drawings")
+            Text("You've reached the limit of \(Constants.amountOfFreeDrawings) drawings for the free tier.")
                 .multilineTextAlignment(.center)
                 .padding(.bottom, 16)
             

@@ -183,6 +183,7 @@ struct CustomPhraseEntryScreen: View {
                     Text(isSpeaking ? "Speaking..." : "Speak")
                         .fontWeight(.semibold)
                         .lineLimit(1)
+                        .contentTransition(.numericText())
                 }
                 .frame(maxWidth: .infinity)
                 .font(dynamicTypeSize >= .xxLarge ? .title2 : .title3)
@@ -204,6 +205,22 @@ struct CustomPhraseEntryScreen: View {
         }
     }
     
+    private func checkDailyLimit() {
+        let currentDate = Date()
+        let lastUsageDate = UserDefaults.standard.object(forKey: AppStorageKeys.lastCustomPhraseDate) as? Date ?? Date.distantPast
+        
+        // Reset counter if it's a new day
+        if !Calendar.current.isDateInToday(lastUsageDate) {
+            UserDefaults.standard.set(1, forKey: AppStorageKeys.customPhrasesUsedToday)
+        } else {
+            let currentCount = UserDefaults.standard.integer(forKey: AppStorageKeys.customPhrasesUsedToday)
+            UserDefaults.standard.set(currentCount + 1, forKey: AppStorageKeys.customPhrasesUsedToday)
+        }
+        
+        // Update last usage date
+        UserDefaults.standard.set(currentDate, forKey: AppStorageKeys.lastCustomPhraseDate)
+    }
+    
     private func speak(text: String) {
         // Check if the user has reached their limit and needs to upgrade
         if store.isFeatureLocked(.unlimitedCustomPhrases) {
@@ -213,19 +230,7 @@ struct CustomPhraseEntryScreen: View {
         
         // Track usage if not subscribed
         if !store.isSubscribed() {
-            let currentDate = Date()
-            let lastUsageDate = UserDefaults.standard.object(forKey: AppStorageKeys.lastCustomPhraseDate) as? Date ?? Date.distantPast
-            
-            // Reset counter if it's a new day
-            if !Calendar.current.isDateInToday(lastUsageDate) {
-                UserDefaults.standard.set(1, forKey: AppStorageKeys.customPhrasesUsedToday)
-            } else {
-                let currentCount = UserDefaults.standard.integer(forKey: AppStorageKeys.customPhrasesUsedToday)
-                UserDefaults.standard.set(currentCount + 1, forKey: AppStorageKeys.customPhrasesUsedToday)
-            }
-            
-            // Update last usage date
-            UserDefaults.standard.set(currentDate, forKey: AppStorageKeys.lastCustomPhraseDate)
+            checkDailyLimit()
         }
         
         if synthesizer == nil {
