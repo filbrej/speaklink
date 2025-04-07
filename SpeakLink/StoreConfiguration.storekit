@@ -14,13 +14,27 @@
 
   ],
   "products" : [
-
+    {
+      "displayPrice" : "49.99",
+      "familyShareable" : false,
+      "internalID" : "6744299298",
+      "localizations" : [
+        {
+          "description" : "Lifetime access to all SpeakLink features.",
+          "displayName" : "Lifetime Access",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.filipbrej.speaklink.lifetimeAccess",
+      "referenceName" : "Lifetime Access",
+      "type" : "NonConsumable"
+    }
   ],
   "settings" : {
     "_applicationInternalID" : "6476587035",
     "_developerTeamID" : "84Y9NU7GV5",
     "_failTransactionsEnabled" : false,
-    "_lastSynchronizedDate" : 765648271.21310496,
+    "_lastSynchronizedDate" : 765746229.53200698,
     "_locale" : "en_US",
     "_storefront" : "USA",
     "_storeKitErrors" : [
