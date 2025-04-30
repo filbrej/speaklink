@@ -15,7 +15,7 @@
   ],
   "products" : [
     {
-      "displayPrice" : "49.99",
+      "displayPrice" : "29.99",
       "familyShareable" : false,
       "internalID" : "6744299298",
       "localizations" : [
@@ -34,7 +34,7 @@
     "_applicationInternalID" : "6476587035",
     "_developerTeamID" : "84Y9NU7GV5",
     "_failTransactionsEnabled" : false,
-    "_lastSynchronizedDate" : 765746229.53200698,
+    "_lastSynchronizedDate" : 767748087.93615603,
     "_locale" : "en_US",
     "_storefront" : "USA",
     "_storeKitErrors" : [
@@ -100,7 +100,7 @@
           "codeOffers" : [
 
           ],
-          "displayPrice" : "4.99",
+          "displayPrice" : "2.99",
           "familyShareable" : false,
           "groupNumber" : 2,
           "internalID" : "6743320709",
@@ -128,7 +128,7 @@
           "codeOffers" : [
 
           ],
-          "displayPrice" : "39.99",
+          "displayPrice" : "19.99",
           "familyShareable" : false,
           "groupNumber" : 3,
           "internalID" : "6743320605",
