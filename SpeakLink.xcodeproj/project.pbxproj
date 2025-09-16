@@ -26,6 +26,7 @@
 		B38802312DA2EE340004DFD4 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B38802302DA2EE340004DFD4 /* StoreKit.framework */; };
 		B39A8CF32D80DD2700B28A42 /* SpeechDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = B39A8CF22D80DD2700B28A42 /* SpeechDelegate.swift */; };
 		B39DA2302B20F6C200F19B72 /* AppStorageKeys.swift in Sources */ = {isa = PBXBuildFile; fileRef = B39DA22F2B20F6C200F19B72 /* AppStorageKeys.swift */; };
+		B3E1C1D42E78FD4800454B7E /* speaklink_icon.icon in Resources */ = {isa = PBXBuildFile; fileRef = B3E1C1D32E78FD4800454B7E /* speaklink_icon.icon */; };
 		B3E48E482D814E380050043B /* ReviewManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3E48E452D814E380050043B /* ReviewManager.swift */; };
 		B3E48E492D814E380050043B /* SpeechManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3E48E462D814E380050043B /* SpeechManager.swift */; };
 		B3E48E4F2D814E3D0050043B /* CustomPhraseEntryScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3E48E4A2D814E3D0050043B /* CustomPhraseEntryScreen.swift */; };
@@ -57,6 +58,7 @@
 		B38802302DA2EE340004DFD4 /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
 		B39A8CF22D80DD2700B28A42 /* SpeechDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechDelegate.swift; sourceTree = "<group>"; };
 		B39DA22F2B20F6C200F19B72 /* AppStorageKeys.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStorageKeys.swift; sourceTree = "<group>"; };
+		B3E1C1D32E78FD4800454B7E /* speaklink_icon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = speaklink_icon.icon; sourceTree = "<group>"; };
 		B3E48E452D814E380050043B /* ReviewManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewManager.swift; sourceTree = "<group>"; };
 		B3E48E462D814E380050043B /* SpeechManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechManager.swift; sourceTree = "<group>"; };
 		B3E48E4A2D814E3D0050043B /* CustomPhraseEntryScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomPhraseEntryScreen.swift; sourceTree = "<group>"; };
@@ -142,6 +144,7 @@
 				B36A6ACF2D83A7B2002E4477 /* Views */,
 				B34D2B1A2A646A3A007FE727 /* Utilities */,
 				B3811684297E017F007B0BB4 /* Assets.xcassets */,
+				B3E1C1D32E78FD4800454B7E /* speaklink_icon.icon */,
 				B3811686297E017F007B0BB4 /* SpeakLink.entitlements */,
 				B3811687297E017F007B0BB4 /* Preview Content */,
 			);
@@ -244,6 +247,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B3E1C1D42E78FD4800454B7E /* speaklink_icon.icon in Resources */,
 				B3811689297E017F007B0BB4 /* Preview Assets.xcassets in Resources */,
 				B380B26D2B61DE5900454A2A /* StoreConfiguration.storekit in Resources */,
 				B3811685297E017F007B0BB4 /* Assets.xcassets in Resources */,
@@ -403,7 +407,7 @@
 		B38116A3297E017F007B0BB4 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_APPICON_NAME = speaklink_icon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = SpeakLink/SpeakLink.entitlements;
 				CODE_SIGN_STYLE = Automatic;
@@ -432,7 +436,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 13.1;
-				MARKETING_VERSION = 2.2.1;
+				MARKETING_VERSION = 2.2.2;
 				PRODUCT_BUNDLE_IDENTIFIER = "fi-studios.SpeakLink";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;
@@ -447,7 +451,7 @@
 		B38116A4297E017F007B0BB4 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_APPICON_NAME = speaklink_icon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = SpeakLink/SpeakLink.entitlements;
 				CODE_SIGN_STYLE = Automatic;
@@ -476,7 +480,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 13.1;
-				MARKETING_VERSION = 2.2.1;
+				MARKETING_VERSION = 2.2.2;
 				PRODUCT_BUNDLE_IDENTIFIER = "fi-studios.SpeakLink";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;
