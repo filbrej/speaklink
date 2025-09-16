@@ -52,7 +52,7 @@ struct SubscriptionScreen: View {
                         dismiss()
                     } label: {
                         Image(systemName: "xmark")
-                            .foregroundColor(.white)
+                            .foregroundColor(.primary)
                     }
                 }
             }
@@ -239,9 +239,7 @@ private struct SubscriptionOptionCard: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     
     var body: some View {
-        
         VStack(alignment: .leading, spacing: 10) {
-            
             HStack {
                 Text(tier.displayName)
                     .font(.headline)

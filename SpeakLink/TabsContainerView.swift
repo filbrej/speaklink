@@ -33,34 +33,6 @@ struct TabsContainerView: View {
                 }
         }
         .tint(.mint)
-        .onAppear {
-            let appearance = UITabBarAppearance()
-            appearance.backgroundEffect = UIBlurEffect(style: .systemUltraThinMaterial)
-            appearance.backgroundColor = UIColor(colorScheme == .dark ? .black.opacity(0.5) : .white.opacity(0.5))
-            
-            appearance.shadowColor = UIColor.gray.withAlphaComponent(0.3)
-            
-            let itemAppearance = UITabBarItemAppearance()
-            
-            itemAppearance.normal.iconColor = UIColor(colorScheme == .dark ? .white.opacity(0.6) : .black.opacity(0.6))
-            itemAppearance.normal.titleTextAttributes = [
-                .font: UIFont.systemFont(ofSize: 10, weight: .medium),
-                .foregroundColor: UIColor(colorScheme == .dark ? .white.opacity(0.6) : .black.opacity(0.6))
-            ]
-            
-            itemAppearance.selected.iconColor = UIColor(.mint)
-            itemAppearance.selected.titleTextAttributes = [
-                .font: UIFont.systemFont(ofSize: 10, weight: .semibold),
-                .foregroundColor: UIColor(.mint)
-            ]
-            
-            appearance.stackedLayoutAppearance = itemAppearance
-            appearance.inlineLayoutAppearance = itemAppearance
-            appearance.compactInlineLayoutAppearance = itemAppearance
-            
-            UITabBar.appearance().standardAppearance = appearance
-            UITabBar.appearance().scrollEdgeAppearance = appearance
-        }
         .task {
             try? await Task.sleep(for: .seconds(2))
             await ReviewManager.requestReview()
