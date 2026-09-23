@@ -83,7 +83,7 @@ struct PhrasesScreen: View {
         NavigationStack {
             Group {
                 if filteredPhrases.isEmpty {
-                    ContentUnavailableView.search(text: searchText)
+                    emptyState
                 } else {
                     gridContainer
                 }
@@ -91,7 +91,7 @@ struct PhrasesScreen: View {
             .searchable(
                 text: $searchText,
                 placement: .navigationBarDrawer(displayMode: .always),
-                prompt: "Search phrases..."
+                prompt: "What would you like to say?"
             )
             .onChange(of: searchText) { _, newValue in
                 if !newValue.isEmpty {
@@ -122,8 +122,33 @@ struct PhrasesScreen: View {
             }
             .scrollIndicators(.hidden)
         }
-        .navigationTitle("Phrases")
-        .navigationBarTitleDisplayMode(.inline)
+        .navigationTitle("Quick Speak")
+        .navigationBarTitleDisplayMode(.large)
+    }
+    
+    private var emptyState: some View {
+        ContentUnavailableView {
+            Label(
+                showingFavoritesOnly ? "No Favorites Yet" : "No Phrases Found",
+                systemImage: showingFavoritesOnly ? "star" : "magnifyingglass"
+            )
+        } description: {
+            Text(
+                showingFavoritesOnly
+                    ? "Tap the star on a phrase to keep it handy here."
+                    : "Try a different search or clear your category filters."
+            )
+        } actions: {
+            Button("Show All Phrases") {
+                searchText = ""
+                selectedCategories.removeAll()
+                showingFavoritesOnly = false
+            }
+            .buttonStyle(.borderedProminent)
+            .tint(.mint)
+        }
+        .navigationTitle("Quick Speak")
+        .navigationBarTitleDisplayMode(.large)
     }
     
     private var gridView: some View {

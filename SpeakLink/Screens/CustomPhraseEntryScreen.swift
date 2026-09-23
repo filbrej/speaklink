@@ -70,13 +70,20 @@ struct CustomPhraseEntryScreen: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: titleSpacing) {
-                    Text("Enter a word or phrase that you'd like to say to others.")
-                        .font(dynamicTypeSize >= .xxLarge ? .title : .title2)
-                        .fontWeight(.bold)
-                        .padding(.horizontal, dynamicPadding)
-                        .multilineTextAlignment(.leading)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .accessibilityAddTraits(.isHeader)
+                    VStack(alignment: .leading, spacing: 8) {
+                        Label("Say exactly what you need", systemImage: "text.bubble.fill")
+                            .font(dynamicTypeSize >= .xxLarge ? .title : .title2)
+                            .fontWeight(.bold)
+                            .foregroundStyle(.primary)
+                        
+                        Text("Type a message, then tap Speak to read it aloud.")
+                            .font(.body)
+                            .foregroundStyle(.secondary)
+                    }
+                    .padding(.horizontal, dynamicPadding)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityElement(children: .combine)
+                    .accessibilityAddTraits(.isHeader)
                     
                     VStack(alignment: .leading, spacing: dynamicPadding * 0.5) {
                         textField
@@ -111,8 +118,8 @@ struct CustomPhraseEntryScreen: View {
             .onTapGesture {
                 isFocused = false
             }
-            .navigationTitle("Custom Entry")
-            .navigationBarTitleDisplayMode(.inline)
+            .navigationTitle("Type to Speak")
+            .navigationBarTitleDisplayMode(.large)
             .scrollDismissesKeyboard(.immediately)
             .onChange(of: enteredText) {
                 if enteredText.count > maxCharacterCount {
@@ -143,7 +150,7 @@ struct CustomPhraseEntryScreen: View {
     
     private var textField: some View {
         TextField(
-            "How's your day going?",
+            "Type your message here…",
             text: $enteredText,
             axis: .vertical
         )
@@ -180,7 +187,7 @@ struct CustomPhraseEntryScreen: View {
                             .imageScale(dynamicTypeSize >= .xxLarge ? .large : .medium)
                     }
                     
-                    Text(isSpeaking ? "Speaking..." : "Speak")
+                    Text(isSpeaking ? "Speaking…" : "Speak Aloud")
                         .fontWeight(.semibold)
                         .lineLimit(1)
                         .contentTransition(.numericText())

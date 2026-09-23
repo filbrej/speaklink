@@ -11,7 +11,7 @@ private struct IntroItem: Identifiable {
     let title: String
     let subtitle: String
     let icon: String
-    var id: String { UUID().uuidString }
+    var id: String { title }
 }
 
 struct IntroScreen: View {
@@ -155,8 +155,8 @@ struct IntroScreen: View {
                 .foregroundColor(.white)
                 .frame(height: buttonHeight)
                 .frame(maxWidth: .infinity)
-                .background(Color.blue.gradient)
-                .cornerRadius(14)
+                .background(Color.mint.gradient)
+                .clipShape(.rect(cornerRadius: 14))
                 .padding(.horizontal, dynamicTypeSize >= .xxLarge ? 10 : 30)
         }
         .opacity(showContinueButton ? 1.0 : 0.0)
@@ -180,7 +180,7 @@ struct IntroScreen: View {
             isAnimating = true
         }
         
-        try? await Task.sleep(for: .seconds(1))
+        try? await Task.sleep(for: .milliseconds(250))
         
         var transaction = Transaction(animation: .easeInOut(duration: 0.7))
         transaction.disablesAnimations = false
@@ -188,8 +188,10 @@ struct IntroScreen: View {
             showDetails = true
         }
         
-        try? await Task.sleep(for: .seconds(2))
-        showContinueButton = true
+        try? await Task.sleep(for: .milliseconds(400))
+        withAnimation(.easeOut) {
+            showContinueButton = true
+        }
     }
     
     @ViewBuilder

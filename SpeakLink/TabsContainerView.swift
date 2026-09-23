@@ -8,23 +8,21 @@
 import SwiftUI
 
 struct TabsContainerView: View {
-    @Environment(\.colorScheme) var colorScheme
-    
     var body: some View {
         TabView {
             PhrasesScreen()
                 .tabItem {
-                    Label("Phrases", systemImage: "square.grid.3x3.fill")
+                    Label("Quick Speak", systemImage: "bubble.left.and.waveform.fill")
                 }
             
             CustomPhraseEntryScreen()
                 .tabItem {
-                    Label("Custom", systemImage: "keyboard.fill")
+                    Label("Type", systemImage: "keyboard.fill")
                 }
             
             DrawingScreen()
                 .tabItem {
-                    Label("Drawing", systemImage: "pencil.tip")
+                    Label("Draw", systemImage: "pencil.tip.crop.circle")
                 }
             
             SettingsScreen()

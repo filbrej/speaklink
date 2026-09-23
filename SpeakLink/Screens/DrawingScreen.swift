@@ -59,9 +59,12 @@ struct DrawingScreen: View {
             VStack(spacing: dynamicPadding) {
                 if !store.isSubscribed() {
                     HStack {
-                        Text("Free drawings used: \(drawingCount)/\(Constants.amountOfFreeDrawings)")
-                            .font(dynamicTypeSize >= .xxLarge ? .title3 : .callout)
-                            .foregroundColor(.secondary)
+                        Label(
+                            "\(max(0, Constants.amountOfFreeDrawings - drawingCount)) free drawings remaining",
+                            systemImage: "pencil.and.outline"
+                        )
+                        .font(dynamicTypeSize >= .xxLarge ? .title3 : .callout)
+                        .foregroundStyle(hasReachedDrawingLimit ? .red : .secondary)
                         Spacer()
                     }
                     .padding(.horizontal, dynamicPadding)
@@ -106,8 +109,8 @@ struct DrawingScreen: View {
                 .disabled(hasReachedDrawingLimit)
                 .opacity(hasReachedDrawingLimit ? 0.7 : 1)
             }
-            .navigationTitle("Drawing")
-            .navigationBarTitleDisplayMode(.inline)
+            .navigationTitle("Draw a Message")
+            .navigationBarTitleDisplayMode(.large)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button {

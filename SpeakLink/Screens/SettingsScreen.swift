@@ -206,7 +206,7 @@ struct SettingsScreen: View {
                 }
             }
             .navigationTitle("Settings")
-            .navigationBarTitleDisplayMode(.inline)
+            .navigationBarTitleDisplayMode(.large)
             .fullScreenCover(isPresented: $showSubscriptionScreen) {
                 SubscriptionScreen()
             }

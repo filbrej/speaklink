@@ -52,7 +52,7 @@ struct SubscriptionScreen: View {
                         dismiss()
                     } label: {
                         Image(systemName: "xmark")
-                            .foregroundColor(.primary)
+                            .foregroundStyle(.white)
                     }
                 }
             }
@@ -124,7 +124,7 @@ struct SubscriptionScreen: View {
                         .padding(.trailing, 5)
                 }
                 
-                Text(isPurchasing ? "Processing..." : "Subscribe Now")
+                Text(isPurchasing ? "Processing…" : "Continue")
                     .font(.headline)
                     .foregroundColor(.white)
             }
