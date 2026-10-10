@@ -27,5 +27,7 @@ struct AppStorageKeys {
     static let userDrawingCount = "userDrawingCount"
     
     // Favorites tracking
-    static let favoritesKey = "userFavoritePhrases"
+    static let favoritePhraseIDs = "userFavoritePhraseIDs"
+    // Pre-migration storage: indices into Phrase.allCases
+    static let legacyFavoritePhraseIndices = "userFavoritePhrases"
 }

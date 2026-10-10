@@ -79,17 +79,16 @@ final class Store: ObservableObject {
         updates = Task {
             for await update in Transaction.updates {
                 if let transaction = try? update.payloadValue {
-                    await processTransaction(transaction)
-                    activeTransactions.insert(transaction)
                     await transaction.finish()
                 }
+                // Covers purchases from other devices, renewals and refunds
+                await fetchActiveTransactions()
             }
         }
-        
+
         Task {
             await fetchProducts()
             await fetchActiveTransactions()
-            await updateSubscriptionStatus()
         }
     }
     
@@ -125,10 +124,9 @@ final class Store: ObservableObject {
         switch result {
         case .success(let verificationResult):
             if let transaction = try? verificationResult.payloadValue {
-                await processTransaction(transaction)
-                activeTransactions.insert(transaction)
                 await transaction.finish()
             }
+            await fetchActiveTransactions()
         case .userCancelled, .pending:
             break
         @unknown default:
@@ -136,24 +134,18 @@ final class Store: ObservableObject {
         }
     }
     
-    private func processTransaction(_ transaction: Transaction) async {
-        await updateSubscriptionStatus()
-    }
-    
     func updateSubscriptionStatus() async {
         var latestExpirationDate: Date?
         var currentTier: SubscriptionTier?
-        
+        var foundLifetime = false
+
         for transaction in activeTransactions {
             guard transaction.revocationDate == nil else { continue }
-            
+
             guard transaction.productID != SubscriptionTier.lifetime.rawValue else {
-                hasLifetimeAccess = true
-                return
+                foundLifetime = true
+                continue
             }
-            
-            // Skip lifetime purchase when checking subscriptions
-            guard transaction.productID != SubscriptionTier.lifetime.rawValue else { continue }
             
             // Check if this transaction corresponds to a subscription tier
             guard let tier = SubscriptionTier.allCases.first(where: { $0.rawValue == transaction.productID }) else { continue }
@@ -171,6 +163,9 @@ final class Store: ObservableObject {
         } else {
             self.subscriptionStatus = .notSubscribed
         }
+
+        // Recomputed every time so a refunded lifetime purchase is re-locked
+        hasLifetimeAccess = foundLifetime
     }
     
     func isSubscribed() -> Bool {
@@ -215,7 +210,7 @@ final class Store: ObservableObject {
                 return false
             }
             
-            // Free users get 5 custom phrases per day
+            // Free users get Constants.amountOfFreePhrases custom phrases per day
             return usedToday >= Constants.amountOfFreePhrases
         case .drawingTools:
             return !isSubscribed()

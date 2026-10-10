@@ -7,7 +7,7 @@
 
 import Foundation
 
-enum Phrase: CaseIterable {
+enum Phrase: String, CaseIterable {
     
     // Greetings
     case hello

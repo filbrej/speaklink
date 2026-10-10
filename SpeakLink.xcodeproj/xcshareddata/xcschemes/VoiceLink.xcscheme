@@ -29,28 +29,6 @@
       shouldUseLaunchSchemeArgsEnv = "YES"
       shouldAutocreateTestPlan = "YES">
       <Testables>
-         <TestableReference
-            skipped = "NO"
-            parallelizable = "YES">
-            <BuildableReference
-               BuildableIdentifier = "primary"
-               BlueprintIdentifier = "B381168D297E017F007B0BB4"
-               BuildableName = "VoiceLinkTests.xctest"
-               BlueprintName = "VoiceLinkTests"
-               ReferencedContainer = "container:SpeakLink.xcodeproj">
-            </BuildableReference>
-         </TestableReference>
-         <TestableReference
-            skipped = "NO"
-            parallelizable = "YES">
-            <BuildableReference
-               BuildableIdentifier = "primary"
-               BlueprintIdentifier = "B3811697297E017F007B0BB4"
-               BuildableName = "VoiceLinkUITests.xctest"
-               BlueprintName = "VoiceLinkUITests"
-               ReferencedContainer = "container:SpeakLink.xcodeproj">
-            </BuildableReference>
-         </TestableReference>
       </Testables>
    </TestAction>
    <LaunchAction

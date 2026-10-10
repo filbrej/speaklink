@@ -8,31 +8,35 @@
 import Foundation
 
 extension UserDefaults {
-    static let favoritesKey = "userFavoritePhrases"
-    
+
     func saveFavoritePhrases(_ phrases: Set<Phrase>) {
-        // Convert Phrase enums to their indices in the allCases array
-        let phraseIndices = phrases.compactMap { phrase -> Int? in
-            return Phrase.allCases.firstIndex(of: phrase)
-        }
-        set(phraseIndices, forKey: Self.favoritesKey)
+        // Store raw values so favorites survive adding or reordering Phrase cases
+        set(phrases.map(\.rawValue), forKey: AppStorageKeys.favoritePhraseIDs)
     }
-    
+
     func loadFavoritePhrases() -> Set<Phrase> {
-        guard let phraseIndices = array(forKey: Self.favoritesKey) as? [Int] else {
+        migrateLegacyFavoritePhrases()
+
+        guard let phraseIDs = stringArray(forKey: AppStorageKeys.favoritePhraseIDs) else {
             return []
         }
-        
-        // Convert indices back to Phrase enums
-        var favorites = Set<Phrase>()
-        let allCases = Array(Phrase.allCases)
-        
-        phraseIndices.forEach { index in
-            if index >= 0 && index < allCases.count {
-                favorites.insert(allCases[index])
-            }
+
+        return Set(phraseIDs.compactMap(Phrase.init(rawValue:)))
+    }
+
+    // Older versions stored favorites as indices into Phrase.allCases.
+    // Convert them once using the current case order, which matches the order they were saved with.
+    private func migrateLegacyFavoritePhrases() {
+        guard let phraseIndices = array(forKey: AppStorageKeys.legacyFavoritePhraseIndices) as? [Int] else {
+            return
         }
-        
-        return favorites
+
+        let allCases = Array(Phrase.allCases)
+        let favorites = phraseIndices.compactMap { index in
+            allCases.indices.contains(index) ? allCases[index] : nil
+        }
+
+        saveFavoritePhrases(Set(favorites))
+        removeObject(forKey: AppStorageKeys.legacyFavoritePhraseIndices)
     }
 }
