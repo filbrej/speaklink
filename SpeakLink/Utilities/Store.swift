@@ -30,10 +30,12 @@ enum SubscriptionTier: String, CaseIterable {
     }
 }
 
-enum PremiumFeature {
+enum PremiumFeature: CaseIterable {
     case unlimitedCustomPhrases
     case drawingTools
     case favorites
+    case savedPhrases
+    case voiceCustomization
     
     var iconName: String {
         switch self {
@@ -43,17 +45,35 @@ enum PremiumFeature {
             "paintbrush.fill"
         case .favorites:
             "star.fill"
+        case .savedPhrases:
+            "square.grid.2x2.fill"
+        case .voiceCustomization:
+            "person.wave.2.fill"
+        }
+    }
+    
+    var title: String {
+        switch self {
+        case .unlimitedCustomPhrases: "Unlimited Typed Phrases"
+        case .drawingTools: "Pro Drawing Tools"
+        case .favorites: "Favorite Phrases"
+        case .savedPhrases: "Unlimited My Phrases"
+        case .voiceCustomization: "Choose Your Voice"
         }
     }
     
     var description: String {
         switch self {
         case .unlimitedCustomPhrases:
-            return "Free accounts are limited to \(Constants.amountOfFreePhrases) custom phrases per day. Upgrade to Premium for unlimited custom phrases."
+            return "Type and speak as many of your own phrases as you need, every day."
         case .drawingTools:
-            return "Access a complete suite of drawing tools with more colors, brush styles, and precision controls."
+            return "Every color, brush and paper style, plus saving and sharing your drawings."
         case .favorites:
-            return "Add phrases to your favorites for quick access anytime."
+            return "Star the phrases you use most and find them in one tap."
+        case .savedPhrases:
+            return "Save as many of your own phrases as you like and speak them from Quick Speak."
+        case .voiceCustomization:
+            return "Pick any voice on your device, including enhanced voices, and adjust the pitch."
         }
     }
 }
@@ -216,6 +236,22 @@ final class Store: ObservableObject {
             return !isSubscribed()
         case .favorites:
             return !isSubscribed()
+        case .savedPhrases:
+            guard !isSubscribed() else { return false }
+            return UserDefaults.standard.loadSavedPhrases().count >= Constants.amountOfFreeSavedPhrases
+        case .voiceCustomization:
+            return !isSubscribed()
         }
+    }
+    
+    // Free typed phrases left today, or nil when the user has no limit
+    func remainingFreeCustomPhrases() -> Int? {
+        guard !isSubscribed() else { return nil }
+        
+        let lastUsageDate = UserDefaults.standard.object(forKey: AppStorageKeys.lastCustomPhraseDate) as? Date ?? Date.distantPast
+        guard Calendar.current.isDateInToday(lastUsageDate) else { return Constants.amountOfFreePhrases }
+        
+        let usedToday = UserDefaults.standard.integer(forKey: AppStorageKeys.customPhrasesUsedToday)
+        return max(0, Constants.amountOfFreePhrases - usedToday)
     }
 }

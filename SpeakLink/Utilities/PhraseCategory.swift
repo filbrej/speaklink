@@ -117,13 +117,38 @@ enum PhraseCategory: CaseIterable {
         }
     }
     
+    // Muted hues: distinct enough to color-code categories, soft enough not to overwhelm.
+    // Screens use these as accents and light tints, not as full-strength fills.
     var cardColor: Color {
         switch self {
-        case .greeting: Color.mint
-        case .feeling: Color.orange
-        case .request: Color.purple
-        case .question: Color.indigo
-        case .response: Color.cyan
+        case .greeting: Color(red: 0.36, green: 0.62, blue: 0.50)
+        case .feeling: Color(red: 0.82, green: 0.55, blue: 0.36)
+        case .request: Color(red: 0.55, green: 0.47, blue: 0.72)
+        case .question: Color(red: 0.36, green: 0.50, blue: 0.72)
+        case .response: Color(red: 0.33, green: 0.62, blue: 0.70)
+        }
+    }
+}
+
+enum PhraseTileSize: Int, CaseIterable, Identifiable {
+    case compact, regular, large
+
+    var id: Int { rawValue }
+
+    var title: String {
+        switch self {
+        case .compact: "Compact"
+        case .regular: "Regular"
+        case .large: "Large"
+        }
+    }
+
+    // Minimum tile width used by adaptive grids
+    var minimumWidth: CGFloat {
+        switch self {
+        case .compact: 110
+        case .regular: 150
+        case .large: 220
         }
     }
 }

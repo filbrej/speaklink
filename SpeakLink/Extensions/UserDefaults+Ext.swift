@@ -39,4 +39,33 @@ extension UserDefaults {
         saveFavoritePhrases(Set(favorites))
         removeObject(forKey: AppStorageKeys.legacyFavoritePhraseIndices)
     }
+
+    // MARK: - My Phrases
+
+    func loadSavedPhrases() -> [String] {
+        stringArray(forKey: AppStorageKeys.savedPhrases) ?? []
+    }
+
+    func saveSavedPhrases(_ phrases: [String]) {
+        set(phrases, forKey: AppStorageKeys.savedPhrases)
+    }
+
+    // MARK: - Typed phrase history (most recent first)
+
+    func loadPhraseHistory() -> [String] {
+        stringArray(forKey: AppStorageKeys.phraseHistory) ?? []
+    }
+
+    func addToPhraseHistory(_ text: String) {
+        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return }
+
+        var history = loadPhraseHistory().filter { $0.caseInsensitiveCompare(trimmed) != .orderedSame }
+        history.insert(trimmed, at: 0)
+        set(Array(history.prefix(Constants.maxPhraseHistory)), forKey: AppStorageKeys.phraseHistory)
+    }
+
+    func clearPhraseHistory() {
+        removeObject(forKey: AppStorageKeys.phraseHistory)
+    }
 }

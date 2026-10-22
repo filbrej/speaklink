@@ -13,76 +13,56 @@ struct SubscriptionOverlay: View {
     let dismissHandler: () -> Void
     
     var body: some View {
-        VStack(spacing: 25) {
-            // Icon
+        VStack(spacing: 20) {
             Image(systemName: feature.iconName)
-                .font(.system(size: 60))
-                .foregroundColor(Color.purple)
-                .padding()
-                .background(
-                    Circle()
-                        .fill(Color.purple.opacity(0.2))
-                        .frame(width: 120, height: 120)
-                )
+                .font(.system(size: 44, weight: .semibold))
+                .foregroundStyle(.white)
+                .frame(width: 96, height: 96)
+                .background(Theme.premiumGradient, in: Circle())
+                .shadow(color: .purple.opacity(0.35), radius: 16, y: 8)
             
-            // Title
-            Text(title)
-                .font(.title2.bold())
-                .multilineTextAlignment(.center)
+            VStack(spacing: 8) {
+                PremiumBadge()
+                
+                Text(feature.title)
+                    .font(.title2.bold())
+                    .multilineTextAlignment(.center)
+                
+                Text(feature.description)
+                    .font(.body)
+                    .multilineTextAlignment(.center)
+                    .foregroundStyle(.secondary)
+            }
             
-            // Description
-            Text(feature.description)
-                .font(.body)
-                .multilineTextAlignment(.center)
-                .foregroundColor(.secondary)
-            
-            // Buttons
-            VStack(spacing: 15) {
+            VStack(spacing: 12) {
                 Button {
                     showSubscriptionScreen = true
                 } label: {
-                    Text("Upgrade to Premium")
-                        .font(.headline)
-                        .foregroundColor(.white)
-                        .frame(maxWidth: .infinity)
-                        .padding()
-                        .background(Color.purple)
-                        .cornerRadius(12)
+                    Text("Unlock SpeakLink Pro")
                 }
+                .buttonStyle(PrimaryButtonStyle(gradient: Theme.premiumGradient))
                 
-                Button {
+                Button("Maybe Later") {
                     dismissHandler()
-                } label: {
-                    Text("Maybe Later")
-                        .font(.subheadline)
-                        .foregroundColor(.secondary)
                 }
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .frame(minHeight: 44)
             }
-            .padding(.top, 10)
         }
-        .padding(30)
+        .padding(28)
+        .frame(maxWidth: 420)
         .background(
-            RoundedRectangle(cornerRadius: 20)
+            RoundedRectangle(cornerRadius: Theme.cornerRadius + 6, style: .continuous)
                 .fill(Color(.systemBackground))
-                .shadow(color: Color.black.opacity(0.2), radius: 10, x: 0, y: 5)
+                .shadow(color: .black.opacity(0.2), radius: 20, y: 10)
         )
-        .padding(.horizontal, 30)
+        .padding(.horizontal, 24)
         .fullScreenCover(isPresented: $showSubscriptionScreen) {
             SubscriptionScreen(onSubscribe: {
                 // Dismiss the overlay when subscription is successful
                 dismissHandler()
             })
-        }
-    }
-    
-    private var title: String {
-        switch feature {
-        case .unlimitedCustomPhrases:
-            return "Premium Feature: Unlimited Custom Phrases"
-        case .drawingTools:
-            return "Premium Feature: Advanced Drawing Tools"
-        case .favorites:
-            return "Premium Feature: Favorite Phrases"
         }
     }
 }

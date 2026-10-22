@@ -31,4 +31,4 @@ xcodebuild -project SpeakLink.xcodeproj -scheme VoiceLink \
   - **Drawing tools and favorites**: subscribers only. `DrawingScreen` also tracks `userDrawingCount`, compared against `Constants.amountOfFreeDrawings`.
   - Locked features show the upsell with the `.premiumFeatureOverlay(for:isPresented:)` view modifier (`Extensions/View+Ext.swift`, which wraps `Views/SubscriptionOverlay.swift`). The full paywall is `SubscriptionScreen`.
 - **Persistence**: there is no database. All state is in `UserDefaults`/`@AppStorage`, and every key is defined in `Utilities/AppStorageKeys.swift`. Add new keys there.
-- **Appearance**: `ColorSchemeModifier` applies the user's Light/Dark/System choice (`AppAppearance`) at the root. The accent tint is `.mint`.
+- **Appearance**: `ColorSchemeModifier` applies the user's Light/Dark/System choice (`AppAppearance`) at the root. The accent tint is `Theme.accent` (a muted sage green in `Extensions/View+Ext.swift`). Colors are kept calm on purpose: use them for meaning, not decoration.

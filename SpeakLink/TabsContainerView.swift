@@ -30,7 +30,7 @@ struct TabsContainerView: View {
                     Label("Settings", systemImage: "gearshape.fill")
                 }
         }
-        .tint(.mint)
+        .tint(Theme.accent)
         .task {
             try? await Task.sleep(for: .seconds(2))
             await ReviewManager.requestReview()

@@ -30,4 +30,14 @@ struct AppStorageKeys {
     static let favoritePhraseIDs = "userFavoritePhraseIDs"
     // Pre-migration storage: indices into Phrase.allCases
     static let legacyFavoritePhraseIndices = "userFavoritePhrases"
+    
+    // My Phrases (saved typed phrases) and typed phrase history, stored as string arrays
+    static let savedPhrases = "savedPhrases"
+    static let phraseHistory = "phraseHistory"
+    
+    // Voice and display preferences
+    static let selectedVoiceIdentifier = "selectedVoiceIdentifier"
+    static let speechPitch = "speechPitch"
+    static let phraseTileSize = "phraseTileSize"
+    static let hapticsEnabled = "hapticsEnabled"
 }
