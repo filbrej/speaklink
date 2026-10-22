@@ -23,7 +23,7 @@ struct PhrasesScreen: View {
     @State private var searchText = ""
     @State private var favoritePhrases = Set<Phrase>()
     @State private var savedPhrases = [String]()
-    @State private var selectedCategories = [PhraseCategory]()
+    @State private var selectedCategory: PhraseCategory?
     @State private var showingFavoritesOnly = false
     @State private var upsellFeature: PremiumFeature?
     @State private var shownText: ShownText?
@@ -69,13 +69,13 @@ struct PhrasesScreen: View {
         let available = PhraseCategory.allCases.filter { category in
             filteredPhrases.contains { $0.category == category }
         }
-        guard !selectedCategories.isEmpty else { return available }
-        return available.filter { selectedCategories.contains($0) }
+        guard let selectedCategory else { return available }
+        return available.filter { $0 == selectedCategory }
     }
 
     /// My Phrases shows on the unfiltered view and while searching
     private var showsMyPhrases: Bool {
-        !showingFavoritesOnly && selectedCategories.isEmpty && (!isSearching || !filteredSavedPhrases.isEmpty)
+        !showingFavoritesOnly && selectedCategory == nil && (!isSearching || !filteredSavedPhrases.isEmpty)
     }
 
     private var hasNoResults: Bool {
@@ -138,7 +138,7 @@ struct PhrasesScreen: View {
             )
             .onChange(of: searchText) { _, newValue in
                 if !newValue.isEmpty {
-                    selectedCategories.removeAll()
+                    selectedCategory = nil
                 }
             }
         }
@@ -197,9 +197,9 @@ struct PhrasesScreen: View {
                     title: "All",
                     systemImage: "square.grid.2x2.fill",
                     color: Theme.accent,
-                    isSelected: selectedCategories.isEmpty && !showingFavoritesOnly
+                    isSelected: selectedCategory == nil && !showingFavoritesOnly
                 ) {
-                    selectedCategories.removeAll()
+                    selectedCategory = nil
                     showingFavoritesOnly = false
                 }
 
@@ -216,16 +216,16 @@ struct PhrasesScreen: View {
                     }
                     showingFavoritesOnly.toggle()
                     if showingFavoritesOnly {
-                        selectedCategories.removeAll()
+                        selectedCategory = nil
                     }
                 }
 
                 ForEach(PhraseCategory.allCases, id: \.self) { category in
                     FilterChip(
                         title: category.title,
-                        systemImage: selectedCategories.contains(category) ? "checkmark" : nil,
+                        systemImage: selectedCategory == category ? "checkmark" : nil,
                         color: category.cardColor,
-                        isSelected: selectedCategories.contains(category)
+                        isSelected: selectedCategory == category
                     ) {
                         toggleCategory(category)
                     }
@@ -239,7 +239,7 @@ struct PhrasesScreen: View {
         .defaultScrollAnchor(.leading)
         .padding(.horizontal, -Theme.spacing)
         .background(Color(.systemGroupedBackground))
-        .sensoryFeedback(.selection, trigger: selectedCategories) { _, _ in hapticsEnabled }
+        .sensoryFeedback(.selection, trigger: selectedCategory) { _, _ in hapticsEnabled }
         .sensoryFeedback(.selection, trigger: showingFavoritesOnly) { _, _ in hapticsEnabled }
     }
 
@@ -354,7 +354,7 @@ struct PhrasesScreen: View {
         } actions: {
             Button("Show All Phrases") {
                 searchText = ""
-                selectedCategories.removeAll()
+                selectedCategory = nil
                 showingFavoritesOnly = false
             }
             .buttonStyle(.borderedProminent)
@@ -379,11 +379,8 @@ struct PhrasesScreen: View {
 
     private func toggleCategory(_ category: PhraseCategory) {
         withAnimation(.spring(duration: 0.3)) {
-            if let index = selectedCategories.firstIndex(of: category) {
-                selectedCategories.remove(at: index)
-            } else {
-                selectedCategories.append(category)
-            }
+            // One category at a time; tapping the selected one again shows all
+            selectedCategory = selectedCategory == category ? nil : category
         }
     }
 
