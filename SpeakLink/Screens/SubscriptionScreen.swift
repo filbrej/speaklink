@@ -56,6 +56,7 @@ struct SubscriptionScreen: View {
         }
         .sensoryFeedback(.selection, trigger: selectedTier) { _, _ in hapticsEnabled }
         .task(id: store.products.map(\.id)) {
+            selectAvailableTierIfNeeded()
             await refreshIntroEligibility()
         }
         .task {
@@ -295,6 +296,12 @@ struct SubscriptionScreen: View {
     }
 
     // MARK: - Actions
+
+    /// Falls back to the first plan on sale when the preferred one didn't load
+    private func selectAvailableTierIfNeeded() {
+        guard selectedProduct == nil, let firstTier = availableTiers.first else { return }
+        selectedTier = firstTier
+    }
 
     private func refreshIntroEligibility() async {
         var eligible: Set<String> = []

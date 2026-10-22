@@ -382,11 +382,21 @@ private enum BrushKind: String, CaseIterable, Identifiable {
             return PKInkingTool(.fountainPen, color: color, width: width)
         case .highlighter:
             // Black or white would look muddy, so those highlight in yellow
-            let base = (color == .black || color == .white) ? UIColor.systemYellow : color
+            let base = color.isBlackOrWhite ? UIColor.systemYellow : color
             return PKInkingTool(.marker, color: base.withAlphaComponent(0.35), width: max(width * 3, 18))
         case .eraser:
             return PKEraserTool(.bitmap, width: max(width * 3, 24))
         }
+    }
+}
+
+private extension UIColor {
+    /// True for black or white, whatever color space the color was made in
+    var isBlackOrWhite: Bool {
+        var red: CGFloat = 0, green: CGFloat = 0, blue: CGFloat = 0, alpha: CGFloat = 0
+        guard getRed(&red, green: &green, blue: &blue, alpha: &alpha) else { return false }
+        let isNeutral = abs(red - green) < 0.02 && abs(green - blue) < 0.02
+        return isNeutral && (red < 0.05 || red > 0.95)
     }
 }
 

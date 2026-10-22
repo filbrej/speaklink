@@ -86,6 +86,8 @@ private enum IntroPage: Int, CaseIterable, Identifiable {
 private final class IntroSpeaker: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
     @Published var isSpeaking = false
     private let synthesizer = AVSpeechSynthesizer()
+    // Callbacks for a replaced utterance arrive late, so only the current one may reset the state
+    private var currentUtterance: AVSpeechUtterance?
 
     override init() {
         super.init()
@@ -96,21 +98,30 @@ private final class IntroSpeaker: NSObject, ObservableObject, AVSpeechSynthesize
         if synthesizer.isSpeaking {
             synthesizer.stopSpeaking(at: .immediate)
         }
-        synthesizer.speak(SpeechManager.utterance(for: text, allowCustomVoice: false))
+        let utterance = SpeechManager.utterance(for: text, allowCustomVoice: false)
+        currentUtterance = utterance
+        synthesizer.speak(utterance)
         isSpeaking = true
     }
 
     func stop() {
+        currentUtterance = nil
         synthesizer.stopSpeaking(at: .immediate)
         isSpeaking = false
     }
 
     func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
-        DispatchQueue.main.async { self.isSpeaking = false }
+        DispatchQueue.main.async { self.utteranceEnded(utterance) }
     }
 
     func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didCancel utterance: AVSpeechUtterance) {
-        DispatchQueue.main.async { self.isSpeaking = false }
+        DispatchQueue.main.async { self.utteranceEnded(utterance) }
+    }
+
+    private func utteranceEnded(_ utterance: AVSpeechUtterance) {
+        guard utterance === currentUtterance else { return }
+        currentUtterance = nil
+        isSpeaking = false
     }
 }
 

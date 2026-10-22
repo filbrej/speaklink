@@ -38,17 +38,22 @@ struct PhrasesScreen: View {
         PhraseTileSize(rawValue: tileSizeRaw) ?? .regular
     }
 
+    private var trimmedSearchText: String {
+        searchText.trimmingCharacters(in: .whitespaces)
+    }
+
     private var isSearching: Bool {
-        !searchText.trimmingCharacters(in: .whitespaces).isEmpty
+        !trimmedSearchText.isEmpty
     }
 
     private var filteredPhrases: [Phrase] {
         var result = Phrase.allCases
 
         if isSearching {
+            let query = trimmedSearchText
             result = result.filter {
-                $0.textToSpeak.localizedStandardContains(searchText) ||
-                $0.displayText.localizedStandardContains(searchText)
+                $0.textToSpeak.localizedStandardContains(query) ||
+                $0.displayText.localizedStandardContains(query)
             }
         }
 
@@ -61,16 +66,18 @@ struct PhrasesScreen: View {
 
     private var filteredSavedPhrases: [String] {
         guard isSearching else { return savedPhrases }
-        return savedPhrases.filter { $0.localizedStandardContains(searchText) }
+        let query = trimmedSearchText
+        return savedPhrases.filter { $0.localizedStandardContains(query) }
     }
 
-    /// Categories to show, in their natural order, honoring the chip selection
-    private var visibleCategories: [PhraseCategory] {
-        let available = PhraseCategory.allCases.filter { category in
-            filteredPhrases.contains { $0.category == category }
+    /// Filtered phrases for each category that has any, honoring the chip selection
+    private var visiblePhrasesByCategory: [(category: PhraseCategory, phrases: [Phrase])] {
+        let grouped = Dictionary(grouping: filteredPhrases, by: \.category)
+        return PhraseCategory.allCases.compactMap { category in
+            guard selectedCategory == nil || selectedCategory == category,
+                  let phrases = grouped[category] else { return nil }
+            return (category, phrases)
         }
-        guard let selectedCategory else { return available }
-        return available.filter { $0 == selectedCategory }
     }
 
     /// My Phrases shows on the unfiltered view and while searching
@@ -79,7 +86,7 @@ struct PhrasesScreen: View {
     }
 
     private var hasNoResults: Bool {
-        visibleCategories.isEmpty && !showsMyPhrases
+        visiblePhrasesByCategory.isEmpty && !showsMyPhrases
     }
 
     private var columns: [GridItem] {
@@ -109,8 +116,8 @@ struct PhrasesScreen: View {
                                 myPhrasesSection
                             }
 
-                            ForEach(visibleCategories, id: \.self) { category in
-                                categorySection(category)
+                            ForEach(visiblePhrasesByCategory, id: \.category) { section in
+                                categorySection(section.category, phrases: section.phrases)
                             }
                         }
                     } header: {
@@ -316,10 +323,8 @@ struct PhrasesScreen: View {
 
     // MARK: - Categories
 
-    private func categorySection(_ category: PhraseCategory) -> some View {
-        let phrases = filteredPhrases.filter { $0.category == category }
-
-        return VStack(alignment: .leading, spacing: 12) {
+    private func categorySection(_ category: PhraseCategory, phrases: [Phrase]) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
             SectionTitle(title: category.title, color: category.cardColor)
 
             LazyVGrid(columns: columns, spacing: 12) {
