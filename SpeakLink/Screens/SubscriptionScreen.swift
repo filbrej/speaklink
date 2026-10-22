@@ -11,6 +11,7 @@ import StoreKit
 struct SubscriptionScreen: View {
     @EnvironmentObject private var store: Store
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @State private var selectedTier: SubscriptionTier = .monthly
     @State private var isPurchasing = false
     @State private var showError = false
@@ -107,7 +108,7 @@ struct SubscriptionScreen: View {
                     )
                 }
             }
-            .padding(.horizontal, 5)
+            .padding(.horizontal, horizontalSizeClass == .regular ? 40 : 5)
         }
     }
     

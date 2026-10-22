@@ -59,17 +59,18 @@ struct IntroScreen: View {
                         detailsView
                             .padding(.top, dynamicVerticalSpacing)
                     }
-                    
-                    Spacer()
-                    
-                    continueButton
-                        .animation(.spring(response: 0.6, dampingFraction: 0.7), value: showContinueButton)
-                        .padding(.bottom, dynamicTypeSize >= .xxLarge ? 30 : 50)
                 }
                 .padding()
             }
             .scrollIndicators(.hidden)
-            .scrollDisabled(dynamicTypeSize < .xLarge)
+            .scrollBounceBehavior(.basedOnSize)
+            .safeAreaInset(edge: .bottom) {
+                continueButton
+                    .animation(.spring(response: 0.6, dampingFraction: 0.7), value: showContinueButton)
+                    .padding(.top, 12)
+                    .padding(.bottom, dynamicTypeSize >= .xxLarge ? 10 : 20)
+                    .background(Color(UIColor.systemBackground))
+            }
         }
         .task {
             await animateSequence()

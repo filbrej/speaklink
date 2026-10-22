@@ -12,6 +12,7 @@ import AVKit
 struct PhrasesScreen: View {
     private let speechManager = SpeechManager()
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @EnvironmentObject private var store: Store
     
     @State private var searchText = ""
@@ -59,8 +60,8 @@ struct PhrasesScreen: View {
     
     private var columns: [GridItem] {
         let minimumSize: CGFloat = dynamicTypeSize >= .xxLarge ? 
-            (UIDevice.isIPad ? 230 : 200) : 
-            (UIDevice.isIPad ? 180 : 150)
+            (horizontalSizeClass == .regular ? 230 : 200) :
+            (horizontalSizeClass == .regular ? 180 : 150)
         return [GridItem(.adaptive(minimum: minimumSize, maximum: dynamicTypeSize >= .xxLarge ? 250 : 200), spacing: dynamicPadding)]
     }
 

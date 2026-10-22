@@ -12,7 +12,7 @@ struct TabsContainerView: View {
         TabView {
             PhrasesScreen()
                 .tabItem {
-                    Label("Quick Speak", systemImage: "bubble.left.and.waveform.fill")
+                    Label("Quick Speak", systemImage: "waveform.circle.fill")
                 }
             
             CustomPhraseEntryScreen()
