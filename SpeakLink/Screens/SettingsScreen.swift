@@ -631,7 +631,10 @@ private struct VoicePickerScreen: View {
     @State private var synthesizer = AVSpeechSynthesizer()
     @State private var speechDelegate: SpeechDelegate?
 
-    private let voices = AVSpeechSynthesisVoice.speechVoices()
+    // Loaded off the main thread when the picker opens: listing voices can block for
+    // seconds, and Settings builds this view at launch
+    @State private var voices: [AVSpeechSynthesisVoice] = []
+    @State private var isLoadingVoices = true
     private let userLanguageCode = Locale.current.language.languageCode?.identifier ?? "en"
 
     private struct VoiceGroup: Identifiable {
@@ -728,9 +731,17 @@ private struct VoicePickerScreen: View {
         .navigationBarTitleDisplayMode(.inline)
         .searchable(text: $searchText, prompt: "Search voices or languages")
         .overlay {
-            if groups.isEmpty && !searchText.isEmpty {
+            if isLoadingVoices {
+                ProgressView("Loading voices…")
+            } else if groups.isEmpty && !searchText.isEmpty {
                 ContentUnavailableView.search(text: searchText)
             }
+        }
+        .task {
+            voices = await Task.detached(priority: .userInitiated) {
+                AVSpeechSynthesisVoice.speechVoices()
+            }.value
+            isLoadingVoices = false
         }
         .sensoryFeedback(.selection, trigger: selectedVoiceIdentifier) { _, _ in hapticsEnabled }
         .onDisappear {
