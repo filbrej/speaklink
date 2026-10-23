@@ -1,0 +1,14 @@
+# Xcode per-user state (window layout, breakpoints, scheme order)
+xcuserdata/
+*.xcuserstate
+
+# Build output
+build/
+DerivedData/
+
+# macOS
+.DS_Store
+
+# Captioned App Store screenshots are regenerated from AppStoreScreenshots/<version>/ with caption.swift
+AppStoreScreenshots/*-captioned/
+AppStoreScreenshots/icon-home-screen.png
