@@ -231,10 +231,9 @@ struct SettingsScreen: View {
                 if voiceLocked {
                     PremiumBadge()
                 } else {
-                    Text(speechPitch, format: .number.precision(.fractionLength(1)))
+                    Text("\(speechPitch, format: .number.precision(.fractionLength(1)))×")
                         .foregroundStyle(.secondary)
                         .monospacedDigit()
-                    + Text("×").foregroundStyle(.secondary)
                 }
             }
 

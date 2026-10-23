@@ -190,8 +190,6 @@ struct PhrasesScreen: View {
                 .labelStyle(.titleAndIcon)
                 .font(.subheadline.weight(.bold))
         }
-        .buttonStyle(.borderedProminent)
-        .buttonBorderShape(.capsule)
         .tint(.red)
         .accessibilityLabel("I need help")
         .accessibilityHint("Repeats \"\(PhraseSpeaker.emergencyText)\" out loud until you stop it")
