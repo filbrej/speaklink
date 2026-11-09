@@ -1,16 +1,8 @@
-//
-//  UserDefaults+Ext.swift
-//  SpeakLink
-//
-//  Created by Filip Brej on 3/13/25.
-//
-
 import Foundation
 
 extension UserDefaults {
 
     func saveFavoritePhrases(_ phrases: Set<Phrase>) {
-        // Store raw values so favorites survive adding or reordering Phrase cases
         set(phrases.map(\.rawValue), forKey: AppStorageKeys.favoritePhraseIDs)
     }
 
@@ -24,8 +16,6 @@ extension UserDefaults {
         return Set(phraseIDs.compactMap(Phrase.init(rawValue:)))
     }
 
-    // Older versions stored favorites as indices into Phrase.allCases.
-    // Convert them once using the current case order, which matches the order they were saved with.
     private func migrateLegacyFavoritePhrases() {
         guard let phraseIndices = array(forKey: AppStorageKeys.legacyFavoritePhraseIndices) as? [Int] else {
             return
@@ -40,8 +30,6 @@ extension UserDefaults {
         removeObject(forKey: AppStorageKeys.legacyFavoritePhraseIndices)
     }
 
-    // MARK: - My Phrases
-
     func loadSavedPhrases() -> [String] {
         stringArray(forKey: AppStorageKeys.savedPhrases) ?? []
     }
@@ -49,8 +37,6 @@ extension UserDefaults {
     func saveSavedPhrases(_ phrases: [String]) {
         set(phrases, forKey: AppStorageKeys.savedPhrases)
     }
-
-    // MARK: - Typed phrase history (most recent first)
 
     func loadPhraseHistory() -> [String] {
         stringArray(forKey: AppStorageKeys.phraseHistory) ?? []

@@ -1,14 +1,5 @@
-//
-//  IntroScreen.swift
-//  SpeakLink
-//
-//  Created by Filip Brej on 3/11/25.
-//
-
 import AVKit
 import SwiftUI
-
-// MARK: - Pages
 
 private enum IntroPage: Int, CaseIterable, Identifiable {
     case welcome, quickSpeak, typeAndDraw, personalize
@@ -55,7 +46,6 @@ private enum IntroPage: Int, CaseIterable, Identifiable {
         }
     }
 
-    /// Small symbols orbiting the hero illustration
     var satellites: [(symbol: String, color: Color)] {
         switch self {
         case .welcome:
@@ -80,13 +70,9 @@ private enum IntroPage: Int, CaseIterable, Identifiable {
     var isLast: Bool { self == IntroPage.allCases.last }
 }
 
-// MARK: - Speech
-
-/// Owns the onboarding's synthesizer and publishes whether it is speaking
 private final class IntroSpeaker: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
     @Published var isSpeaking = false
     private let synthesizer = AVSpeechSynthesizer()
-    // Callbacks for a replaced utterance arrive late, so only the current one may reset the state
     private var currentUtterance: AVSpeechUtterance?
 
     override init() {
@@ -125,8 +111,6 @@ private final class IntroSpeaker: NSObject, ObservableObject, AVSpeechSynthesize
     }
 }
 
-// MARK: - Screen
-
 struct IntroScreen: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -164,8 +148,6 @@ struct IntroScreen: View {
         }
     }
 
-    // MARK: Chrome
-
     private var topBar: some View {
         HStack {
             Spacer()
@@ -202,8 +184,6 @@ struct IntroScreen: View {
         .padding(.top, 8)
         .padding(.bottom, 12)
     }
-
-    // MARK: Pages
 
     private func pageView(for item: IntroPage) -> some View {
         ScrollView {
@@ -376,8 +356,6 @@ struct IntroScreen: View {
         }
     }
 
-    // MARK: Actions
-
     private func toggleSpeech(_ text: String) {
         if speaker.isSpeaking {
             speaker.stop()
@@ -396,17 +374,12 @@ struct IntroScreen: View {
         }
     }
 
-    /// Ends onboarding and goes straight into the app. Pro is offered later, only when
-    /// someone taps a locked feature, so nobody meets a sales screen before their first phrase.
     private func finish() {
         speaker.stop()
         hasSeenIntro = true
     }
 }
 
-// MARK: - Subviews
-
-/// Big gradient disc with a hero symbol and small orbiting category symbols
 private struct HeroIllustration: View {
     let page: IntroPage
     let isActive: Bool
@@ -467,7 +440,6 @@ private struct HeroIllustration: View {
     }
 }
 
-/// Short sample of the phrase categories in their card colors
 private struct CategoryChips: View {
     var body: some View {
         ViewThatFits(in: .horizontal) {
@@ -577,7 +549,6 @@ private struct PageIndicator: View {
     }
 }
 
-/// Puts the icon after the title (e.g. "Continue →")
 private struct TrailingIconLabelStyle: LabelStyle {
     func makeBody(configuration: Configuration) -> some View {
         HStack(spacing: 8) {

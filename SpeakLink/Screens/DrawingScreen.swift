@@ -1,10 +1,3 @@
-//
-//  DrawingScreen.swift
-//  SpeakLink
-//
-//  Created by Filip Brej on 11/20/24.
-//
-
 import SwiftUI
 import PencilKit
 import UniformTypeIdentifiers
@@ -17,7 +10,6 @@ struct DrawingScreen: View {
 
     @StateObject private var canvas = CanvasController()
 
-    // Tool state (Pro values are clamped back to the free set when locked)
     @State private var brush: BrushKind = .pen
     @State private var brushBeforeEraser: BrushKind = .pen
     @State private var inkColor: Color = .black
@@ -31,13 +23,10 @@ struct DrawingScreen: View {
     @State private var canvasSize: CGSize = .zero
     @State private var actionTick = 0
 
-    // MARK: - Derived state
-
     private var toolsLocked: Bool {
         store.isFeatureLocked(.drawingTools)
     }
 
-    /// Free users get `Constants.amountOfFreeDrawings` drawings (counted when a drawing is cleared)
     private var hasReachedDrawingLimit: Bool {
         drawingCount >= Constants.amountOfFreeDrawings && !store.isSubscribed()
     }
@@ -65,8 +54,6 @@ struct DrawingScreen: View {
     private var currentTool: any PKTool {
         effectiveBrush.tool(color: UIColor(effectiveColor), width: effectiveWidth)
     }
-
-    // MARK: - Body
 
     var body: some View {
         NavigationStack {
@@ -98,7 +85,6 @@ struct DrawingScreen: View {
                 }
             }
             .overlay(alignment: .top) {
-                // Only surface the free limit when one drawing is left
                 if !store.isSubscribed() && !hasReachedDrawingLimit && remainingFreeDrawings <= 1 {
                     freeDrawingsChip
                         .padding(.top, 8)
@@ -135,7 +121,6 @@ struct DrawingScreen: View {
             canvas.onPencilTap = toggleEraser
         }
         .onChange(of: paper) { oldValue, newValue in
-            // Keep ink readable when switching between light paper and the dark board
             if newValue == .board, inkColor == .black {
                 inkColor = .white
             } else if oldValue == .board, newValue != .board, inkColor == .white {
@@ -147,8 +132,6 @@ struct DrawingScreen: View {
         .sensoryFeedback(.selection, trigger: paper) { _, _ in hapticsEnabled }
         .sensoryFeedback(.impact(weight: .light), trigger: actionTick) { _, _ in hapticsEnabled }
     }
-
-    // MARK: - Canvas
 
     private var canvasArea: some View {
         CanvasRepresentable(
@@ -208,8 +191,6 @@ struct DrawingScreen: View {
         .buttonStyle(.plain)
         .accessibilityHint("Shows what Pro includes")
     }
-
-    // MARK: - Toolbar
 
     @ToolbarContentBuilder
     private var toolbarContent: some ToolbarContent {
@@ -292,14 +273,11 @@ struct DrawingScreen: View {
         }
     }
 
-    // MARK: - Actions
-
     private func clearCanvas() {
         let hadContent = !canvas.isEmpty
         canvas.clear()
         actionTick += 1
 
-        // A cleared drawing counts as one used free drawing (empty canvases don't count)
         if hadContent && !store.isSubscribed() {
             drawingCount += 1
         }
@@ -319,7 +297,6 @@ struct DrawingScreen: View {
         )
     }
 
-    /// Apple Pencil double-tap toggles the eraser (eraser is free)
     private func toggleEraser() {
         guard !hasReachedDrawingLimit else { return }
         if brush == .eraser {
@@ -330,8 +307,6 @@ struct DrawingScreen: View {
         }
     }
 }
-
-// MARK: - Brushes
 
 private enum BrushKind: String, CaseIterable, Identifiable {
     case pen, marker, pencil, fountainPen, highlighter, eraser
@@ -381,7 +356,6 @@ private enum BrushKind: String, CaseIterable, Identifiable {
         case .fountainPen:
             return PKInkingTool(.fountainPen, color: color, width: width)
         case .highlighter:
-            // Black or white would look muddy, so those highlight in yellow
             let base = color.isBlackOrWhite ? UIColor.systemYellow : color
             return PKInkingTool(.marker, color: base.withAlphaComponent(0.35), width: max(width * 3, 18))
         case .eraser:
@@ -391,7 +365,6 @@ private enum BrushKind: String, CaseIterable, Identifiable {
 }
 
 private extension UIColor {
-    /// True for black or white, whatever color space the color was made in
     var isBlackOrWhite: Bool {
         var red: CGFloat = 0, green: CGFloat = 0, blue: CGFloat = 0, alpha: CGFloat = 0
         guard getRed(&red, green: &green, blue: &blue, alpha: &alpha) else { return false }
@@ -399,8 +372,6 @@ private extension UIColor {
         return isNeutral && (red < 0.05 || red > 0.95)
     }
 }
-
-// MARK: - Paper
 
 private enum PaperStyle: String, CaseIterable, Identifiable {
     case blank, lined, grid, board
@@ -435,7 +406,6 @@ private enum PaperStyle: String, CaseIterable, Identifiable {
         self == .board ? .white.opacity(0.4) : .black.opacity(0.3)
     }
 
-    /// Shared by the on-screen background and image export so both match
     func draw(in context: CGContext, rect: CGRect) {
         context.setFillColor(backgroundColor.cgColor)
         context.fill(rect)
@@ -486,9 +456,6 @@ private struct PaperBackground: View {
     }
 }
 
-// MARK: - Canvas controller
-
-/// Owns the PKCanvasView and a simple snapshot-based undo/redo history
 private final class CanvasController: NSObject, ObservableObject, PKCanvasViewDelegate, UIPencilInteractionDelegate {
     let canvasView = PKCanvasView()
 
@@ -511,7 +478,6 @@ private final class CanvasController: NSObject, ObservableObject, PKCanvasViewDe
         canvasView.isOpaque = false
         canvasView.isScrollEnabled = false
         canvasView.contentInsetAdjustmentBehavior = .never
-        // Keep ink colors literal so black stays black on paper in Dark Mode
         canvasView.overrideUserInterfaceStyle = .light
         canvasView.delegate = self
 
@@ -551,8 +517,6 @@ private final class CanvasController: NSObject, ObservableObject, PKCanvasViewDe
         canRedo = !redoStack.isEmpty
     }
 
-    // MARK: PKCanvasViewDelegate
-
     func canvasViewDrawingDidChange(_ canvasView: PKCanvasView) {
         guard !isApplying else { return }
         undoStack.append(lastDrawing)
@@ -563,8 +527,6 @@ private final class CanvasController: NSObject, ObservableObject, PKCanvasViewDe
         lastDrawing = canvasView.drawing
         refresh()
     }
-
-    // MARK: UIPencilInteractionDelegate
 
     func pencilInteraction(_ interaction: UIPencilInteraction, didReceiveTap tap: UIPencilInteraction.Tap) {
         guard UIPencilInteraction.preferredTapAction != .ignore else { return }
@@ -586,8 +548,6 @@ private struct CanvasRepresentable: UIViewRepresentable {
         uiView.isUserInteractionEnabled = isEnabled
     }
 }
-
-// MARK: - Tool palette
 
 private struct ToolPalette: View {
     @Binding var brush: BrushKind
@@ -628,8 +588,6 @@ private struct ToolPalette: View {
         .modifier(FloatingPanelBackground())
         .animation(.spring(duration: 0.3), value: showOptions)
     }
-
-    // MARK: Tools
 
     private var toolRow: some View {
         HStack(spacing: 4) {
@@ -695,8 +653,6 @@ private struct ToolPalette: View {
         .accessibilityHint(isLocked ? "Shows what Pro includes" : "")
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
-
-    // MARK: Options
 
     private var optionsPanel: some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -843,7 +799,6 @@ private struct ToolPalette: View {
     }
 }
 
-/// Tiny lock marker for locked items that are too small for a full PremiumBadge
 private struct MiniCrown: View {
     var body: some View {
         Image(systemName: "lock.fill")
@@ -855,7 +810,6 @@ private struct MiniCrown: View {
     }
 }
 
-/// Liquid Glass on iOS 26, material card before that
 private struct FloatingPanelBackground: ViewModifier {
     func body(content: Content) -> some View {
         let shape = RoundedRectangle(cornerRadius: Theme.cornerRadius, style: .continuous)
@@ -870,8 +824,6 @@ private struct FloatingPanelBackground: ViewModifier {
         }
     }
 }
-
-// MARK: - Limit reached
 
 private struct LimitReachedCard: View {
     let onUpgrade: () -> Void
@@ -906,8 +858,6 @@ private struct LimitReachedCard: View {
     }
 }
 
-// MARK: - Show mode
-
 private struct PresentedDrawing: Identifiable {
     let id = UUID()
     let image: UIImage
@@ -915,7 +865,6 @@ private struct PresentedDrawing: Identifiable {
     let isDark: Bool
 }
 
-/// Full-screen view for holding the device up to show someone
 private struct PresentationView: View {
     let drawing: PresentedDrawing
     @Environment(\.dismiss) private var dismiss
@@ -983,10 +932,7 @@ private struct PresentationView: View {
     }
 }
 
-// MARK: - Export
-
 private enum DrawingRenderer {
-    /// Renders the drawing on its paper. `cropToContent` frames just the strokes (for Show mode).
     static func image(drawing: PKDrawing, paper: PaperStyle, canvasSize: CGSize, cropToContent: Bool) -> UIImage {
         let contentBounds = drawing.bounds
         var rect: CGRect
@@ -1011,7 +957,6 @@ private enum DrawingRenderer {
         return renderer.image { context in
             paper.draw(in: context.cgContext, rect: rect)
 
-            // Render ink in light appearance so colors match what was drawn
             var ink = UIImage()
             UITraitCollection(userInterfaceStyle: .light).performAsCurrent {
                 ink = drawing.image(from: rect, scale: format.scale)
@@ -1021,7 +966,6 @@ private enum DrawingRenderer {
     }
 }
 
-/// Lazily renders a PNG only when the user actually shares
 private struct DrawingExport: Transferable {
     let drawing: PKDrawing
     let paper: PaperStyle

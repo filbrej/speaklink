@@ -1,23 +1,14 @@
-//
-//  Phrases.swift
-//  SpeakLink
-//
-//  Created by Filip Brej on 7/16/23.
-//
-
 import Foundation
 
 enum Phrase: String, CaseIterable {
-    
-    // Greetings
+
     case hello
     case goodbye
     case goodMorning
     case goodNight
     case goodAfternoon
     case goodDay
-    
-    // Feeling
+
     case happy
     case mad
     case sad
@@ -31,8 +22,7 @@ enum Phrase: String, CaseIterable {
     case hurt
     case pain
     case sick
-    
-    // Request
+
     case bathroom
     case medicine
     case nurse
@@ -66,8 +56,7 @@ enum Phrase: String, CaseIterable {
     case heat
     case sayAgain
     case stop
-    
-    // Question
+
     case who
     case what
     case when
@@ -75,8 +64,7 @@ enum Phrase: String, CaseIterable {
     case why
     case how
     case really
-    
-    // Response
+
     case yes
     case no
     case thankYou
@@ -95,7 +83,7 @@ enum Phrase: String, CaseIterable {
     case justRight
     case awake
     case finished
-    
+
     var category: PhraseCategory {
         switch self {
         case .hello,
@@ -157,7 +145,7 @@ enum Phrase: String, CaseIterable {
                 .why,
                 .how,
                 .really: return .question
-            
+
             case .yes,
                 .no,
                 .thankYou,
@@ -178,7 +166,7 @@ enum Phrase: String, CaseIterable {
                 .finished: return .response
         }
     }
-    
+
     var displayText: String {
         switch self {
         case .hello: return "Hello"
@@ -260,7 +248,7 @@ enum Phrase: String, CaseIterable {
         case .finished: return "I'm finished"
         }
     }
-    
+
     var textToSpeak: String {
         switch self {
         case .hello: return "Hello"

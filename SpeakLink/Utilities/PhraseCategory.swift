@@ -1,15 +1,8 @@
-//
-//  PhraseCategory.swift
-//  SpeakLink
-//
-//  Created by Filip Brej on 7/16/23.
-//
-
 import SwiftUI
 
 enum PhraseCategory: CaseIterable {
     case greeting, request, question, feeling, response
-    
+
     var title: String {
         switch self {
         case .greeting: "Greetings"
@@ -19,7 +12,7 @@ enum PhraseCategory: CaseIterable {
         case .response: "Responses"
         }
     }
-    
+
     var phrases: [Phrase] {
         switch self {
         case .greeting:
@@ -116,9 +109,7 @@ enum PhraseCategory: CaseIterable {
             ]
         }
     }
-    
-    // Muted hues: distinct enough to color-code categories, soft enough not to overwhelm.
-    // Screens use these as accents and light tints, not as full-strength fills.
+
     var cardColor: Color {
         switch self {
         case .greeting: Color(red: 0.36, green: 0.62, blue: 0.50)
@@ -143,7 +134,6 @@ enum PhraseTileSize: Int, CaseIterable, Identifiable {
         }
     }
 
-    // Minimum tile width used by adaptive grids
     var minimumWidth: CGFloat {
         switch self {
         case .compact: 110

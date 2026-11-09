@@ -1,10 +1,3 @@
-//
-//  TabContainerView.swift
-//  SpeakLink
-//
-//  Created by Filip Brej on 1/23/23.
-//
-
 import SwiftUI
 
 struct TabsContainerView: View {
@@ -14,17 +7,17 @@ struct TabsContainerView: View {
                 .tabItem {
                     Label("Quick Speak", systemImage: "waveform.circle.fill")
                 }
-            
+
             CustomPhraseEntryScreen()
                 .tabItem {
                     Label("Type", systemImage: "keyboard.fill")
                 }
-            
+
             DrawingScreen()
                 .tabItem {
                     Label("Draw", systemImage: "pencil.tip.crop.circle")
                 }
-            
+
             SettingsScreen()
                 .tabItem {
                     Label("Settings", systemImage: "gearshape.fill")

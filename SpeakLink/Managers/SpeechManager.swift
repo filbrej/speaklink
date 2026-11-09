@@ -1,18 +1,9 @@
-//
-//  SpeechManager.swift
-//  SpeakLink
-//
-//  Created by Filip Brej on 12/6/23.
-//
-
 import AVKit
 import SwiftUI
 
 final class SpeechManager {
     @AppStorage(AppStorageKeys.speechSpeed) var speechSpeed = 0.5
 
-    /// Builds an utterance using the user's speed, and their chosen voice and pitch when
-    /// `allowCustomVoice` is true (pass `!store.isFeatureLocked(.voiceCustomization)`).
     static func utterance(for text: String, allowCustomVoice: Bool) -> AVSpeechUtterance {
         let defaults = UserDefaults.standard
         let utterance = AVSpeechUtterance(string: text)

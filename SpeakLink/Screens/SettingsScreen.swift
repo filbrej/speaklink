@@ -1,10 +1,3 @@
-//
-//  SettingsScreen.swift
-//  SpeakLink
-//
-//  Created by Filip Brej on 12/5/23.
-//
-
 import SwiftUI
 import AVKit
 import StoreKit
@@ -40,7 +33,6 @@ struct SettingsScreen: View {
         store.isFeatureLocked(.voiceCustomization)
     }
 
-    // MARK: - View
     var body: some View {
         NavigationStack {
             List {
@@ -96,7 +88,6 @@ struct SettingsScreen: View {
         }
     }
 
-    // MARK: - Membership
     private var membershipSection: some View {
         Section {
             if store.isSubscribed() {
@@ -132,10 +123,8 @@ struct SettingsScreen: View {
         }
     }
 
-    // MARK: - Voice
     private var voiceSection: some View {
         Section {
-            // Speed is free for everyone
             VStack(alignment: .leading, spacing: 12) {
                 HStack {
                     SettingsIcon(systemName: "speedometer", color: Theme.accent)
@@ -164,7 +153,6 @@ struct SettingsScreen: View {
             }
             .padding(.vertical, 6)
 
-            // Voice picker (Pro)
             Button {
                 if voiceLocked {
                     showVoiceUpsell = true
@@ -194,10 +182,8 @@ struct SettingsScreen: View {
             .accessibilityValue(voiceLocked ? "Locked" : currentVoiceName)
             .accessibilityHint(voiceLocked ? "Premium feature. Opens upgrade options." : "Choose the voice used to speak phrases")
 
-            // Pitch (Pro)
             pitchRow
 
-            // Preview
             Button {
                 togglePreview()
             } label: {
@@ -257,7 +243,6 @@ struct SettingsScreen: View {
         .padding(.vertical, 6)
         .contentShape(Rectangle())
         .overlay {
-            // Tapping anywhere on the locked row opens the upsell
             if voiceLocked {
                 Button {
                     showVoiceUpsell = true
@@ -279,7 +264,6 @@ struct SettingsScreen: View {
         return voice.name
     }
 
-    // MARK: - Display
     private var displaySection: some View {
         Section("Display") {
             Picker(selection: $selectedAppearance) {
@@ -324,7 +308,6 @@ struct SettingsScreen: View {
         }
     }
 
-    // MARK: - Data
     private var dataSection: some View {
         Section {
             Button(role: .destructive) {
@@ -351,7 +334,6 @@ struct SettingsScreen: View {
         }
     }
 
-    // MARK: - About
     private var aboutSection: some View {
         Section {
             Button {
@@ -423,7 +405,6 @@ struct SettingsScreen: View {
         return "\(version) (\(build))"
     }
 
-    // MARK: - Functions
     private func refreshHistoryCount() {
         historyCount = UserDefaults.standard.loadPhraseHistory().count
     }
@@ -468,9 +449,6 @@ struct SettingsScreen: View {
     }
 }
 
-// MARK: - Settings icon
-
-/// Rounded square icon tile used at the start of each row, like the iOS Settings app
 private struct SettingsIcon: View {
     let systemName: String
     let color: Color
@@ -488,9 +466,6 @@ private struct SettingsIcon: View {
     }
 }
 
-// MARK: - Membership cards
-
-/// Shown to free users at the top of Settings: an ordinary row, not a banner
 private struct ProUpsellRow: View {
     let onSeePlans: () -> Void
 
@@ -523,7 +498,6 @@ private struct ProUpsellRow: View {
     }
 }
 
-/// Shown to subscribers and lifetime owners
 private struct ProStatusCard: View {
     @EnvironmentObject private var store: Store
 
@@ -531,7 +505,6 @@ private struct ProStatusCard: View {
     let status: Store.SubscriptionStatus
     let onManage: () -> Void
 
-    /// nil until StoreKit tells us whether the subscription will renew
     @State private var willAutoRenew: Bool?
 
     private var detailText: String {
@@ -577,7 +550,6 @@ private struct ProStatusCard: View {
             }
             .accessibilityElement(children: .combine)
 
-            // Lifetime owners without a subscription have nothing to manage
             if !hasLifetimeAccess || activeTier != nil {
                 Button(action: onManage) {
                     Label("Manage Subscription", systemImage: "creditcard")
@@ -604,7 +576,6 @@ private struct ProStatusCard: View {
             return
         }
 
-        // Any verified status for the active product that will renew counts
         let renewalInfos = statuses.compactMap { status -> Product.SubscriptionInfo.RenewalInfo? in
             if case let .verified(info) = status.renewalInfo { return info }
             return nil
@@ -617,8 +588,6 @@ private struct ProStatusCard: View {
     }
 }
 
-// MARK: - Voice picker (Pro)
-
 private struct VoicePickerScreen: View {
     @EnvironmentObject private var store: Store
     @AppStorage(AppStorageKeys.selectedVoiceIdentifier) private var selectedVoiceIdentifier = ""
@@ -630,8 +599,6 @@ private struct VoicePickerScreen: View {
     @State private var synthesizer = AVSpeechSynthesizer()
     @State private var speechDelegate: SpeechDelegate?
 
-    // Loaded off the main thread when the picker opens: listing voices can block for
-    // seconds, and Settings builds this view at launch
     @State private var voices: [AVSpeechSynthesisVoice] = []
     @State private var isLoadingVoices = true
     private let userLanguageCode = Locale.current.language.languageCode?.identifier ?? "en"
@@ -642,7 +609,6 @@ private struct VoicePickerScreen: View {
         let voices: [AVSpeechSynthesisVoice]
     }
 
-    /// Voices grouped by language/region, the user's language first
     private var groups: [VoiceGroup] {
         let query = searchText.trimmingCharacters(in: .whitespaces).lowercased()
 
@@ -672,7 +638,6 @@ private struct VoicePickerScreen: View {
                 let lhsUser = lhs.id.hasPrefix(userLanguageCode)
                 let rhsUser = rhs.id.hasPrefix(userLanguageCode)
                 if lhsUser != rhsUser { return lhsUser }
-                // The user's exact region comes first within their language
                 if lhsUser, rhsUser {
                     let current = Locale.current.identifier(.bcp47)
                     if lhs.id == current { return true }
@@ -799,7 +764,6 @@ private struct VoicePickerScreen: View {
     private func preview(identifier: String) {
         synthesizer.stopSpeaking(at: .immediate)
 
-        // The selection is saved first, so the shared builder picks it up along with speed and pitch
         let utterance = SpeechManager.utterance(
             for: "Hello, this is how I will sound.",
             allowCustomVoice: !store.isFeatureLocked(.voiceCustomization)
@@ -820,7 +784,6 @@ private struct VoicePickerScreen: View {
     }
 }
 
-/// Small capsule showing a voice's quality level
 private struct QualityTag: View {
     let quality: AVSpeechSynthesisVoiceQuality
 

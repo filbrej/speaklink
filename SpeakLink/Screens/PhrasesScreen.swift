@@ -1,10 +1,3 @@
-//
-//  PhrasesScreen.swift
-//  SpeakLink
-//
-//  Created by Filip Brej on 1/22/23.
-//
-
 import SwiftUI
 import TipKit
 import AVKit
@@ -31,8 +24,6 @@ struct PhrasesScreen: View {
     @State private var favoriteFeedback = 0
 
     private let phraseTip = PhraseButtonTip()
-
-    // MARK: - Derived data
 
     private var tileSize: PhraseTileSize {
         PhraseTileSize(rawValue: tileSizeRaw) ?? .regular
@@ -70,7 +61,6 @@ struct PhrasesScreen: View {
         return savedPhrases.filter { $0.localizedStandardContains(query) }
     }
 
-    /// Filtered phrases for each category that has any, honoring the chip selection
     private var visiblePhrasesByCategory: [(category: PhraseCategory, phrases: [Phrase])] {
         let grouped = Dictionary(grouping: filteredPhrases, by: \.category)
         return PhraseCategory.allCases.compactMap { category in
@@ -80,7 +70,6 @@ struct PhrasesScreen: View {
         }
     }
 
-    /// My Phrases shows on the unfiltered view and while searching
     private var showsMyPhrases: Bool {
         !showingFavoritesOnly && selectedCategory == nil && (!isSearching || !filteredSavedPhrases.isEmpty)
     }
@@ -98,8 +87,6 @@ struct PhrasesScreen: View {
     private var allowCustomVoice: Bool {
         !store.isFeatureLocked(.voiceCustomization)
     }
-
-    // MARK: - Body
 
     var body: some View {
         NavigationStack {
@@ -180,8 +167,6 @@ struct PhrasesScreen: View {
         }
     }
 
-    // MARK: - Header
-
     private var helpButton: some View {
         Button {
             speaker.startEmergency(allowCustomVoice: allowCustomVoice)
@@ -248,8 +233,6 @@ struct PhrasesScreen: View {
         .sensoryFeedback(.selection, trigger: showingFavoritesOnly) { _, _ in hapticsEnabled }
     }
 
-    // MARK: - My Phrases
-
     private var myPhrasesSection: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .firstTextBaseline) {
@@ -257,7 +240,6 @@ struct PhrasesScreen: View {
 
                 Spacer()
 
-                // Only mention the free limit once it matters
                 if !store.isSubscribed() && !savedPhrases.isEmpty {
                     Button {
                         upsellFeature = .savedPhrases
@@ -319,8 +301,6 @@ struct PhrasesScreen: View {
         }
     }
 
-    // MARK: - Categories
-
     private func categorySection(_ category: PhraseCategory, phrases: [Phrase]) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             SectionTitle(title: category.title, color: category.cardColor)
@@ -367,8 +347,6 @@ struct PhrasesScreen: View {
         .padding(.top, 40)
     }
 
-    // MARK: - Actions
-
     private func reloadStoredPhrases() {
         favoritePhrases = UserDefaults.standard.loadFavoritePhrases()
         savedPhrases = UserDefaults.standard.loadSavedPhrases()
@@ -382,7 +360,6 @@ struct PhrasesScreen: View {
 
     private func toggleCategory(_ category: PhraseCategory) {
         withAnimation(.spring(duration: 0.3)) {
-            // One category at a time; tapping the selected one again shows all
             selectedCategory = selectedCategory == category ? nil : category
         }
     }
@@ -415,9 +392,6 @@ struct PhrasesScreen: View {
     }
 }
 
-// MARK: - Speech
-
-/// Owns the screen's synthesizer, tracks what is speaking and runs the repeating help call.
 @MainActor
 private final class PhraseSpeaker: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
     enum Item: Hashable {
@@ -442,7 +416,6 @@ private final class PhraseSpeaker: NSObject, ObservableObject, AVSpeechSynthesiz
         synthesizer.delegate = self
     }
 
-    /// Speaks `text`. Tapping the item that is already speaking stops it.
     func speak(_ text: String, as item: Item, allowCustomVoice: Bool) {
         if isEmergencyActive { stopEmergency() }
 
@@ -464,8 +437,6 @@ private final class PhraseSpeaker: NSObject, ObservableObject, AVSpeechSynthesiz
         withAnimation(.spring(duration: 0.3)) { speaking = nil }
     }
 
-    // MARK: Emergency
-
     func startEmergency(allowCustomVoice: Bool) {
         guard !isEmergencyActive else { return }
         self.allowCustomVoice = allowCustomVoice
@@ -473,7 +444,6 @@ private final class PhraseSpeaker: NSObject, ObservableObject, AVSpeechSynthesiz
         isEmergencyActive = true
         UIApplication.shared.isIdleTimerDisabled = true
 
-        // Play through the silent switch and over other audio so people nearby hear it
         try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio, options: [.duckOthers])
         try? AVAudioSession.sharedInstance().setActive(true)
 
@@ -533,8 +503,6 @@ private struct ShownText: Identifiable {
     let text: String
 }
 
-// MARK: - Section title
-
 private struct SectionTitle: View {
     let title: String
     let color: Color
@@ -552,8 +520,6 @@ private struct SectionTitle: View {
         .accessibilityAddTraits(.isHeader)
     }
 }
-
-// MARK: - Filter chip
 
 private struct FilterChip: View {
     let title: String
@@ -602,8 +568,6 @@ private struct FilterChip: View {
     }
 }
 
-// MARK: - Phrase tile
-
 private struct PhraseTile: View {
     let phrase: Phrase
     let tileSize: PhraseTileSize
@@ -637,7 +601,7 @@ private struct PhraseTile: View {
         Button(action: speakAction) {
             VStack(alignment: .leading, spacing: 8) {
                 SpeakingIndicator(isSpeaking: isSpeaking, color: phrase.category.cardColor)
-                    .padding(.trailing, 40) // room for the star
+                    .padding(.trailing, 40)
 
                 Spacer(minLength: 4)
 
@@ -708,7 +672,6 @@ private struct PhraseTile: View {
     }
 }
 
-/// Small waveform badge on each tile that animates while the phrase is spoken
 private struct SpeakingIndicator: View {
     let isSpeaking: Bool
     let color: Color
@@ -740,8 +703,6 @@ private struct TilePressStyle: ButtonStyle {
             .animation(.spring(duration: 0.2), value: configuration.isPressed)
     }
 }
-
-// MARK: - My Phrases rows
 
 private struct SavedPhraseRow: View {
     let text: String
@@ -807,9 +768,6 @@ private struct MyPhrasesEmptyCard: View {
     }
 }
 
-// MARK: - Show mode
-
-/// Shows a phrase in huge text so someone can read it in a noisy room
 private struct ShowModeView: View {
     let text: String
     let speakAction: () -> Void
@@ -861,9 +819,6 @@ private struct ShowModeView: View {
     }
 }
 
-// MARK: - Emergency
-
-/// Full-screen alert state shown while the help call repeats
 private struct EmergencyView: View {
     let stopAction: () -> Void
 

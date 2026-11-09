@@ -1,5 +1,3 @@
-// Renders captioned App Store screenshots: headline + subline above a framed screenshot.
-// usage: swiftc caption.swift -o caption && ./caption <inputDir> <outputDir> [width height]
 import AppKit
 
 struct Slide {
@@ -9,7 +7,6 @@ struct Slide {
     let subline: String
 }
 
-// Order puts the most distinctive features first; search results show the first few
 let slides: [Slide] = [
     Slide(file: "01-quick-speak.png", output: "01-quick-speak.png",
           headline: "Speak with one tap",
@@ -31,7 +28,6 @@ let slides: [Slide] = [
           subline: "Adjust speed, voice and tile size"),
 ]
 
-// App palette: light sage background, the app's sage green for headlines
 let background = NSColor(red: 0.91, green: 0.95, blue: 0.93, alpha: 1)
 let headlineColor = NSColor(red: 0.20, green: 0.40, blue: 0.31, alpha: 1)
 let sublineColor = NSColor(red: 0.30, green: 0.36, blue: 0.33, alpha: 1)
@@ -50,7 +46,6 @@ func render(_ slide: Slide, inputDir: String, outputDir: String, outputSize: NSS
         throw NSError(domain: "caption", code: 1, userInfo: [NSLocalizedDescriptionKey: "Missing \(slide.file)"])
     }
 
-    // Output matches the source pixel size unless a size is given; the screenshot is scaled to fit
     let sourceWidth = CGFloat(shotRep.pixelsWide)
     let sourceHeight = CGFloat(shotRep.pixelsHigh)
     let width = outputSize?.width ?? sourceWidth
@@ -59,7 +54,6 @@ func render(_ slide: Slide, inputDir: String, outputDir: String, outputSize: NSS
 
     guard let rep = NSBitmapImageRep(
         bitmapDataPlanes: nil, pixelsWide: Int(width), pixelsHigh: Int(height),
-        // 32-bit pixels with an unused byte: opaque output that Core Graphics can draw into
         bitsPerSample: 8, samplesPerPixel: 3, hasAlpha: false, isPlanar: false,
         colorSpaceName: .deviceRGB, bytesPerRow: Int(width) * 4, bitsPerPixel: 32
     ) else { return }
@@ -72,7 +66,6 @@ func render(_ slide: Slide, inputDir: String, outputDir: String, outputSize: NSS
     background.setFill()
     NSRect(x: 0, y: 0, width: width, height: height).fill()
 
-    // Text block at the top (AppKit's origin is bottom-left)
     let side = width * 0.08
     let headlineSize = width * (isPad ? 0.062 : 0.088)
     let sublineSize = width * (isPad ? 0.030 : 0.044)
@@ -106,7 +99,6 @@ func render(_ slide: Slide, inputDir: String, outputDir: String, outputSize: NSS
     subline.draw(with: NSRect(x: side, y: sublineTop - sublineHeight, width: textWidth, height: sublineHeight),
                  options: [.usesLineFragmentOrigin])
 
-    // Framed screenshot fills the space below the text, keeping its aspect ratio
     let textBottom = sublineTop - sublineHeight
     let gap = height * 0.04
     let bottomMargin = height * 0.04
@@ -123,7 +115,6 @@ func render(_ slide: Slide, inputDir: String, outputDir: String, outputSize: NSS
     let frameRect = shotRect.insetBy(dx: -bezel, dy: -bezel)
     let framePath = NSBezierPath(roundedRect: frameRect, xRadius: corner + bezel, yRadius: corner + bezel)
 
-    // Soft shadow and a dark device bezel
     NSGraphicsContext.saveGraphicsState()
     let shadow = NSShadow()
     shadow.shadowColor = NSColor.black.withAlphaComponent(0.18)

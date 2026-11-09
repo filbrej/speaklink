@@ -1,10 +1,3 @@
-//
-//  SubscriptionScreen.swift
-//  SpeakLink
-//
-//  Created by Filip Brej
-//
-
 import SwiftUI
 import StoreKit
 
@@ -18,10 +11,8 @@ struct SubscriptionScreen: View {
     @State private var errorMessage = ""
     @State private var loadFailed = false
     @State private var isRetrying = false
-    // Product IDs whose introductory offer this user can still redeem
     @State private var introEligibleIDs: Set<String> = []
 
-    // Add a callback for successful subscription
     var onSubscribe: (() -> Void)?
 
     private let maxContentWidth: CGFloat = 560
@@ -64,8 +55,6 @@ struct SubscriptionScreen: View {
         }
     }
 
-    // MARK: - Close
-
     private var closeButton: some View {
         Button {
             dismiss()
@@ -82,8 +71,6 @@ struct SubscriptionScreen: View {
         .accessibilityHint("Closes SpeakLink Pro without purchasing")
     }
 
-    // MARK: - Benefits
-
     private var benefitsSection: some View {
         VStack(alignment: .leading, spacing: Theme.spacing) {
             SectionTitle("Everything in Pro")
@@ -97,8 +84,6 @@ struct SubscriptionScreen: View {
             .cardStyle()
         }
     }
-
-    // MARK: - Plans
 
     @ViewBuilder
     private var planSection: some View {
@@ -173,8 +158,6 @@ struct SubscriptionScreen: View {
         .cardStyle(padding: 24)
     }
 
-    // MARK: - Sticky bottom bar
-
     private var bottomBar: some View {
         VStack(spacing: 10) {
             Button {
@@ -225,9 +208,6 @@ struct SubscriptionScreen: View {
         .overlay(alignment: .top) { Divider() }
     }
 
-    // MARK: - Pricing helpers
-
-    /// Lifetime last, yearly first so the recommended plan leads
     private var availableTiers: [SubscriptionTier] {
         [.yearly, .monthly, .lifetime].filter { store.getProductForTier($0) != nil }
     }
@@ -236,7 +216,6 @@ struct SubscriptionScreen: View {
         store.getProductForTier(selectedTier)
     }
 
-    /// Whole-number savings of yearly vs paying monthly for 12 months
     private var yearlySavingsPercent: Int? {
         guard let yearly = store.getProductForTier(.yearly),
               let monthly = store.getProductForTier(.monthly),
@@ -278,7 +257,6 @@ struct SubscriptionScreen: View {
         return selectedTier == .lifetime ? "Unlock Lifetime Access" : "Continue"
     }
 
-    /// Plain-language billing terms for the selected plan (App Store 3.1.2)
     private var renewalText: String? {
         guard let product = selectedProduct else { return nil }
         guard let unit = selectedTier.billingUnit else {
@@ -295,9 +273,6 @@ struct SubscriptionScreen: View {
         return "Renews at \(price) until canceled. Cancel anytime in Settings at least 24 hours before renewal."
     }
 
-    // MARK: - Actions
-
-    /// Falls back to the first plan on sale when the preferred one didn't load
     private func selectAvailableTierIfNeeded() {
         guard selectedProduct == nil, let firstTier = availableTiers.first else { return }
         selectedTier = firstTier
@@ -315,7 +290,6 @@ struct SubscriptionScreen: View {
         introEligibleIDs = eligible
     }
 
-    /// Show the error state if the store still has no products after a short wait
     private func waitForProducts() async {
         guard store.products.isEmpty else { return }
         try? await Task.sleep(for: .seconds(8))
@@ -341,7 +315,6 @@ struct SubscriptionScreen: View {
         do {
             try await store.purchase(product)
             isPurchasing = false
-            // Cancelled or pending purchases leave the paywall open
             if store.isSubscribed() {
                 onSubscribe?()
                 dismiss()
@@ -369,8 +342,6 @@ struct SubscriptionScreen: View {
         }
     }
 }
-
-// MARK: - Hero
 
 private struct HeroHeader: View {
     var body: some View {
@@ -414,8 +385,6 @@ private struct SectionTitle: View {
     }
 }
 
-// MARK: - Benefits
-
 private struct BenefitRow: View {
     let feature: PremiumFeature
 
@@ -440,8 +409,6 @@ private struct BenefitRow: View {
         .accessibilityElement(children: .combine)
     }
 }
-
-// MARK: - Free vs Pro
 
 private struct ComparisonTable: View {
     private enum Value {
@@ -534,8 +501,6 @@ private struct ComparisonTable: View {
         }
     }
 }
-
-// MARK: - Plan card
 
 private struct PlanCard: View {
     let tier: SubscriptionTier
@@ -637,10 +602,7 @@ private struct PlanCard: View {
     }
 }
 
-// MARK: - Helpers
-
 private extension SubscriptionTier {
-    /// Unit used in "price/unit" copy, nil for one-time purchases
     var billingUnit: String? {
         switch self {
         case .monthly: "month"
@@ -651,7 +613,6 @@ private extension SubscriptionTier {
 }
 
 private extension Product.SubscriptionPeriod {
-    /// "1 week", "3 days", "1 month"
     var readableLength: String {
         let unitName: String
         switch unit {

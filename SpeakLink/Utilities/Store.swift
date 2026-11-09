@@ -1,10 +1,3 @@
-//
-//  Store.swift
-//  SpeakLink
-//
-//  Created by Filip Brej on 1/22/24.
-//
-
 import Foundation
 import StoreKit
 
@@ -12,7 +5,7 @@ enum SubscriptionTier: String, CaseIterable {
     case monthly = "com.filipbrej.speaklink.monthly"
     case yearly = "com.filipbrej.speaklink.yearly"
     case lifetime = "com.filipbrej.speaklink.lifetimeAccess"
-    
+
     var displayName: String {
         switch self {
         case .monthly: return "Monthly"
@@ -20,7 +13,7 @@ enum SubscriptionTier: String, CaseIterable {
         case .lifetime: return "Lifetime"
         }
     }
-    
+
     var duration: String {
         switch self {
         case .monthly: return "per month"
@@ -36,7 +29,7 @@ enum PremiumFeature: CaseIterable {
     case favorites
     case savedPhrases
     case voiceCustomization
-    
+
     var iconName: String {
         switch self {
         case .unlimitedCustomPhrases:
@@ -51,7 +44,7 @@ enum PremiumFeature: CaseIterable {
             "person.wave.2.fill"
         }
     }
-    
+
     var title: String {
         switch self {
         case .unlimitedCustomPhrases: "Unlimited Typed Phrases"
@@ -61,7 +54,7 @@ enum PremiumFeature: CaseIterable {
         case .voiceCustomization: "Choose Your Voice"
         }
     }
-    
+
     var description: String {
         switch self {
         case .unlimitedCustomPhrases:
@@ -80,28 +73,27 @@ enum PremiumFeature: CaseIterable {
 
 @MainActor
 final class Store: ObservableObject {
-    
+
     private var productIds: [String] = SubscriptionTier.allCases.map { $0.rawValue }
-    
+
     @Published private(set) var products: [Product] = []
     @Published private(set) var activeTransactions = Set<Transaction>()
     @Published private(set) var subscriptionStatus: SubscriptionStatus = .notSubscribed
     @Published private(set) var hasLifetimeAccess = false
-    
+
     enum SubscriptionStatus {
         case notSubscribed
         case subscribed(expirationDate: Date, tier: SubscriptionTier)
     }
-        
+
     private var updates: Task<Void, Never>?
 
-    init() { 
+    init() {
         updates = Task {
             for await update in Transaction.updates {
                 if let transaction = try? update.payloadValue {
                     await transaction.finish()
                 }
-                // Covers purchases from other devices, renewals and refunds
                 await fetchActiveTransactions()
             }
         }
@@ -111,24 +103,24 @@ final class Store: ObservableObject {
             await fetchActiveTransactions()
         }
     }
-    
+
     deinit {
         updates?.cancel()
     }
-    
+
     func fetchActiveTransactions() async {
         var activeTransactions: Set<Transaction> = []
-        
+
         for await entitlement in Transaction.currentEntitlements {
             if let transaction = try? entitlement.payloadValue {
                 activeTransactions.insert(transaction)
             }
         }
-        
+
         self.activeTransactions = activeTransactions
         await updateSubscriptionStatus()
     }
-    
+
     func fetchProducts() async {
         do {
             let products = try await Product.products(for: productIds)
@@ -137,10 +129,10 @@ final class Store: ObservableObject {
             products = []
         }
     }
-    
+
     func purchase(_ product: Product) async throws {
         let result = try await product.purchase()
-        
+
         switch result {
         case .success(let verificationResult):
             if let transaction = try? verificationResult.payloadValue {
@@ -153,7 +145,7 @@ final class Store: ObservableObject {
             break
         }
     }
-    
+
     func updateSubscriptionStatus() async {
         var latestExpirationDate: Date?
         var currentTier: SubscriptionTier?
@@ -166,31 +158,29 @@ final class Store: ObservableObject {
                 foundLifetime = true
                 continue
             }
-            
-            // Check if this transaction corresponds to a subscription tier
+
             guard let tier = SubscriptionTier.allCases.first(where: { $0.rawValue == transaction.productID }) else { continue }
-            
+
             guard let expirationDate = transaction.expirationDate, expirationDate > Date() else { continue }
-            
+
             if latestExpirationDate == nil || expirationDate > latestExpirationDate! {
                 latestExpirationDate = expirationDate
                 currentTier = tier
             }
         }
-        
+
         if let expirationDate = latestExpirationDate, let tier = currentTier {
             self.subscriptionStatus = .subscribed(expirationDate: expirationDate, tier: tier)
         } else {
             self.subscriptionStatus = .notSubscribed
         }
 
-        // Recomputed every time so a refunded lifetime purchase is re-locked
         hasLifetimeAccess = foundLifetime
     }
-    
+
     func isSubscribed() -> Bool {
         guard !hasLifetimeAccess else { return true }
-        
+
         switch subscriptionStatus {
         case .notSubscribed:
             return false
@@ -198,11 +188,11 @@ final class Store: ObservableObject {
             return true
         }
     }
-    
+
     func getProductForTier(_ tier: SubscriptionTier) -> Product? {
         return products.first { $0.id == tier.rawValue }
     }
-    
+
     func restorePurchases() async {
         do {
             try await AppStore.sync()
@@ -211,26 +201,22 @@ final class Store: ObservableObject {
             print("Failed to restore purchases: \(error)")
         }
     }
-    
-    // Checks if a premium feature is locked based on subscription status and usage limits
+
     func isFeatureLocked(_ feature: PremiumFeature) -> Bool {
         switch feature {
         case .unlimitedCustomPhrases:
             guard !isSubscribed() else { return false }
-            
-            // Check if user has reached the daily limit
+
             let usedToday = UserDefaults.standard.integer(forKey: AppStorageKeys.customPhrasesUsedToday)
             let lastUsageDate = UserDefaults.standard.object(forKey: AppStorageKeys.lastCustomPhraseDate) as? Date ?? Date.distantPast
-            
-            // Reset counter if it's a new day
+
             let isNewDay = !Calendar.current.isDateInToday(lastUsageDate)
 
             if isNewDay {
                 UserDefaults.standard.set(0, forKey: AppStorageKeys.customPhrasesUsedToday)
                 return false
             }
-            
-            // Free users get Constants.amountOfFreePhrases custom phrases per day
+
             return usedToday >= Constants.amountOfFreePhrases
         case .drawingTools:
             return !isSubscribed()
@@ -243,14 +229,13 @@ final class Store: ObservableObject {
             return !isSubscribed()
         }
     }
-    
-    // Free typed phrases left today, or nil when the user has no limit
+
     func remainingFreeCustomPhrases() -> Int? {
         guard !isSubscribed() else { return nil }
-        
+
         let lastUsageDate = UserDefaults.standard.object(forKey: AppStorageKeys.lastCustomPhraseDate) as? Date ?? Date.distantPast
         guard Calendar.current.isDateInToday(lastUsageDate) else { return Constants.amountOfFreePhrases }
-        
+
         let usedToday = UserDefaults.standard.integer(forKey: AppStorageKeys.customPhrasesUsedToday)
         return max(0, Constants.amountOfFreePhrases - usedToday)
     }

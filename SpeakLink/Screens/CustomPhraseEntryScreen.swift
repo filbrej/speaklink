@@ -1,10 +1,3 @@
-//
-//  CustomPhraseEntryScreen.swift
-//  SpeakLink
-//
-//  Created by Filip Brej on 10/30/23.
-//
-
 import SwiftUI
 import AVKit
 
@@ -13,7 +6,6 @@ struct CustomPhraseEntryScreen: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     @AppStorage(AppStorageKeys.hapticsEnabled) private var hapticsEnabled = true
-    // Observed so the usage meter refreshes whenever the daily counter changes
     @AppStorage(AppStorageKeys.customPhrasesUsedToday) private var customPhrasesUsedToday = 0
 
     @State private var enteredText: String = ""
@@ -136,8 +128,6 @@ struct CustomPhraseEntryScreen: View {
         }
     }
 
-    // MARK: - Composer
-
     private var composerCard: some View {
         VStack(alignment: .leading, spacing: 12) {
             ZStack(alignment: .topTrailing) {
@@ -202,8 +192,6 @@ struct CustomPhraseEntryScreen: View {
         .animation(.spring, value: isSpeaking)
     }
 
-    // MARK: - Actions
-
     private var actionButtons: some View {
         VStack(spacing: 12) {
             speakButton
@@ -266,8 +254,6 @@ struct CustomPhraseEntryScreen: View {
         endPoint: .bottom
     )
 
-    // MARK: - Recents
-
     private var recentsSection: some View {
         let visible = showAllRecents ? recentPhrases : Array(recentPhrases.prefix(collapsedRecentsCount))
 
@@ -321,10 +307,7 @@ struct CustomPhraseEntryScreen: View {
         }
     }
 
-    // MARK: - Helpers
-
     private var remainingFreePhrases: Int? {
-        // Reading the stored counter makes SwiftUI re-evaluate when it changes
         _ = customPhrasesUsedToday
         return store.remainingFreeCustomPhrases()
     }
@@ -334,7 +317,6 @@ struct CustomPhraseEntryScreen: View {
         savedPhrases = UserDefaults.standard.loadSavedPhrases()
     }
 
-    /// Appends a quick-insert snippet, adding a space when needed
     private func insert(_ snippet: String) {
         var text = enteredText
         if !text.isEmpty, let last = text.last, !last.isWhitespace {
@@ -343,7 +325,6 @@ struct CustomPhraseEntryScreen: View {
         text += snippet
         enteredText = String(text.prefix(maxCharacterCount))
 
-        // Open-ended starters ("I need…") invite the user to keep typing
         if snippet.hasSuffix(" ") {
             isFocused = true
         }
@@ -390,7 +371,6 @@ struct CustomPhraseEntryScreen: View {
         let currentDate = Date()
         let lastUsageDate = UserDefaults.standard.object(forKey: AppStorageKeys.lastCustomPhraseDate) as? Date ?? Date.distantPast
 
-        // Reset counter if it's a new day
         if !Calendar.current.isDateInToday(lastUsageDate) {
             UserDefaults.standard.set(1, forKey: AppStorageKeys.customPhrasesUsedToday)
         } else {
@@ -398,24 +378,20 @@ struct CustomPhraseEntryScreen: View {
             UserDefaults.standard.set(currentCount + 1, forKey: AppStorageKeys.customPhrasesUsedToday)
         }
 
-        // Update last usage date
         UserDefaults.standard.set(currentDate, forKey: AppStorageKeys.lastCustomPhraseDate)
     }
 
     private func speak(text: String) {
         guard !text.isEmpty else { return }
 
-        // Prevent phrases overlapping
         guard !synthesizer.isSpeaking else { return }
 
-        // Check if the user has reached their limit and needs to upgrade
         if store.isFeatureLocked(.unlimitedCustomPhrases) {
             isFocused = false
             showUnlimitedOverlay = true
             return
         }
 
-        // Track usage if not subscribed
         if !store.isSubscribed() {
             checkDailyLimit()
         }
@@ -446,15 +422,12 @@ struct CustomPhraseEntryScreen: View {
     }
 
     private func stopSpeaking() {
-        // SpeechDelegate only reports finished utterances, so reset the state here
         synthesizer.stopSpeaking(at: .immediate)
         withAnimation(.spring) {
             isSpeaking = false
         }
     }
 }
-
-// MARK: - Quick insert chips
 
 private struct QuickInsertChips: View {
     let onInsert: (String) -> Void
@@ -495,8 +468,6 @@ private struct QuickInsertChips: View {
     }
 }
 
-// MARK: - Secondary action button
-
 private struct SecondaryActionButton: View {
     let title: String
     let systemImage: String
@@ -527,15 +498,12 @@ private struct SecondaryActionButton: View {
     }
 }
 
-// MARK: - Usage meter
-
 private struct UsageMeter: View {
     let remaining: Int
     let onUpgrade: () -> Void
 
     var body: some View {
         if remaining > 0 {
-            // A quiet note while free phrases remain; no upsell yet
             Label(
                 "\(remaining) free typed \(remaining == 1 ? "phrase" : "phrases") left today. Quick Speak is always free.",
                 systemImage: "info.circle"
@@ -562,8 +530,6 @@ private struct UsageMeter: View {
         }
     }
 }
-
-// MARK: - Recent row
 
 private struct RecentPhraseRow: View {
     let text: String
@@ -597,8 +563,6 @@ private struct RecentPhraseRow: View {
     }
 }
 
-// MARK: - Toast
-
 private struct ToastView: View {
     let message: String
 
@@ -617,9 +581,6 @@ private struct ToastView: View {
     }
 }
 
-// MARK: - Show mode
-
-/// Full-screen huge text for noisy rooms or hard-of-hearing listeners
 private struct ShowTextView: View {
     let text: String
 

@@ -1,10 +1,3 @@
-//
-//  SpeakLinkApp.swift
-//  SpeakLink
-//
-//  Created by Filip Brej on 1/22/23.
-//
-
 import SwiftUI
 import TipKit
 import PencilKit
@@ -16,7 +9,7 @@ struct SpeakLinkApp: App {
     @StateObject private var store = Store()
     @AppStorage(AppStorageKeys.hasSeenIntro) private var hasSeenIntro = false
     @Environment(\.colorScheme) private var colorScheme
-    
+
     var body: some Scene {
         WindowGroup {
             ZStack {
@@ -34,13 +27,13 @@ struct SpeakLinkApp: App {
             .modifier(ColorSchemeModifier(colorScheme: colorScheme))
         }
     }
-    
+
     private var introView: some View {
         IntroScreen()
             .environmentObject(store)
             .transition(.opacity)
     }
-    
+
     private var tabsView: some View {
         TabsContainerView()
             .environmentObject(store)
@@ -51,7 +44,7 @@ struct SpeakLinkApp: App {
                         await store.fetchActiveTransactions()
                     }
                 }
-                
+
                 try? Tips.configure([
                     .displayFrequency(.immediate),
                     .datastoreLocation(.applicationDefault)
