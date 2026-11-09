@@ -14,6 +14,7 @@ struct SubscriptionScreen: View {
     @State private var introEligibleIDs: Set<String> = []
 
     var onSubscribe: (() -> Void)?
+    var showsFreeVersionOption = false
 
     private let maxContentWidth: CGFloat = 560
 
@@ -53,6 +54,7 @@ struct SubscriptionScreen: View {
         .task {
             await waitForProducts()
         }
+        .tint(Theme.accent)
     }
 
     private var closeButton: some View {
@@ -199,6 +201,17 @@ struct SubscriptionScreen: View {
             .lineLimit(1)
             .minimumScaleFactor(0.7)
             .frame(minHeight: 44)
+
+            if showsFreeVersionOption {
+                Button("Continue with free version") {
+                    dismiss()
+                }
+                .font(.subheadline.weight(.semibold))
+                .tint(.secondary)
+                .frame(minHeight: 44)
+                .disabled(isPurchasing)
+                .accessibilityHint("Closes this screen. Quick Speak and the help alarm are always free.")
+            }
         }
         .frame(maxWidth: maxContentWidth)
         .padding(.horizontal, Theme.spacing)
@@ -253,7 +266,10 @@ struct SubscriptionScreen: View {
     }
 
     private var ctaTitle: String {
-        if hasFreeTrial { return "Start free trial" }
+        if hasFreeTrial {
+            let period = selectedProduct.flatMap(introOffer(for:))?.period
+            return period?.unit == .week && period?.value == 1 ? "Start your free week" : "Start free trial"
+        }
         return selectedTier == .lifetime ? "Unlock Lifetime Access" : "Continue"
     }
 

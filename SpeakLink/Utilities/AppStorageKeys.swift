@@ -6,6 +6,7 @@ struct AppStorageKeys {
     static var appStartups = "appStartups"
     static let lastVersionPromptedForReview = "lastVersionPromptedForReview"
     static let hasSeenIntro = "hasSeenIntro"
+    static let showOnboardingPaywall = "showOnboardingPaywall"
 
     static let hasSeenSubscriptionOffer = "hasSeenSubscriptionOffer"
     static let lastSubscriptionPromptDate = "lastSubscriptionPromptDate"

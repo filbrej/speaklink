@@ -113,8 +113,8 @@ private final class IntroSpeaker: NSObject, ObservableObject, AVSpeechSynthesize
 
 struct IntroScreen: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
     @AppStorage(AppStorageKeys.hasSeenIntro) var hasSeenIntro = false
+    @AppStorage(AppStorageKeys.showOnboardingPaywall) private var showOnboardingPaywall = false
     @AppStorage(AppStorageKeys.speechSpeed) private var speechSpeed = 0.5
     @AppStorage(AppStorageKeys.hapticsEnabled) private var hapticsEnabled = true
 
@@ -376,6 +376,7 @@ struct IntroScreen: View {
 
     private func finish() {
         speaker.stop()
+        showOnboardingPaywall = true
         hasSeenIntro = true
     }
 }
